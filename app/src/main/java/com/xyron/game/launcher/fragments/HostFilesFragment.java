@@ -169,7 +169,7 @@ public class HostFilesFragment extends Fragment {
         nameView.setText(entry.displayName);
         metaView.setText(buildMeta(entry));
         pathView.setText(entry.relativePath);
-        openAction.setText(entry.directory ? "Abrir pasta" : (entry.editableText ? "Editar" : "Detalhes"));
+        openAction.setText(entry.directory ? "Open folder" : (entry.editableText ? "Edit" : "Details"));
 
         bindAction(surface, () -> openEntry(entry));
         bindAction(openAction, () -> openEntry(entry));
@@ -179,10 +179,10 @@ public class HostFilesFragment extends Fragment {
 
     private String buildMeta(HostFileManager.BrowserEntry entry) {
         if (entry.directory) {
-            return entry.category + " | " + entry.childCount + " item(ns) nesta pasta";
+            return entry.category + " | " + entry.childCount + " item(s) in this folder";
         }
 
-        String editMode = entry.editableText ? "Editavel no launcher" : "Binario / leitura";
+        String editMode = entry.editableText ? "Editable in launcher" : "Binary / read-only";
         return entry.category + " | " + HostFileManager.formatSize(entry.sizeBytes) + " | " + editMode;
     }
 
@@ -191,12 +191,12 @@ public class HostFilesFragment extends Fragment {
             return "ITEM";
         }
         if (entry.directory) {
-            return "PASTA";
+            return "FOLDER";
         }
         String name = entry.displayName == null ? "" : entry.displayName;
         int dot = name.lastIndexOf('.');
         if (dot < 0 || dot >= name.length() - 1) {
-            return "ARQUIVO";
+            return "FILE";
         }
         String extension = name.substring(dot + 1).toUpperCase(Locale.US);
         if (extension.length() > 8) {
@@ -219,11 +219,11 @@ public class HostFilesFragment extends Fragment {
         if (!HostFileManager.isEditableText(entry)) {
             new AlertDialog.Builder(requireContext())
                     .setTitle(entry.displayName)
-                    .setMessage("Categoria: " + entry.category
-                            + "\nTamanho: " + HostFileManager.formatSize(entry.sizeBytes)
-                            + "\nCaminho: " + entry.relativePath
-                            + "\n\nEsse arquivo nao e editavel como texto dentro do launcher.")
-                    .setPositiveButton("Fechar", null)
+                    .setMessage("Category: " + entry.category
+                            + "\nSize: " + HostFileManager.formatSize(entry.sizeBytes)
+                            + "\nPath: " + entry.relativePath
+                            + "\n\nThis file cannot be edited as text inside the launcher.")
+                    .setPositiveButton("Close", null)
                     .show();
             return;
         }
@@ -232,7 +232,7 @@ public class HostFilesFragment extends Fragment {
             String content = HostFileManager.readEditableText(entry.relativePath);
             showEditorDialog(entry, content);
         } catch (Exception e) {
-            Toast.makeText(requireContext(), "Nao foi possivel abrir o arquivo.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Could not open file.", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -264,19 +264,19 @@ public class HostFilesFragment extends Fragment {
 
         boolean prepared = LocalHostManager.prepareSharedWorkspace(requireContext());
         if (!prepared) {
-            postToast("Nao foi possivel preparar a pasta do host antes da importacao.");
+            postToast("Could not prepare the host folder before importing.");
             return;
         }
 
         String displayName = resolveDisplayName(fileUri);
         if (TextUtils.isEmpty(displayName)) {
-            displayName = "arquivo-importado";
+            displayName = "imported-file";
         }
 
         try {
             File targetFile = HostFileManager.resolveChildPath(currentRelativePath, displayName);
             if (targetFile == null) {
-                postToast("Nao foi possivel importar para esta pasta.");
+                postToast("Could not import into this folder.");
                 return;
             }
 
@@ -284,17 +284,17 @@ public class HostFilesFragment extends Fragment {
             LocalHostManager.removePlaceholderFiles(targetFile.getParentFile());
 
             StringBuilder message = new StringBuilder();
-            message.append("Arquivo importado em ").append(HostFileManager.getDisplayPath(currentRelativePath));
+            message.append("File imported to ").append(HostFileManager.getDisplayPath(currentRelativePath));
 
             if (isGamemodeImport(targetFile)) {
                 boolean updated = LocalHostManager.activateGamemode(targetFile.getName());
                 if (updated) {
-                    message.append("\nGM principal atualizada.");
+                    message.append("\nMain gamemode updated.");
                 }
             }
 
             if (HostShellEngine.isHostRunning()) {
-                message.append("\nReinicie o host para aplicar.");
+                message.append("\nRestart the host to apply.");
             }
 
             String finalMessage = message.toString();
@@ -305,7 +305,7 @@ public class HostFilesFragment extends Fragment {
                 });
             }
         } catch (Exception e) {
-            postToast("Falha ao importar o arquivo.");
+            postToast("Failed to import file.");
         }
     }
 
@@ -333,10 +333,10 @@ public class HostFilesFragment extends Fragment {
         TextView cancelButton = dialogView.findViewById(R.id.dialog_host_create_cancel);
         TextView saveButton = dialogView.findViewById(R.id.dialog_host_create_save);
 
-        badgeView.setText(folder ? "Nova pasta" : "Novo arquivo");
-        titleView.setText(folder ? "Criar pasta nesta pasta atual" : "Criar arquivo nesta pasta atual");
+        badgeView.setText(folder ? "New folder" : "New file");
+        titleView.setText(folder ? "Create folder in this directory" : "Create file in this directory");
         pathView.setText(HostFileManager.getDisplayPath(currentRelativePath));
-        inputView.setHint(folder ? "Nome da pasta" : "Nome do arquivo");
+        inputView.setHint(folder ? "Folder name" : "File name");
 
         AlertDialog dialog = new AlertDialog.Builder(requireContext())
                 .setView(dialogView)
@@ -396,11 +396,11 @@ public class HostFilesFragment extends Fragment {
             String updated = editorView.getText() == null ? "" : editorView.getText().toString();
             boolean saved = HostFileManager.writeEditableText(entry.relativePath, updated);
             if (!saved) {
-                Toast.makeText(requireContext(), "Nao foi possivel salvar o arquivo.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), "Could not save file.", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            Toast.makeText(requireContext(), buildApplyMessage("Arquivo salvo."), Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), buildApplyMessage("File saved."), Toast.LENGTH_SHORT).show();
             dialog.dismiss();
             refreshFiles();
         });
@@ -425,8 +425,8 @@ public class HostFilesFragment extends Fragment {
         TextView cancelButton = dialogView.findViewById(R.id.dialog_host_rename_cancel);
         TextView saveButton = dialogView.findViewById(R.id.dialog_host_rename_save);
 
-        badgeView.setText(entry.directory ? "Renomear pasta" : "Renomear arquivo");
-        titleView.setText(entry.directory ? "Trocar nome da pasta" : "Trocar nome do arquivo");
+        badgeView.setText(entry.directory ? "Rename folder" : "Rename file");
+        titleView.setText(entry.directory ? "Change folder name" : "Change file name");
         pathView.setText(entry.relativePath);
         input.setText(entry.displayName);
         input.setSelection(entry.displayName.length());
@@ -460,12 +460,12 @@ public class HostFilesFragment extends Fragment {
             return;
         }
 
-        String label = entry.directory ? "pasta" : "arquivo";
+        String label = entry.directory ? "folder" : "file";
         new AlertDialog.Builder(requireContext())
-                .setTitle("Excluir " + label)
-                .setMessage("Excluir " + entry.displayName + "?\n\n" + entry.relativePath)
-                .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Excluir", (dialog, which) -> {
+                .setTitle("Delete " + label)
+                .setMessage("Delete " + entry.displayName + "?\n\n" + entry.relativePath)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Delete", (dialog, which) -> {
                     HostFileManager.FileActionResult result = HostFileManager.deleteEntry(entry.relativePath);
                     if (!result.success) {
                         Toast.makeText(requireContext(), result.message, Toast.LENGTH_SHORT).show();
@@ -480,18 +480,18 @@ public class HostFilesFragment extends Fragment {
 
     private void copyUriToFile(Uri fileUri, File targetFile) throws Exception {
         if (targetFile == null || getContext() == null) {
-            throw new IllegalArgumentException("Destino de importacao invalido.");
+            throw new IllegalArgumentException("Invalid import destination.");
         }
 
         File parent = targetFile.getParentFile();
         if (parent != null && !parent.exists() && !parent.mkdirs()) {
-            throw new IllegalArgumentException("Nao foi possivel criar a pasta de destino.");
+            throw new IllegalArgumentException("Could not create destination folder.");
         }
 
         try (InputStream inputStream = requireContext().getContentResolver().openInputStream(fileUri);
              FileOutputStream outputStream = new FileOutputStream(targetFile, false)) {
             if (inputStream == null) {
-                throw new IllegalArgumentException("Nao foi possivel abrir o arquivo selecionado.");
+                throw new IllegalArgumentException("Could not open selected file.");
             }
 
             byte[] buffer = new byte[8192];
@@ -537,7 +537,7 @@ public class HostFilesFragment extends Fragment {
 
     private String buildApplyMessage(String baseMessage) {
         if (HostShellEngine.isHostRunning()) {
-            return baseMessage + " Reinicie o host para aplicar tudo.";
+            return baseMessage + " Restart the host to apply all changes.";
         }
         return baseMessage;
     }

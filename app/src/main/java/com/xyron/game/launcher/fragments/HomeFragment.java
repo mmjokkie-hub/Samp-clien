@@ -119,11 +119,11 @@ public class HomeFragment extends Fragment {
 
         if (!hasServers) {
             if (selectServerButton != null) {
-                selectServerButton.setText("Adicionar servidor");
+                selectServerButton.setText("Add server");
             }
-            selectedServerName.setText("Sem servidor ativo");
-            selectedServerAddress.setText("Toque em Adicionar servidor");
-            selectedServerHint.setText("Depois de salvar um IP, ele fica pronto para usar aqui.");
+            selectedServerName.setText("No active server");
+            selectedServerAddress.setText("Tap Add server");
+            selectedServerHint.setText("Once you save an IP, it becomes ready to launch here.");
             updateReadiness(hasGameData, false, false);
             return;
         }
@@ -131,23 +131,23 @@ public class HomeFragment extends Fragment {
         ServerConfigManager.ServerOption selectedServer = ServerConfigManager.getSelectedServer(context);
         if (selectedServer == null || !selectedServer.isValid()) {
             if (selectServerButton != null) {
-                selectServerButton.setText("Escolher servidor");
+                selectServerButton.setText("Choose server");
             }
-            selectedServerName.setText("Sem servidor ativo");
-            selectedServerAddress.setText("Escolha um IP salvo em Servidores");
-            selectedServerHint.setText("O servidor escolhido fica aplicado no jogo automaticamente.");
+            selectedServerName.setText("No active server");
+            selectedServerAddress.setText("Choose a saved IP in Servers");
+            selectedServerHint.setText("The selected server is applied in-game automatically.");
             updateReadiness(hasGameData, true, false);
             return;
         }
 
         if (selectServerButton != null) {
-            selectServerButton.setText("Trocar servidor");
+            selectServerButton.setText("Change server");
         }
-        selectedServerName.setText("Pronto para jogar");
+        selectedServerName.setText("Ready to play");
         selectedServerAddress.setText(selectedServer.getAddress());
         selectedServerHint.setText(selectedServer.favorite
-                ? "Servidor favoritado e pronto para abrir no jogo."
-                : "Servidor pronto para abrir no jogo. Use Trocar servidor para mudar.");
+                ? "Favorited server ready to launch in game."
+                : "Server ready to launch in game. Use Change server to switch.");
         updateReadiness(hasGameData, true, true);
     }
 
@@ -158,37 +158,37 @@ public class HomeFragment extends Fragment {
 
         if (!hasGameData) {
             nextStepAction = NEXT_STEP_UPDATE_DATA;
-            readinessTitle.setText("Dados pendentes");
-            readinessBody.setText("Baixe os arquivos do jogo");
-            nextStepButton.setText("Baixar dados");
+            readinessTitle.setText("Data pending");
+            readinessBody.setText("Download game files");
+            nextStepButton.setText("Download data");
             return;
         }
 
         if (!hasServers) {
             nextStepAction = NEXT_STEP_ADD_SERVER;
-            readinessTitle.setText("Falta servidor");
-            readinessBody.setText("Adicione um IP:PORTA");
-            nextStepButton.setText("Adicionar servidor");
+            readinessTitle.setText("No server");
+            readinessBody.setText("Add an IP:PORT");
+            nextStepButton.setText("Add server");
             return;
         }
 
         if (!hasSelectedServer) {
             nextStepAction = NEXT_STEP_CHOOSE_SERVER;
-            readinessTitle.setText("Escolha o servidor");
-            readinessBody.setText("Defina o IP ativo");
-            nextStepButton.setText("Escolher servidor");
+            readinessTitle.setText("Choose server");
+            readinessBody.setText("Set the active IP");
+            nextStepButton.setText("Choose server");
             return;
         }
 
         nextStepAction = NEXT_STEP_PLAY;
         if (isLauncherRole()) {
-            readinessTitle.setText("Servidor pronto");
-            readinessBody.setText("Abre pelo APK Game");
-            nextStepButton.setText("Abrir Game");
+            readinessTitle.setText("Server ready");
+            readinessBody.setText("Launches via Game APK");
+            nextStepButton.setText("Open Game");
         } else {
-            readinessTitle.setText("Tudo pronto");
-            readinessBody.setText("Pode entrar no jogo");
-            nextStepButton.setText("Jogar agora");
+            readinessTitle.setText("All ready");
+            readinessBody.setText("Ready to enter game");
+            nextStepButton.setText("Play now");
         }
     }
 

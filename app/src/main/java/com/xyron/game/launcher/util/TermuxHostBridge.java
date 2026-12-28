@@ -32,44 +32,44 @@ public final class TermuxHostBridge {
 
     public static LaunchStatus prepareAndStart(Context context) {
         if (context == null) {
-            return LaunchStatus.failure("Contexto invalido.");
+            return LaunchStatus.failure("Invalid context.");
         }
 
         if (!isTermuxInstalled(context)) {
-            return LaunchStatus.failure("O Termux nao esta instalado neste aparelho.");
+            return LaunchStatus.failure("Termux is not installed on this device.");
         }
 
         boolean prepared = LocalHostManager.prepareSharedWorkspace(context);
         boolean selected = LocalHostManager.selectLoopbackServer(context);
         if (!prepared || !selected) {
-            return LaunchStatus.failure("Nao foi possivel preparar o pacote local para o Termux.");
+            return LaunchStatus.failure("Could not prepare the local package for Termux.");
         }
 
         return startSharedScript(
                 context,
                 LocalHostManager.getSharedTermuxScriptPath(),
-                "Termux chamado para abrir o host local. Se ele recusar, confira a permissao RUN_COMMAND e o allow-external-apps."
+                "Termux launched to start the local host. If it refuses, check RUN_COMMAND permission and allow-external-apps."
         );
     }
 
     public static LaunchStatus prepareAndStartPinggyUdp(Context context) {
         if (context == null) {
-            return LaunchStatus.failure("Contexto invalido.");
+            return LaunchStatus.failure("Invalid context.");
         }
 
         if (!isTermuxInstalled(context)) {
-            return LaunchStatus.failure("O Termux nao esta instalado neste aparelho.");
+            return LaunchStatus.failure("Termux is not installed on this device.");
         }
 
         boolean prepared = LocalHostManager.prepareSharedWorkspace(context);
         if (!prepared) {
-            return LaunchStatus.failure("Nao foi possivel preparar os arquivos de acesso remoto.");
+            return LaunchStatus.failure("Could not prepare remote access files.");
         }
 
         return startSharedScript(
                 context,
                 LocalHostManager.getSharedPinggyScriptPath(),
-                "Termux chamado para abrir o tunel UDP do Pinggy. O endereco publico vai aparecer na tela do Termux."
+                "Termux launched to open the Pinggy UDP tunnel. The public address will appear in Termux."
         );
     }
 
@@ -100,11 +100,11 @@ public final class TermuxHostBridge {
             return LaunchStatus.success(successMessage);
         } catch (SecurityException securityException) {
             return LaunchStatus.failure(
-                    "Permissao do Termux bloqueada. Conceda ao launcher a permissao extra de rodar comandos no Termux."
+                    "Termux permission blocked. Grant the launcher permission to run commands in Termux."
             );
         } catch (Exception exception) {
             return LaunchStatus.failure(
-                    "Falha ao chamar o Termux. Abra o Termux, rode termux-setup-storage e ative allow-external-apps=true."
+                    "Failed to launch Termux. Open Termux, run termux-setup-storage, and set allow-external-apps=true."
             );
         }
     }

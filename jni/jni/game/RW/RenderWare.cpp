@@ -58,9 +58,11 @@ RwImage*	(*RtPNGImageWrite)(RwImage* image, const RwChar* imageName);
 RwImage* 	(*RtPNGImageRead)(const RwChar* imageName);
 
 RwTexture* (*RwTextureRead)(const char*, const char*);
+RwTexture* (*RwTextureCreate)(RwRaster* raster);
 void		(*RwTextureDestroy)(RwTexture* texture);
 
 RpGeometry *(*RpGeometryForAllMaterials)(RpGeometry* geometry, RpMaterialCallBack fpCallBack, void* pData);
+RpClump* (*RpClumpForAllAtomics)(RpClump* clump, RpAtomicCallBack callback, void* pData);
 RwFrame* (*RwFrameForAllObjects)(RwFrame* frame, RwObjectCallBack callBack, void* data);
 
 void InitializeRenderWare()
@@ -125,10 +127,12 @@ void InitializeRenderWare()
 	*(void **)(&RtPNGImageRead)					= (void*)(g_libGTASA + /*0x1D6F84*/0x20A474 + 1);
 
 	*(void**)(&RwTextureRead)					= (void*)(g_libGTASA + 0x1DBABC + 1);
+	*(void**)(&RwTextureCreate)					= (void*)(g_libGTASA + 0x1DB83C + 1);
 	*(void **)(&RwTextureDestroy)				= (void*)(g_libGTASA + 0x001DB764 + 1);
 
-	*(void**)(&RpGeometryForAllMaterials)					= (void*)(g_libGTASA + 0x215FB0 + 1);
-	*(void **)(&RwFrameForAllObjects)				= (void*)(g_libGTASA + 0x001D88D8 + 1);
+	*(void**)(&RpGeometryForAllMaterials)		= (void*)(g_libGTASA + 0x215FB0 + 1);
+	*(void**)(&RpClumpForAllAtomics)			= (void*)(g_libGTASA + 0x213DE6 + 1);
+	*(void **)(&RwFrameForAllObjects)			= (void*)(g_libGTASA + 0x001D88D8 + 1);
 }
 
 void setScissorRect(void* pRect)

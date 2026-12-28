@@ -53,3 +53,8 @@ app/*.keystore
 !app/libs/*.aar
 !app/libs/*.jar
 !gradle/wrapper/gradle-wrapper.jar
+
+# Ignore sampcef-port Rust and Gradle build outputs (built in CI)
+sampcef-port/target/
+sampcef-port/**/build/
+sampcef-port/**/jniLibs/

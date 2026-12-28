@@ -32,8 +32,7 @@ import android.widget.TextView;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
 
-import com.akazuki.sampmobilecef.CefClientManager;
-import com.akazuki.sampmobilecef.CefJavaManager;
+import com.sampcef.SampCef;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.xyron.game.R;
 import com.xyron.game.launcher.MainActivity;
@@ -243,8 +242,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
     private int iShowHud;
     private boolean iShowLogo;
     private boolean TeclasAbertas;
-    private CefJavaManager mJavaManager = null;
-    private CefClientManager mClientManager = null;
+    private FrameLayout cefContainer;
     //API
     private View connectScreenView;
     private View LoginScreenView;
@@ -333,20 +331,10 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
 
   private void setPauseState(boolean pause) {
     runOnUiThread(() -> {
-        // Oculta/exibe a UI do sistema
         if (pause) {
             hideSystemUI();
         } else {
             showSystemUI();
-        }
-
-        // Oculta/exibe a WebView do CEF
-        CefJavaManager mJavaManager = null;
-        if (mJavaManager != null && mJavaManager.isShow()) {
-            if (pause)
-                mJavaManager.hideBrowserView();
-            else
-                mJavaManager.showBrowserView();
         }
     });
 }
@@ -364,11 +352,11 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
             destroyRuntimeOverlays();
 
             String address = (host == null || host.trim().isEmpty())
-                    ? "servidor desconhecido"
+                    ? "unknown server"
                     : host + ":" + port;
             Toast.makeText(
                     this,
-                    "Nao foi possivel conectar em " + address + ". Voltando ao launcher.",
+                    "Could not connect to " + address + ". Returning to launcher.",
                     Toast.LENGTH_LONG
             ).show();
 
@@ -507,9 +495,14 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
         hud_main.setVisibility(View.GONE);
         initializeRuntimeOverlays();
 
+        cefContainer = new FrameLayout(this);
+        addContentView(cefContainer, new FrameLayout.LayoutParams(-1, -1));
+        SampCef.attach(this, cefContainer);
+
         loadingscreen = (ConstraintLayout) getLayoutInflater().inflate(R.layout.loading_screen, null);
         addContentView(loadingscreen, new ConstraintLayout.LayoutParams(-1, -1));
         loadingscreen.setVisibility(View.GONE);
+        loadingscreen.bringToFront();
 
         mKeyboard = new CustomKeyboard(this);
         mPickupCreatorOverlay = new PickupCreatorOverlay(this, new PickupCreatorOverlay.Listener() {
@@ -518,7 +511,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
                 try {
                     return getPlayerPlacementSnapshot();
                 } catch (UnsatisfiedLinkError error) {
-                    Log.e(TAG, "Nao foi possivel capturar a posicao atual do player.", error);
+                    Log.e(TAG, "Could not capture current player position.", error);
                     return null;
                 }
             }
@@ -537,7 +530,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
                             pickup.z
                     );
                 } catch (UnsatisfiedLinkError error) {
-                    Log.e(TAG, "Nao foi possivel criar o preview local do pickup.", error);
+                    Log.e(TAG, "Could not create local pickup preview.", error);
                     return false;
                 }
             }
@@ -737,23 +730,31 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
 
     private String extractLocalHostRuntimeMessage(HostShellEngine.CommandResult result) {
         if (result == null || result.output == null || result.output.trim().isEmpty()) {
-            return "Nao foi possivel ligar o host local antes do jogo.";
+            return "Could not start the local host before launching the game.";
         }
         String[] lines = result.output.trim().split("\\r?\\n");
         for (String rawLine : lines) {
             String line = rawLine == null ? "" : rawLine.trim();
-            if (line.isEmpty() || "Fluxo rapido do host".equalsIgnoreCase(line)) {
+            if (line.isEmpty()
+                    || "Quick host flow".equalsIgnoreCase(line)
+                    || "Fluxo rapido do host".equalsIgnoreCase(line)) {
                 continue;
             }
             String normalized = line.toLowerCase(Locale.US);
-            if (normalized.contains("falha")
+            if (normalized.contains("fail")
+                    || normalized.contains("error")
+                    || normalized.contains("exited")
+                    || normalized.contains("could not")
+                    || normalized.contains("not found")
+                    || normalized.contains("unable")
+                    || normalized.contains("falha")
                     || normalized.contains("erro")
                     || normalized.contains("processo saiu")
                     || normalized.contains("nao foi possivel")) {
                 return line;
             }
         }
-        return "Host local preparado para o jogo.";
+        return "Local host ready for the game.";
     }
      public void hideSystemUI() {
         View decorView = getWindow().getDecorView();
@@ -851,6 +852,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
             ResumeEventDone = originalResumeEventDone;
             skipNextAutomaticLifecycleResumeEvent = false;
         }
+        SampCef.onResume();
         mHeightProvider.init(view);
         if (suppressAutomaticNativePauseResume) {
             scheduleAutomaticPauseResumeSuppressionRelease();
@@ -870,6 +872,9 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        if (event != null && SampCef.dispatchKeyEvent(event)) {
+            return true;
+        }
         if (event != null) {
             int keyCode = event.getKeyCode();
             if (keyCode == KeyEvent.KEYCODE_BACK || keyCode == KeyEvent.KEYCODE_ESCAPE) {
@@ -889,6 +894,9 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
 
     @Override
     public void onBackPressed() {
+        if (SampCef.onBackPressed()) {
+            return;
+        }
         if (handleRuntimeBack()) {
             return;
         }
@@ -922,6 +930,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
     @Override
     public void onPause() {
         Log.i(TAG, "**** onPause");
+        SampCef.onPause();
         boolean suppressAutomaticPause = shouldSuppressAutomaticPauseMenu();
         suppressAutomaticNativePauseResume = suppressAutomaticPause;
         skipNextAutomaticLifecycleResumeEvent = suppressAutomaticPause;
@@ -955,6 +964,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
         uiHandler.removeCallbacks(dismissMenuAfterBackgroundRunnable);
         uiHandler.removeCallbacks(dismissMenuAfterSystemUiRunnable);
         destroyRuntimeOverlays();
+        SampCef.detach();
         super.onDestroy();
     }
 
@@ -1212,7 +1222,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
                 saveHudRenderSettings();
                 applyHudRenderSettingsRuntime();
                 hideHudSettingsPanel();
-                Toast.makeText(this, "Renderizacao aplicada.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Render settings applied.", Toast.LENGTH_SHORT).show();
             });
         }
 
@@ -1313,8 +1323,8 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
         setHudQualityButtonState(hudQualityLowButton, hudQuality == HUD_QUALITY_FPS);
         setHudQualityButtonState(hudQualityBalancedButton, hudQuality == HUD_QUALITY_BALANCED);
         setHudQualityButtonState(hudQualityHighButton, hudQuality == HUD_QUALITY_HIGH);
-        setHudToggleState(hudShadowsToggle, "Sombras", hudShadowsEnabled);
-        setHudToggleState(hudEffectsToggle, "Efeitos", hudEffectsEnabled);
+        setHudToggleState(hudShadowsToggle, "Shadows", hudShadowsEnabled);
+        setHudToggleState(hudEffectsToggle, "Effects", hudEffectsEnabled);
     }
 
     private void syncHudRenderSettingsText() {
@@ -1326,8 +1336,8 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
         }
         if (hudSettingsSummary != null) {
             String profile = hudQuality == HUD_QUALITY_FPS
-                    ? "Perfil FPS"
-                    : hudQuality == HUD_QUALITY_HIGH ? "Perfil alto" : "Perfil medio";
+                    ? "FPS Profile"
+                    : hudQuality == HUD_QUALITY_HIGH ? "High Profile" : "Balanced Profile";
             hudSettingsSummary.setText(
                     profile + " | " + hudRenderDistance + "m | " + hudFpsLimit + " FPS"
             );
@@ -1362,7 +1372,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
     private void showHudSettingsPanel() {
         initializeHudSettingsPanel();
         if (hudSettingsPanel == null) {
-            Toast.makeText(this, "Painel de configuracao indisponivel.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Settings panel unavailable.", Toast.LENGTH_SHORT).show();
             return;
         }
         hidePhoneOverlayInternal();
@@ -1675,10 +1685,10 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return "Jogador"; // fallback se der erro
+        return "Player"; // fallback if reading fails
     }
     //WEBVIEW
-    // Flag para verificar se a pÃ¡gina jÃ¡ foi carregada
+    // Flag to check if the page has already loaded
     private boolean webcellcarregada = false;
     public void ShowCell() {
         showPhoneOverlay();
@@ -1686,7 +1696,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
     private void HideWebView(WebView WebView) {
         if (WebView.getVisibility() == View.VISIBLE) {
             WebView.setVisibility(View.GONE);
-            Log.i("WebView", "WebView ocultada com sucesso.");
+            Log.i("WebView", "WebView hidden successfully.");
         } else {
             Log.i("WebView", "WebView jÃ¡ estava oculta.");
         }
@@ -1953,7 +1963,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
         runOnUiThread(() -> {
             WebView overlay = ensureRuntimeOverlayConfigured("weaponWheel");
             if (framewebWeaponWheel == null || overlay == null) {
-                Toast.makeText(this, "Roleta de armas indisponivel.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Weapon wheel unavailable.", Toast.LENGTH_SHORT).show();
                 return;
             }
             hideHudSettingsPanel();
@@ -2166,7 +2176,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
             setAllowNextNativePauseMenu(true);
             pauseEvent();
         } catch (UnsatisfiedLinkError error) {
-            Log.e(TAG, "Nao foi possivel abrir o menu nativo.", error);
+            Log.e(TAG, "Could not open native pause menu.", error);
         }
     }
 
@@ -2176,7 +2186,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
             forceEndNativeUserPause();
             resumeEvent();
         } catch (UnsatisfiedLinkError error) {
-            Log.e(TAG, "Nao foi possivel retomar o gameplay nativo.", error);
+            Log.e(TAG, "Could not resume native gameplay.", error);
         }
         hideSystemUI();
     }
@@ -2230,7 +2240,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
             sendSyntheticNativeTouch(Math.round(x), Math.round(y));
             return;
         } catch (UnsatisfiedLinkError error) {
-            Log.e(TAG, "Falha ao enviar toque nativo sintetico.", error);
+            Log.e(TAG, "Failed to send synthetic native touch.", error);
         }
         Log.i(TAG, "performNativeMenuTap x=" + x + " y=" + y + " size=" + width + "x" + height);
         Thread injectorThread = new Thread(() -> {
@@ -2259,7 +2269,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
                 instrumentation.sendPointerSync(downEvent);
                 instrumentation.sendPointerSync(upEvent);
             } catch (RuntimeException error) {
-                Log.e(TAG, "Falha ao injetar toque nativo.", error);
+                Log.e(TAG, "Failed to inject native touch.", error);
             } finally {
                 downEvent.recycle();
                 upEvent.recycle();
@@ -2723,15 +2733,15 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
             } catch (JSONException ignored) {
             }
             dispatchRuntimeCallback(target, "window.XyronRuntimeReceiveVoice", payload);
-            Toast.makeText(this, "Permissao de microfone nao concedida.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Microphone permission not granted.", Toast.LENGTH_SHORT).show();
             return false;
         }
 
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pt-BR");
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US");
         intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, false);
-        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Fale um comando do servidor");
+        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak a server command");
 
         if (intent.resolveActivity(getPackageManager()) == null) {
             JSONObject payload = new JSONObject();
@@ -2741,7 +2751,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
             } catch (JSONException ignored) {
             }
             dispatchRuntimeCallback(target, "window.XyronRuntimeReceiveVoice", payload);
-            Toast.makeText(this, "Reconhecimento de voz indisponivel.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Voice recognition unavailable.", Toast.LENGTH_SHORT).show();
             return false;
         }
 
@@ -2763,6 +2773,9 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (SampCef.onActivityResult(requestCode, resultCode, data)) {
+            return;
+        }
         if (requestCode == VOICE_COMMAND_REQUEST) {
             WebView target = pendingVoiceTarget != null ? pendingVoiceTarget : resolveOverlayWebView("phone");
             pendingVoiceTarget = null;
@@ -2831,7 +2844,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
                 try {
                     SAMP.this.selectWeapon(safeWeaponId);
                 } catch (UnsatisfiedLinkError error) {
-                    Log.e(TAG, "Native selectWeapon indisponivel.", error);
+                    Log.e(TAG, "Native selectWeapon unavailable.", error);
                 }
                 hideWeaponWheelOverlayInternal();
             });
@@ -2887,7 +2900,7 @@ public class SAMP extends com.raiferoleplay.game.game.SAMP implements CustomKeyb
         public void mensagem() {
             runOnUiThread(() -> Toast.makeText(
                     SAMP.this,
-                    "Bridge ativa no runtime.",
+                    "Runtime bridge active.",
                     Toast.LENGTH_SHORT
             ).show());
         }

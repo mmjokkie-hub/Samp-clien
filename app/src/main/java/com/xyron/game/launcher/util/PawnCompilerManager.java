@@ -75,17 +75,17 @@ public final class PawnCompilerManager {
 
     public static String buildCompilerSummary(Context context) {
         StringBuilder summary = new StringBuilder();
-        summary.append("Compiler: ").append(hasCompiler(context) ? "pronto" : "ausente");
-        summary.append("\nProjetos: /").append(getProjectsRelativePath());
+        summary.append("Compiler: ").append(hasCompiler(context) ? "ready" : "missing");
+        summary.append("\nProjects: /").append(getProjectsRelativePath());
         summary.append("\nIncludes: /").append(getIncludeRelativePath());
-        summary.append("\nGM do host: /").append(getServerGamemodesRelativePath());
+        summary.append("\nHost GM: /").append(getServerGamemodesRelativePath());
         if (context != null) {
             File compiler = getCompilerBinary(context);
             if (compiler != null) {
                 summary.append("\nRuntime: ").append(compiler.getAbsolutePath());
             }
         }
-        summary.append("\nTemplate inicial: ").append(STARTER_SCRIPT_NAME);
+        summary.append("\nStarter template: ").append(STARTER_SCRIPT_NAME);
         return summary.toString();
     }
 
@@ -100,32 +100,32 @@ public final class PawnCompilerManager {
 
     public static CompileResult compile(Context context, String relativePath) {
         if (context == null) {
-            return CompileResult.error("Contexto do editor indisponivel.");
+            return CompileResult.error("Editor context unavailable.");
         }
         if (!prepareWorkspace(context)) {
-            return CompileResult.error("Nao foi possivel preparar a workspace do editor.");
+            return CompileResult.error("Could not prepare editor workspace.");
         }
         if (!hasCompiler(context)) {
-            return CompileResult.error("O compilador Pawn nao foi empacotado nesta build.");
+            return CompileResult.error("The Pawn compiler is not packaged in this build.");
         }
 
         File sourceFile = HostFileManager.resolveManagedPath(relativePath);
         if (sourceFile == null || !sourceFile.exists() || !sourceFile.isFile()) {
-            return CompileResult.error("Arquivo fonte nao encontrado.");
+            return CompileResult.error("Source file not found.");
         }
         if (!isCompilableFile(relativePath)) {
-            return CompileResult.error("Selecione um arquivo .pwn para compilar.");
+            return CompileResult.error("Select a .pwn file to compile.");
         }
 
         File parentDir = sourceFile.getParentFile();
         if (parentDir == null || !parentDir.exists()) {
-            return CompileResult.error("A pasta do script nao esta disponivel.");
+            return CompileResult.error("The script folder is not available.");
         }
 
         File outputFile = new File(parentDir, stripExtension(sourceFile.getName()) + ".amx");
         File compilerBinary = getCompilerBinary(context);
         if (compilerBinary == null) {
-            return CompileResult.error("Nao foi possivel localizar o binario do compilador.");
+            return CompileResult.error("Could not locate the compiler binary.");
         }
 
         ArrayList<String> command = new ArrayList<>();
@@ -137,8 +137,8 @@ public final class PawnCompilerManager {
         command.add("-o" + outputFile.getAbsolutePath());
 
         StringBuilder output = new StringBuilder();
-        output.append("Compilando ").append(sourceFile.getName()).append("\n");
-        output.append("Saida: ").append(outputFile.getAbsolutePath()).append("\n");
+        output.append("Compiling ").append(sourceFile.getName()).append("\n");
+        output.append("Output: ").append(outputFile.getAbsolutePath()).append("\n");
 
         Process process = null;
         try {
@@ -160,18 +160,18 @@ public final class PawnCompilerManager {
             }
 
             if (exitCode != 0 || !outputFile.exists()) {
-                output.append("\n\nFalha: o compilador retornou codigo ").append(exitCode).append(".");
+                output.append("\n\nFailed: compiler exited with code ").append(exitCode).append(".");
                 return CompileResult.error(output.toString().trim());
             }
 
             boolean activated = maybeActivateGamemode(outputFile);
-            output.append("\n\nSucesso: ").append(outputFile.getName()).append(" gerado.");
+            output.append("\n\nSuccess: ").append(outputFile.getName()).append(" generated.");
             if (activated) {
-                output.append("\nGamemode principal atualizada para este .amx.");
+                output.append("\nMain gamemode updated to this .amx.");
             }
             return CompileResult.success(output.toString().trim(), outputFile.getAbsolutePath(), activated);
         } catch (Exception e) {
-            output.append("\n\nFalha ao executar o compilador: ").append(e.getMessage());
+            output.append("\n\nFailed to run compiler: ").append(e.getMessage());
             return CompileResult.error(output.toString().trim());
         } finally {
             if (process != null) {

@@ -134,12 +134,12 @@ public class HostFragment extends Fragment {
         boolean hostRunning = HostShellEngine.isHostRunning(requireContext());
         boolean hostStarting = HostShellEngine.isHostStarting(requireContext());
         if (start && (hostRunning || hostStarting)) {
-            Toast.makeText(requireContext(), "O host ja esta ligado ou iniciando.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Host is already running or starting.", Toast.LENGTH_SHORT).show();
             refreshState();
             return;
         }
         if (!start && !hostRunning && !hostStarting) {
-            Toast.makeText(requireContext(), "O host ja esta desligado.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Host is already stopped.", Toast.LENGTH_SHORT).show();
             refreshState();
             return;
         }
@@ -168,18 +168,23 @@ public class HostFragment extends Fragment {
 
     private String extractToastMessage(HostShellEngine.CommandResult result) {
         if (result == null || TextUtils.isEmpty(result.output)) {
-            return "Operacao do host concluida.";
+            return "Host operation completed.";
         }
 
         String output = result.output.trim();
         String[] lines = output.split("\\r?\\n");
         for (String rawLine : lines) {
             String line = rawLine == null ? "" : rawLine.trim();
-            if (line.isEmpty() || "Fluxo rapido do host".equalsIgnoreCase(line)) {
+            if (line.isEmpty() || "Quick host flow".equalsIgnoreCase(line) || "Fluxo rapido do host".equalsIgnoreCase(line)) {
                 continue;
             }
             String normalized = line.toLowerCase(java.util.Locale.US);
-            if (normalized.contains("falha")
+            if (normalized.contains("fail")
+                    || normalized.contains("error")
+                    || normalized.contains("exited")
+                    || normalized.contains("could not")
+                    || normalized.contains("server ready")
+                    || normalized.contains("falha")
                     || normalized.contains("erro")
                     || normalized.contains("processo saiu")
                     || normalized.contains("nao foi possivel")
@@ -189,7 +194,7 @@ public class HostFragment extends Fragment {
         }
         for (String rawLine : lines) {
             String line = rawLine == null ? "" : rawLine.trim();
-            if (!line.isEmpty() && !"Fluxo rapido do host".equalsIgnoreCase(line)) {
+            if (!line.isEmpty() && !"Quick host flow".equalsIgnoreCase(line) && !"Fluxo rapido do host".equalsIgnoreCase(line)) {
                 return line;
             }
         }
@@ -209,7 +214,7 @@ public class HostFragment extends Fragment {
             return;
         }
         if (hostActionInFlight || remoteTunnelActionInFlight) {
-            Toast.makeText(getContext(), "Aguarde a acao atual terminar.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Wait for the current action to finish.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -229,7 +234,7 @@ public class HostFragment extends Fragment {
                     || HostShellEngine.isHostRunning(appContext)
                     || HostShellEngine.isHostStarting(appContext);
             HostShellEngine.CommandResult result = hostAlreadyAvailable
-                    ? HostShellEngine.CommandResult.success("Host local ja esta ligado.", false, true)
+                    ? HostShellEngine.CommandResult.success("Local host is already running.", false, true)
                     : HostShellEngine.bootHost(appContext);
 
             if (getActivity() != null) {
@@ -241,7 +246,7 @@ public class HostFragment extends Fragment {
                         } else {
                             Toast.makeText(
                                     requireContext(),
-                                    "Mesmo aparelho selecionado: " + LocalHostManager.getLoopbackAddress(),
+                                    "Same device selected: " + LocalHostManager.getLoopbackAddress(),
                                     Toast.LENGTH_LONG
                             ).show();
                         }
@@ -262,7 +267,7 @@ public class HostFragment extends Fragment {
         String loopback = LocalHostManager.getLoopbackAddress();
         String lanIp = LocalHostManager.getBestLanAddress();
         String lanAddress = TextUtils.isEmpty(lanIp)
-                ? "Conecte em uma Wi-Fi ou hotspot"
+                ? "Connect to Wi-Fi or hotspot"
                 : lanIp + ":" + LocalHostManager.LOCAL_PORT;
         PinggyTunnelManager.TunnelState tunnelState = PinggyTunnelManager.getState(requireContext());
         boolean tunnelRunning = PinggyTunnelManager.isTunnelRunning(requireContext());
@@ -272,15 +277,15 @@ public class HostFragment extends Fragment {
         if (tunnelRunning && !TextUtils.isEmpty(tunnelState.publicUrl)) {
             remoteMode = tunnelState.publicUrl;
         } else if (tunnelRunning || tunnelState.isStarting()) {
-            remoteMode = "Tunel interno abrindo pelo APK";
+            remoteMode = "Internal tunnel starting via APK";
         } else if (tunnelState.isError()) {
-            remoteMode = "Tunel interno falhou. Toque para tentar de novo";
+            remoteMode = "Internal tunnel failed. Tap to try again";
         } else if (internalTunnelSupported) {
-            remoteMode = "Pronto no APK, sem Termux";
+            remoteMode = "Ready in APK, no Termux needed";
         } else if (termuxReady) {
-            remoteMode = "Fallback via Termux disponivel";
+            remoteMode = "Termux fallback available";
         } else {
-            remoteMode = "Use roteador ou Termux em aparelho sem ARM64";
+            remoteMode = "Use router forwarding or Termux on non-ARM64";
         }
 
         if (localAddressValue != null) {
@@ -296,23 +301,23 @@ public class HostFragment extends Fragment {
             StringBuilder helper = new StringBuilder();
             String effectiveMode = tunnelRunning ? ACCESS_REMOTE : selectedAccessMode;
             if (ACCESS_LAN.equals(effectiveMode)) {
-                helper.append("Opcao selecionada: mesma rede\n");
-                helper.append("Compartilhe: ").append(lanAddress).append("\n");
-                helper.append("Sem tunel remoto. O host continua sendo um so, na porta 7777.");
+                helper.append("Selected option: same network\n");
+                helper.append("Share: ").append(lanAddress).append("\n");
+                helper.append("No remote tunnel. Still a single host on port 7777.");
             } else if (ACCESS_REMOTE.equals(effectiveMode)) {
-                helper.append("Opcao selecionada: acesso remoto\n");
+                helper.append("Selected option: remote access\n");
                 if (tunnelRunning && !TextUtils.isEmpty(tunnelState.publicUrl)) {
-                    helper.append("Compartilhe: ").append(tunnelState.publicUrl).append("\n");
-                    helper.append("Formato pronto para SA-MP: IP numerico + porta.");
+                    helper.append("Share: ").append(tunnelState.publicUrl).append("\n");
+                    helper.append("SA-MP ready format: numeric IP + port.");
                 } else if (internalTunnelSupported) {
-                    helper.append("Toque em Acesso remoto para abrir o Pinggy UDP pelo APK.");
+                    helper.append("Tap Remote access to open Pinggy UDP through the APK.");
                 } else {
-                    helper.append("Abra UDP 7777 no roteador ou use o fallback via Termux.");
+                    helper.append("Forward UDP 7777 on your router or use the Termux fallback.");
                 }
             } else {
-                helper.append("Opcao selecionada: mesmo aparelho\n");
-                helper.append("Use no seu celular: ").append(loopback).append("\n");
-                helper.append("Sem tunel remoto. Ideal para testar sozinho.");
+                helper.append("Selected option: same device\n");
+                helper.append("Use on your phone: ").append(loopback).append("\n");
+                helper.append("No remote tunnel. Ideal for solo testing.");
             }
             hostJoinInfo.setText(helper.toString());
         }
@@ -325,7 +330,7 @@ public class HostFragment extends Fragment {
 
         String lanIp = LocalHostManager.getBestLanAddress();
         if (TextUtils.isEmpty(lanIp)) {
-            Toast.makeText(getContext(), "Conecte o aparelho na Wi-Fi ou hotspot para gerar um IP LAN.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Connect to Wi-Fi or hotspot to get a LAN IP.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -333,7 +338,7 @@ public class HostFragment extends Fragment {
         ClipboardManager clipboard = (ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
         if (clipboard != null) {
             clipboard.setPrimaryClip(ClipData.newPlainText("xyron-host-lan", address));
-            Toast.makeText(getContext(), "Endereco LAN copiado: " + address, Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "LAN address copied: " + address, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -344,7 +349,7 @@ public class HostFragment extends Fragment {
 
         selectedAccessMode = ACCESS_REMOTE;
         if (remoteTunnelActionInFlight) {
-            Toast.makeText(getContext(), "O tunel remoto ja esta abrindo.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Remote tunnel is already starting.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -372,7 +377,7 @@ public class HostFragment extends Fragment {
                 if (bootResult == null || !bootResult.success) {
                     String message = extractToastMessage(bootResult);
                     tunnelStatus = PinggyTunnelManager.LaunchStatus.failure(
-                            "Antes do tunel, o host precisa ligar. " + message
+                            "Start the host before opening the tunnel. " + message
                     );
                 } else {
                     tunnelStatus = PinggyTunnelManager.startTunnel(appContext);
@@ -410,14 +415,14 @@ public class HostFragment extends Fragment {
 
         String publicUrl = PinggyTunnelManager.getPublicUrl(requireContext());
         if (TextUtils.isEmpty(publicUrl)) {
-            Toast.makeText(getContext(), "O endereco publico ainda nao apareceu.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Public address has not appeared yet.", Toast.LENGTH_SHORT).show();
             return;
         }
 
         ClipboardManager clipboard = (ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
         if (clipboard != null) {
             clipboard.setPrimaryClip(ClipData.newPlainText("xyron-host-tunnel", publicUrl));
-            Toast.makeText(getContext(), "Tunel copiado: " + publicUrl, Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Tunnel copied: " + publicUrl, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -433,34 +438,34 @@ public class HostFragment extends Fragment {
         message.append(LocalHostManager.buildJoinInfo());
         message.append("\n\n");
         if (!TextUtils.isEmpty(tunnelState.publicUrl)) {
-            message.append("Tunel remoto online pelo APK:\n");
+            message.append("Remote tunnel online via APK:\n");
             message.append(tunnelState.publicUrl);
-            message.append("\n\nCompartilhe esse endereco com quem vai entrar pela internet.");
+            message.append("\n\nShare this address with players connecting over the internet.");
         } else if (PinggyTunnelManager.isTunnelRunning(requireContext()) || tunnelState.isStarting()) {
-            message.append("O motor interno do APK esta abrindo o Pinggy UDP. Assim que o endereco publico aparecer, ele fica neste painel.");
+            message.append("The APK internal engine is opening Pinggy UDP. Once the public address appears, it will show here.");
         } else if (tunnelState.isError()) {
             message.append(tunnelState.note);
-            message.append("\n\nToque em Abrir tunel remoto para tentar de novo.");
+            message.append("\n\nTap Remote access to try again.");
         } else if (internalTunnelSupported) {
             message.append(tunnelStarted
-                    ? "O launcher tentou abrir o tunel remoto pelo APK. Se a rede do chip oscilar, toque de novo."
-                    : "Este APK ja tem motor interno para abrir Pinggy UDP sem Termux.");
+                    ? "The launcher tried to open the remote tunnel via APK. If mobile data fluctuates, tap again."
+                    : "This APK has a built-in engine to open Pinggy UDP without Termux.");
         } else if (termuxReady) {
-            message.append("Este aparelho nao liberou ARM64 para o motor interno. O fallback via Termux ainda pode abrir o Pinggy UDP.");
+            message.append("This device does not support ARM64 for the internal engine. Termux fallback can still open Pinggy UDP.");
         } else {
-            message.append("Este aparelho nao liberou ARM64 para o motor interno. Para internet, abra UDP 7777 no roteador ou use Termux como fallback.");
+            message.append("This device does not support ARM64 for the internal engine. Forward UDP 7777 on your router or use Termux as a fallback.");
         }
 
         AlertDialog.Builder builder = new AlertDialog.Builder(requireContext())
-                .setTitle("Acesso remoto")
+                .setTitle("Remote access")
                 .setMessage(message.toString())
-                .setNegativeButton("Fechar", null)
-                .setNeutralButton("Copiar IP LAN", (dialog, which) -> copyLanAddress());
+                .setNegativeButton("Close", null)
+                .setNeutralButton("Copy LAN IP", (dialog, which) -> copyLanAddress());
 
         if (!TextUtils.isEmpty(tunnelState.publicUrl)) {
-            builder.setPositiveButton("Copiar tunel", (dialog, which) -> copyRemoteTunnelAddress());
+            builder.setPositiveButton("Copy tunnel", (dialog, which) -> copyRemoteTunnelAddress());
         } else if (termuxReady || internalTunnelSupported) {
-            builder.setPositiveButton("Abrir arquivos", (dialog, which) -> openFilesTab());
+            builder.setPositiveButton("Open files", (dialog, which) -> openFilesTab());
         }
 
         builder.show();
@@ -487,34 +492,34 @@ public class HostFragment extends Fragment {
             String sharedPath = LocalHostManager.getSharedWorkspacePath();
             workspaceValue.setText(state.workspacePrepared
                     ? state.workspacePath + "\nDownloads: " + sharedPath
-                    : "A base local ainda nao foi preparada.");
+                    : "Local setup is not prepared yet.");
         }
 
         if (loopbackValue != null) {
             String loopbackLabel;
             if (state.loopbackSelected) {
-                loopbackLabel = state.loopbackAddress + " ativo no launcher";
+                loopbackLabel = state.loopbackAddress + " active in launcher";
             } else if (state.loopbackSaved) {
-                loopbackLabel = state.loopbackAddress + " salvo, mas nao ativo";
+                loopbackLabel = state.loopbackAddress + " saved, not active";
             } else {
-                loopbackLabel = state.loopbackAddress + " ainda nao foi salvo";
+                loopbackLabel = state.loopbackAddress + " not saved yet";
             }
             loopbackValue.setText(loopbackLabel);
         }
 
         if (statusTitle != null) {
             if (hostReady) {
-                statusTitle.setText("Servidor local online");
+                statusTitle.setText("Local server online");
             } else if (hostRunning || hostStarting) {
-                statusTitle.setText("Runtime local em execucao");
+                statusTitle.setText("Local runtime running");
             } else if (hostErrored) {
-                statusTitle.setText("Falha ao ligar host");
+                statusTitle.setText("Failed to start host");
             } else if (!state.workspacePrepared) {
-                statusTitle.setText("Host local em preparacao");
+                statusTitle.setText("Preparing local host");
             } else if (HostShellEngine.hasRuntimeCandidate(requireContext())) {
-                statusTitle.setText("Runtime local encontrado");
+                statusTitle.setText("Local runtime found");
             } else {
-                statusTitle.setText("Base local pronta");
+                statusTitle.setText("Local base ready");
             }
         }
 
@@ -522,11 +527,11 @@ public class HostFragment extends Fragment {
             if (hostReady) {
                 statusBadge.setText("ONLINE");
             } else if (hostRunning || hostStarting) {
-                statusBadge.setText("INICIANDO");
+                statusBadge.setText("STARTING");
             } else if (hostErrored) {
-                statusBadge.setText("ERRO");
+                statusBadge.setText("ERROR");
             } else if (HostShellEngine.hasRuntimeCandidate(requireContext())) {
-                statusBadge.setText("PRONTO");
+                statusBadge.setText("READY");
             } else {
                 statusBadge.setText("BASE");
             }
@@ -534,37 +539,37 @@ public class HostFragment extends Fragment {
 
         if (statusBody != null) {
             if (hostReady) {
-                statusBody.setText("O host subiu na porta 7777 e ja pode receber jogadores locais. Se quiser chamar gente de fora da rede, abra o tunel remoto.");
+                statusBody.setText("The host is running on port 7777 and ready for local players. Open a remote tunnel to invite players outside your network.");
             } else if (hostRunning || hostStarting) {
                 if (TextUtils.isEmpty(runtimeMessage)) {
-                    statusBody.setText("O runtime foi iniciado e esta fechando a subida do servidor local agora.");
+                    statusBody.setText("The runtime has started and is finishing local server startup.");
                 } else {
                     statusBody.setText(runtimeMessage);
                 }
             } else if (hostErrored) {
                 statusBody.setText(TextUtils.isEmpty(runtimeMessage)
-                        ? "O host nao conseguiu iniciar. Toque em Ligar host para tentar preparar a base de novo."
+                        ? "The host failed to start. Tap Start host to re-prepare the setup and try again."
                         : runtimeMessage);
             } else if (!state.workspacePrepared) {
-                statusBody.setText("Toque em Ligar host para preparar a base, ativar o loopback e subir o servidor local automaticamente.");
+                statusBody.setText("Tap Start host to prepare files, enable loopback, and launch the local server automatically.");
             } else if (HostShellEngine.hasRuntimeCandidate(requireContext())) {
-                statusBody.setText("A base ja foi criada e o runtime ARM esta no pacote. O launcher ja consegue subir tudo em um toque.");
+                statusBody.setText("Files are ready and the ARM runtime is bundled. The launcher can start everything in one tap.");
             } else {
-                statusBody.setText("A estrutura local ja existe, mas esta build ainda nao trouxe um runtime ARM compativel para executar o host.");
+                statusBody.setText("The local folder structure exists, but this build did not include a compatible ARM runtime.");
             }
         }
 
         if (hostActionNote != null) {
             if (hostActionInFlight) {
-                hostActionNote.setText("Aguarde a acao atual terminar antes de tocar de novo.");
+                hostActionNote.setText("Wait for the current action to finish before tapping again.");
             } else if (hostReady) {
-                hostActionNote.setText("Host online. O botao de ligar fica travado ate voce desligar o servidor.");
+                hostActionNote.setText("Host online. Start stays disabled until you stop the server.");
             } else if (hostRunning || hostStarting) {
-                hostActionNote.setText("O servidor ja recebeu o comando de start. Espere a tela virar para o estado online.");
+                hostActionNote.setText("The server received the start command. Wait for the status to turn online.");
             } else if (hostErrored) {
-                hostActionNote.setText("A ultima tentativa falhou. Toque em Ligar host para refazer os links internos e tentar de novo.");
+                hostActionNote.setText("The last attempt failed. Tap Start host to rebuild internal links and try again.");
             } else {
-                hostActionNote.setText("Fluxo rapido: ligue o host, copie o LAN para a mesma rede e use o tunel remoto para testar pela internet.");
+                hostActionNote.setText("Quick flow: start the host, copy LAN for local network, and use remote tunnel to test over the internet.");
             }
         }
 
@@ -595,13 +600,13 @@ public class HostFragment extends Fragment {
             bootButton.setEnabled(canStart);
             bootButton.setAlpha(canStart ? 1f : 0.48f);
             if (hostActionInFlight && !hostBusyOrOnline) {
-                bootButton.setText("Ligando host...");
+                bootButton.setText("Starting host...");
             } else if (hostReady) {
                 bootButton.setText("Host online");
             } else if (hostStarting || hostRunning) {
-                bootButton.setText("Ligando host...");
+                bootButton.setText("Starting host...");
             } else {
-                bootButton.setText("Ligar host");
+                bootButton.setText("Start host");
             }
         }
 
@@ -609,9 +614,9 @@ public class HostFragment extends Fragment {
             stopButton.setEnabled(canStop);
             stopButton.setAlpha(canStop ? 1f : 0.48f);
             if (hostActionInFlight && hostBusyOrOnline) {
-                stopButton.setText("Desligando...");
+                stopButton.setText("Stopping...");
             } else {
-                stopButton.setText("Desligar host");
+                stopButton.setText("Stop host");
             }
         }
 
@@ -621,13 +626,13 @@ public class HostFragment extends Fragment {
             remoteTunnelButton.setEnabled(!remoteTunnelActionInFlight);
             remoteTunnelButton.setAlpha(remoteTunnelActionInFlight ? 0.56f : 1f);
             if (remoteTunnelActionInFlight) {
-                remoteTunnelButton.setText("Abrindo tunel...");
+                remoteTunnelButton.setText("Opening tunnel...");
             } else if (tunnelRunning && !TextUtils.isEmpty(tunnelState.publicUrl)) {
-                remoteTunnelButton.setText("Copiar remoto");
+                remoteTunnelButton.setText("Copy remote");
             } else if (tunnelRunning || tunnelState.isStarting()) {
-                remoteTunnelButton.setText("Abrindo...");
+                remoteTunnelButton.setText("Opening...");
             } else {
-                remoteTunnelButton.setText("Acesso remoto");
+                remoteTunnelButton.setText("Remote access");
             }
         }
     }

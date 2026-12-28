@@ -3,7 +3,6 @@
 #include "netgame.h"
 #include "../gui/gui.h"
 #include "../audiostream.h"
-#include "vendor/cef/SAMPMobileCef.h"
 
 // voice
 #include "../voice_new/MicroIcon.h"
@@ -62,7 +61,6 @@ CNetGame::CNetGame(const char* szHostOrIp, int iPort, const char *szPlayerName, 
     m_iPort = iPort;
 
 	m_pRakClient = RakNetworkFactory::GetRakClientInterface();
-	cef::initNetwork(m_pRakClient, ID_CUSTOM_CEF);
 	InitializePools();
 	
 	GetPlayerPool()->SetLocalPlayerName(szPlayerName);
@@ -297,10 +295,6 @@ void CNetGame::UpdateNetwork()
 		case ID_UNOCCUPIED_SYNC:
 			Packet_UnoccupiedSync(pkt);
 			break;
-
-		case ID_CUSTOM_CEF: // the previously specified ID in initNetwork
-    cef::handlePacket(pkt);
-    break;
 
 		case ID_TRAILER_SYNC:
 			Packet_TrailerSync(pkt);
@@ -551,7 +545,6 @@ void CNetGame::Packet_ConnectionSucceeded(Packet *pkt)
 	// voice
 	SpeakerList::Hide();
 	MicroIcon::Hide();
-	cef::handleServerConnection(); // <-- adicione aqui, no final
 }
 // 0.3.7
 void CNetGame::Packet_FailedInitializeEncription(Packet *pkt)

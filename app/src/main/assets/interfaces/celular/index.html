@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2002,9 +2002,9 @@
             <div class="preview-toast" id="previewToast"></div>
             <div class="runtime-hub" id="runtimeHub">
                 <div class="runtime-status" id="runtimeStatus">Live Sync</div>
-                <div class="runtime-copy" id="runtimeCopy">WebSocket, voz, GPS e audio 3D ativos</div>
+                <div class="runtime-copy" id="runtimeCopy">WebSocket, voice, GPS, and 3D audio active</div>
             </div>
-            <button class="voice-fab" id="voiceFab" type="button" aria-label="Acao por voz">
+            <button class="voice-fab" id="voiceFab" type="button" aria-label="Voice action">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M12 4a3 3 0 0 1 3 3v5a3 3 0 1 1-6 0V7a3 3 0 0 1 3-3Z" fill="#FFFFFF"/>
                     <path d="M7 11.5a5 5 0 0 0 10 0M12 16.5v3M9 19.5h6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
@@ -2012,13 +2012,13 @@
             </button>
 
             <footer class="system-nav">
-                <button class="nav-button" type="button" aria-label="Voltar" data-nav="back">
+                <button class="nav-button" type="button" aria-label="Back" data-nav="back">
                     <span class="nav-glyph glyph-triangle"></span>
                 </button>
-                <button class="nav-button" type="button" aria-label="Inicio" data-nav="home">
+                <button class="nav-button" type="button" aria-label="Home" data-nav="home">
                     <span class="nav-glyph glyph-circle"></span>
                 </button>
-                <button class="nav-button" type="button" aria-label="Recentes" data-nav="recent">
+                <button class="nav-button" type="button" aria-label="Recents" data-nav="recent">
                     <span class="nav-glyph glyph-square"></span>
                 </button>
             </footer>
@@ -2153,48 +2153,48 @@
     };
 
     const homeApps = [
-        { key: "whatsapp", label: "Zap", icon: "whatsapp", className: "wa", screen: "whatsapp-list" },
+        { key: "whatsapp", label: "Chat", icon: "whatsapp", className: "wa", screen: "whatsapp-list" },
         { key: "maps", label: "Maps", icon: "mapapp", className: "maps", screen: "maps-home" },
         { key: "instagram", label: "Instagram", icon: "instagram", className: "insta", screen: "instagram-feed" },
         { key: "threads", label: "Threads", icon: "threads", className: "threads", screen: "threads-home" },
         { key: "bank", label: "Nubank", icon: "bank", className: "bank", screen: "bank-home" },
         { key: "music", label: "Music", icon: "music", className: "music", screen: "music-home" },
-        { key: "olx", label: "OLX", icon: "olx", className: "olx", screen: "olx-home" },
+        { key: "olx", label: "Market", icon: "olx", className: "olx", screen: "olx-home" },
         { key: "tinder", label: "Tinder", icon: "tinder", className: "tinder", screen: "tinder-home" },
-        { key: "notas", label: "Notas", icon: "note", className: "note", screen: "notas-home" },
+        { key: "notas", label: "Notes", icon: "note", className: "note", screen: "notas-home" },
         { key: "ifood", label: "iFood", icon: "ifood", className: "ifood", screen: "ifood-home" },
         { key: "uber", label: "Uber", icon: "uber", className: "uber", screen: "uber-home" },
         { key: "news", label: "News", icon: "news", className: "news", screen: "news-home" },
         { key: "bitco", label: "Bitco", icon: "diamond", className: "diamond", screen: "bitco-home" },
         { key: "calc", label: "Calc", icon: "calculator", className: "calc", screen: "calc-home" },
-        { key: "memo", label: "Anot.", icon: "memo", className: "memo", screen: "memo-home" },
-        { key: "campo", label: "Campo Min.", icon: "compass", className: "compass", screen: "campo-home" }
+        { key: "memo", label: "Memo", icon: "memo", className: "memo", screen: "memo-home" },
+        { key: "campo", label: "Mines", icon: "compass", className: "compass", screen: "campo-home" }
     ];
 
     const singleApp = { key: "taco", label: "Taco", icon: "taco", className: "taco", screen: "taco-home" };
 
     const whatsappChats = [
-        { id: "mafe", name: "Mafe", preview: "Vi seu story, passa no Nu depois.", time: "00:58", unread: 2, tone: "green" },
-        { id: "suporte", name: "Suporte RP", preview: "Instagram novo liberado no celular.", time: "00:43", unread: 1, tone: "blue" },
-        { id: "bruna", name: "Bruna", preview: "Manda a localizacao quando sair.", time: "Ontem", unread: 0, tone: "pink" },
-        { id: "bank", name: "Nubank", preview: "Seu saldo rende 100% do CDI.", time: "Ontem", unread: 0, tone: "red" }
+        { id: "mafe", name: "Mafe", preview: "Saw your story, swing by the bank later.", time: "00:58", unread: 2, tone: "green" },
+        { id: "suporte", name: "RP Support", preview: "New Instagram app is live on your phone.", time: "00:43", unread: 1, tone: "blue" },
+        { id: "bruna", name: "Bruna", preview: "Send your location when you head out.", time: "Yesterday", unread: 0, tone: "pink" },
+        { id: "bank", name: "Nubank", preview: "Your balance earns interest daily.", time: "Yesterday", unread: 0, tone: "red" }
     ];
 
     const whatsappMessages = {
         mafe: [
-            { from: "them", text: "O celular ficou bonito demais agora.", time: "00:51" },
-            { from: "me", text: "To deixando igual ao original, ja ja fecho tudo.", time: "00:53" },
-            { from: "them", text: "Perfeito. Passa no Nu depois e posta no insta.", time: "00:58" }
+            { from: "them", text: "The phone looks super clean now.", time: "00:51" },
+            { from: "me", text: "Polishing the final details, almost ready.", time: "00:53" },
+            { from: "them", text: "Nice. Check your bank balance and post on Insta.", time: "00:58" }
         ],
         suporte: [
-            { from: "them", text: "WhatsApp, Instagram e Nubank ja estao conectados no launcher.", time: "00:39" },
-            { from: "me", text: "Boa, vou testar tudo no aparelho.", time: "00:43" }
+            { from: "them", text: "WhatsApp, Instagram, and Nubank are all connected in the launcher.", time: "00:39" },
+            { from: "me", text: "Awesome, testing everything on the device now.", time: "00:43" }
         ],
         bruna: [
-            { from: "them", text: "Quando sair me manda a localizacao no Zap.", time: "Ontem" }
+            { from: "them", text: "Send me your location on chat when you leave.", time: "Yesterday" }
         ],
         bank: [
-            { from: "them", text: "Seu rendimento diario caiu na conta.", time: "Ontem" }
+            { from: "them", text: "Your daily interest payout has been credited.", time: "Yesterday" }
         ]
     };
 
@@ -2210,141 +2210,141 @@
         {
             id: "post-1",
             user: "nizin.ofc",
-            place: "Centro de Los Santos",
+            place: "Downtown Los Santos",
             likes: 1284,
-            caption: "Layout novo no celular do RP. Tudo abrindo por dentro, igual app original.",
-            badge: "Atualizacao",
+            caption: "Fresh RP phone layout. Every app opens smoothly right inside the screen.",
+            badge: "Update",
             media: "linear-gradient(145deg, #1b2439 0%, #45558d 28%, #ff6f61 100%)"
         },
         {
             id: "post-2",
             user: "nubank.rp",
-            place: "Conta digital",
+            place: "Digital account",
             likes: 812,
-            caption: "Conta roxa pronta. Pix, cartao e saldo tudo dentro do mesmo app.",
-            badge: "Conta roxa",
+            caption: "Purple account ready. Transfers, cards, and balance all in one app.",
+            badge: "Purple Card",
             media: "linear-gradient(145deg, #2a0e47 0%, #7b10cf 48%, #cb8cff 100%)"
         }
     ];
 
     const bankTransactions = [
-        { icon: "NU", title: "Saldo rendendo na conta", subtitle: "Hoje, 01:12", value: "+ R$ 12,74" },
-        { icon: "PX", title: "Pix enviado para Mafe", subtitle: "Hoje, 00:46", value: "- R$ 850,00" },
-        { icon: "CC", title: "Fatura do cartao atualizada", subtitle: "Ontem", value: "R$ 1.842,39" }
+        { icon: "NU", title: "Account interest earned", subtitle: "Today, 01:12", value: "+ $12.74" },
+        { icon: "TR", title: "Transfer sent to Mafe", subtitle: "Today, 00:46", value: "- $850.00" },
+        { icon: "CC", title: "Card statement updated", subtitle: "Yesterday", value: "$1,842.39" }
     ];
 
     const utilityApps = {
         threads: {
             title: "Threads",
-            subtitle: "Conversa rapida da cidade",
+            subtitle: "City quick feed",
             pill: "Social",
             accent: "#1f2937",
             accentDeep: "#05070b",
             bg: "#0f1217",
             bgDeep: "#050608",
             hero: {
-                eyebrow: "Agora",
-                title: "Fios da comunidade e atualizacoes do RP",
-                text: "Acompanhe avisos curtos, tendencias da cidade e postagens da madrugada sem sair do celular."
+                eyebrow: "Now",
+                title: "Community threads and RP server updates",
+                text: "Follow short alerts, city trends, and late-night posts without closing your phone."
             },
             stats: [
                 { value: "1.2k", label: "posts" },
                 { value: "84", label: "online" },
-                { value: "7", label: "fixados" }
+                { value: "7", label: "pinned" }
             ],
             cards: [
-                { eyebrow: "nizin.ofc", title: "Celular novo no ar", text: "WhatsApp, Maps, Music e Nubank agora ficam organizados por app." },
-                { eyebrow: "mod", title: "Anuncio rapido", text: "Use o app News para receber eventos e temas ao vivo do servidor." }
+                { eyebrow: "nizin.ofc", title: "New phone is live", text: "WhatsApp, Maps, Music, and Nubank are now organized app by app." },
+                { eyebrow: "mod", title: "Quick announcement", text: "Use the News app to receive live server events and themes." }
             ],
             actions: [
-                { label: "Novo fio", command: "/doc", primary: true },
-                { label: "Regras", command: "/ajuda" }
+                { label: "New thread", command: "/doc", primary: true },
+                { label: "Rules", command: "/ajuda" }
             ]
         },
         olx: {
-            title: "OLX RP",
-            subtitle: "Classificados da cidade",
-            pill: "Mercado",
+            title: "Market RP",
+            subtitle: "City classifieds",
+            pill: "Market",
             accent: "#8b5cf6",
             accentDeep: "#4c1d95",
             bg: "#120a22",
             bgDeep: "#07040e",
             hero: {
-                eyebrow: "Destque",
-                title: "Compra e venda sem sair do carro",
-                text: "Anuncios de veiculos, casas e itens raros com acesso rapido ao ponto do vendedor."
+                eyebrow: "Featured",
+                title: "Buy and sell without leaving your car",
+                text: "Listings for vehicles, houses, and rare items with quick GPS routing to the seller."
             },
             stats: [
-                { value: "143", label: "anuncios" },
-                { value: "12", label: "novos" },
-                { value: "24h", label: "suporte" }
+                { value: "143", label: "listings" },
+                { value: "12", label: "new" },
+                { value: "24h", label: "support" }
             ],
             cards: [
-                { eyebrow: "Veiculo", title: "Sultan 2.0", text: "R$ 89.000 | falar com Joao no Centro" },
-                { eyebrow: "Imovel", title: "Casa no Vinewood", text: "Garagem dupla, portao e vista para o lago." }
+                { eyebrow: "Vehicle", title: "Sultan 2.0", text: "$89,000 | talk to John Downtown" },
+                { eyebrow: "Property", title: "Vinewood House", text: "Double garage, electric gate, and lake view." }
             ],
             actions: [
-                { label: "Abrir loja", command: "/loja", primary: true },
-                { label: "Trazer rota", command: "/gps" }
+                { label: "Open shop", command: "/loja", primary: true },
+                { label: "Set route", command: "/gps" }
             ]
         },
         tinder: {
             title: "Tinder",
-            subtitle: "Perfis por perto",
+            subtitle: "Profiles nearby",
             pill: "Match",
             accent: "#fb7185",
             accentDeep: "#be123c",
             bg: "#19070b",
             bgDeep: "#090304",
             hero: {
-                eyebrow: "Noite",
-                title: "Matches, likes e convites da madrugada",
-                text: "Veja quem esta por perto, combine uma rota e solte a localizacao direto no Zap."
+                eyebrow: "Tonight",
+                title: "Matches, likes, and late-night hangouts",
+                text: "See who is nearby, set a meetup route, and drop your location straight in chat."
             },
             stats: [
-                { value: "12", label: "perfis" },
+                { value: "12", label: "profiles" },
                 { value: "3", label: "likes" },
                 { value: "2", label: "matches" }
             ],
             cards: [
-                { eyebrow: "Mafe, 21", title: "Centro de LS", text: "Curte roleplay, corrida e foto no espelho do carro." },
-                { eyebrow: "Bianca, 24", title: "Praia", text: "Topa encontrar no restaurante Taco depois do servidor." }
+                { eyebrow: "Mafe, 21", title: "Downtown LS", text: "Loves roleplay, street racing, and car mirror selfies." },
+                { eyebrow: "Bianca, 24", title: "Beach", text: "Down to meet up at Taco restaurant after shift." }
             ],
             actions: [
-                { label: "Mandar local", command: "/gps", primary: true },
-                { label: "Abrir chat", screen: "whatsapp-list" }
+                { label: "Send location", command: "/gps", primary: true },
+                { label: "Open chat", screen: "whatsapp-list" }
             ]
         },
         notas: {
-            title: "Notas",
-            subtitle: "Checklist do dia",
+            title: "Notes",
+            subtitle: "Daily checklist",
             pill: "Planner",
             accent: "#f59e0b",
             accentDeep: "#b45309",
             bg: "#1b1404",
             bgDeep: "#090602",
             hero: {
-                eyebrow: "Hoje",
-                title: "Tudo importante antes de sair para a cidade",
-                text: "Guardar dinheiro no Nu, mandar rota no Maps e responder o grupo do suporte."
+                eyebrow: "Today",
+                title: "Everything to check before heading into the city",
+                text: "Deposit cash in Nubank, set your Maps route, and reply to the support chat."
             },
             stats: [
-                { value: "05", label: "tarefas" },
-                { value: "02", label: "urgentes" },
+                { value: "05", label: "tasks" },
+                { value: "02", label: "urgent" },
                 { value: "sync", label: "local" }
             ],
             cards: [
-                { eyebrow: "01", title: "Passar no banco", text: "Separar saldo para combustivel e compras da noite." },
-                { eyebrow: "02", title: "Verificar inventory", text: "Conferir celular, chave, documento e lockpick." }
+                { eyebrow: "01", title: "Stop by the bank", text: "Set aside cash for fuel and tonight's shopping." },
+                { eyebrow: "02", title: "Check inventory", text: "Verify phone, keys, ID card, and lockpick." }
             ],
             actions: [
-                { label: "Abrir docs", command: "/doc", primary: true },
-                { label: "Inventario", action: "inventory" }
+                { label: "Open docs", command: "/doc", primary: true },
+                { label: "Inventory", action: "inventory" }
             ]
         },
         ifood: {
             title: "iFood",
-            subtitle: "Entrega rapida",
+            subtitle: "Fast delivery",
             pill: "Delivery",
             accent: "#ef4444",
             accentDeep: "#991b1b",
@@ -2352,81 +2352,81 @@
             bgDeep: "#090303",
             hero: {
                 eyebrow: "Promo",
-                title: "Hamburguer, pizza e combo para madrugada",
-                text: "Peca dentro do celular e acompanhe a entrega com tempo, cupom e rota."
+                title: "Burgers, pizza, and late-night combos",
+                text: "Order right from your phone and track delivery time, coupons, and route."
             },
             stats: [
-                { value: "18m", label: "tempo" },
-                { value: "R$15", label: "cupom" },
-                { value: "23", label: "lojas" }
+                { value: "18m", label: "time" },
+                { value: "$15", label: "coupon" },
+                { value: "23", label: "stores" }
             ],
             cards: [
-                { eyebrow: "Burger House", title: "Combo duplo + refri", text: "Entrega em 18 min | frete gratis" },
-                { eyebrow: "Taco Express", title: "Kit da madrugada", text: "2 tacos, fritas e molho especial." }
+                { eyebrow: "Burger House", title: "Double combo + soda", text: "18 min delivery | free shipping" },
+                { eyebrow: "Taco Express", title: "Midnight box", text: "2 tacos, fries, and special sauce." }
             ],
             actions: [
-                { label: "Rastrear", command: "/gps", primary: true },
-                { label: "Pedir", command: "/atm" }
+                { label: "Track order", command: "/gps", primary: true },
+                { label: "Order now", command: "/atm" }
             ]
         },
         uber: {
             title: "Uber",
-            subtitle: "Corrida e rota",
+            subtitle: "Rides and routes",
             pill: "Ride",
             accent: "#111827",
             accentDeep: "#020617",
             bg: "#0b0d12",
             bgDeep: "#030406",
             hero: {
-                eyebrow: "Chegada",
-                title: "Seu motorista esta a 4 minutos",
-                text: "Rota para o Centro ja pronta com estimativa, valor e placa visiveis."
+                eyebrow: "Arriving",
+                title: "Your driver is 4 minutes away",
+                text: "Downtown route ready with ETA, fare estimate, and license plate visible."
             },
             stats: [
                 { value: "4 min", label: "eta" },
-                { value: "R$21", label: "preco" },
-                { value: "LS-9021", label: "placa" }
+                { value: "$21", label: "fare" },
+                { value: "LS-9021", label: "plate" }
             ],
             cards: [
-                { eyebrow: "Motorista", title: "Carlos | Prisma preto", text: "4.98 estrelas | chegando pela avenida principal." },
-                { eyebrow: "Parada", title: "Delegacia Central", text: "Trajeto rapido ativado com desvio leve no Centro." }
+                { eyebrow: "Driver", title: "Carlos | Black Sedan", text: "4.98 rating | arriving via main avenue." },
+                { eyebrow: "Stop", title: "Central Station", text: "Fast route active with a light Downtown detour." }
             ],
             actions: [
-                { label: "Chamar", command: "/casa", primary: true },
-                { label: "Trazer rota", command: "/gps" }
+                { label: "Request", command: "/casa", primary: true },
+                { label: "Set route", command: "/gps" }
             ]
         },
         news: {
             title: "News",
-            subtitle: "Painel oficial do servidor",
+            subtitle: "Official server panel",
             pill: "Live",
             accent: "#3b82f6",
             accentDeep: "#1d4ed8",
             bg: "#08101f",
             bgDeep: "#02050b",
             hero: {
-                eyebrow: "Agora",
-                title: "Anuncios, eventos e tema ao vivo",
-                text: "Acompanhe tudo em tempo real sem sair do celular ou precisar relogar no servidor."
+                eyebrow: "Now",
+                title: "Announcements, events, and live themes",
+                text: "Follow everything in real time without closing your phone or relogging."
             },
             stats: [
-                { value: "04", label: "eventos" },
+                { value: "04", label: "events" },
                 { value: "WS", label: "sync" },
-                { value: "CDN", label: "ativos" }
+                { value: "CDN", label: "assets" }
             ],
             cards: [
-                { eyebrow: "Malha", title: "Status do live sync", text: "As mensagens globais aparecem aqui e no hub do celular." },
-                { eyebrow: "Evento", title: "Noite premium", text: "Tema visual e anuncios podem mudar em tempo real." }
+                { eyebrow: "Network", title: "Live sync status", text: "Global messages appear here and in the phone hub." },
+                { eyebrow: "Event", title: "Premium Night", text: "Visual theme and announcements can update live." }
             ],
             actions: [
-                { label: "Tema azul", liveTheme: "blue", primary: true },
-                { label: "Tema amber", liveTheme: "amber" },
-                { label: "Anunciar", liveAnnounce: true }
+                { label: "Blue theme", liveTheme: "blue", primary: true },
+                { label: "Amber theme", liveTheme: "amber" },
+                { label: "Broadcast", liveAnnounce: true }
             ]
         },
         bitco: {
             title: "Bitco",
-            subtitle: "Carteira digital",
+            subtitle: "Digital wallet",
             pill: "Crypto",
             accent: "#e11d48",
             accentDeep: "#7f1d1d",
@@ -2434,80 +2434,80 @@
             bgDeep: "#060304",
             hero: {
                 eyebrow: "Wallet",
-                title: "Saldo, variacao e ordens rapidas",
-                text: "Acompanhe a carteira da cidade e mande fundos para sua conta principal."
+                title: "Balance, market changes, and quick orders",
+                text: "Track your city crypto wallet and send funds to your main bank account."
             },
             stats: [
                 { value: "0.482", label: "btc" },
                 { value: "+8.2%", label: "24h" },
-                { value: "R$ 182k", label: "saldo" }
+                { value: "$182k", label: "balance" }
             ],
             cards: [
-                { eyebrow: "Mercado", title: "Alta nas ultimas horas", text: "Movimento forte desde a abertura da madrugada." },
-                { eyebrow: "Transferencia", title: "Enviar para Nubank", text: "Converta saldo e leve para a conta roxa quando quiser." }
+                { eyebrow: "Market", title: "Up over recent hours", text: "Strong volume since midnight market open." },
+                { eyebrow: "Transfer", title: "Send to Nubank", text: "Convert funds and transfer to your purple account anytime." }
             ],
             actions: [
-                { label: "Comprar", command: "/loja", primary: true },
-                { label: "Vender", command: "/atm" }
+                { label: "Buy", command: "/loja", primary: true },
+                { label: "Sell", command: "/atm" }
             ]
         },
         memo: {
-            title: "Anotacoes",
-            subtitle: "Blocos rapidos",
+            title: "Memos",
+            subtitle: "Quick notes",
             pill: "Memo",
             accent: "#facc15",
             accentDeep: "#ca8a04",
             bg: "#1b1608",
             bgDeep: "#090703",
             hero: {
-                eyebrow: "Fixado",
-                title: "Informacoes que voce consulta toda hora",
-                text: "Codigos, enderecos, apelidos e lembretes rapidos organizados em um unico lugar."
+                eyebrow: "Pinned",
+                title: "Info you check all the time",
+                text: "Codes, addresses, plates, and quick reminders organized in one place."
             },
             stats: [
-                { value: "03", label: "blocos" },
-                { value: "12", label: "linhas" },
+                { value: "03", label: "blocks" },
+                { value: "12", label: "lines" },
                 { value: "local", label: "sync" }
             ],
             cards: [
-                { eyebrow: "Garagem", title: "Elegy prata", text: "Placa LSX-1124 | vaga 14 do predio." },
-                { eyebrow: "Contato", title: "Suporte RP", text: "Chamar no Zap antes das atualizacoes grandes." }
+                { eyebrow: "Garage", title: "Silver Elegy", text: "Plate LSX-1124 | building spot 14." },
+                { eyebrow: "Contact", title: "RP Support", text: "Message on chat before major updates." }
             ],
             actions: [
-                { label: "Salvar docs", command: "/doc", primary: true },
-                { label: "Copiar rota", command: "/gps" }
+                { label: "Save docs", command: "/doc", primary: true },
+                { label: "Copy route", command: "/gps" }
             ]
         },
         campo: {
-            title: "Campo Min.",
-            subtitle: "Radar de risco",
-            pill: "Tatico",
+            title: "Mines",
+            subtitle: "Risk radar",
+            pill: "Tactical",
             accent: "#ef4444",
             accentDeep: "#991b1b",
             bg: "#170809",
             bgDeep: "#090304",
             hero: {
                 eyebrow: "Arena",
-                title: "Leia o terreno antes de entrar na area quente",
-                text: "Resumo rapido de risco, saida segura e suporte no ponto mais proximo."
+                title: "Read the terrain before entering a hot zone",
+                text: "Quick risk overview, safe exits, and backup at the nearest point."
             },
             stats: [
-                { value: "24", label: "zonas" },
-                { value: "03", label: "seguras" },
+                { value: "24", label: "zones" },
+                { value: "03", label: "safe" },
                 { value: "x4.2", label: "bonus" }
             ],
             cards: [
-                { eyebrow: "Risco", title: "Centro em alerta medio", text: "Movimento intenso, mantenha rota curta e saida aberta." },
-                { eyebrow: "Suporte", title: "Base tatica ativa", text: "Equipe disponivel no bairro ao lado." }
+                { eyebrow: "Risk", title: "Downtown on medium alert", text: "Heavy traffic, keep routes short and exits clear." },
+                { eyebrow: "Support", title: "Tactical base active", text: "Team standing by in the neighboring district." }
             ],
             actions: [
-                { label: "Abrir ajuda", command: "/ajuda", primary: true },
-                { label: "Trazer rota", command: "/gps" }
+                { label: "Open help", command: "/ajuda", primary: true },
+                { label: "Set route", command: "/gps" }
             ]
         },
         taco: {
             title: "Taco",
-            subtitle: "Lanchonete oficial",
+            subtitle: "Official diner",
             pill: "Food",
             accent: "#dc2626",
             accentDeep: "#991b1b",
@@ -2515,43 +2515,43 @@
             bgDeep: "#070202",
             hero: {
                 eyebrow: "Delivery",
-                title: "Seu combo favorito direto no celular",
-                text: "Peça tacos, acompanhe a entrega e solte animacao de refeicao sem sair da home."
+                title: "Your favorite combo straight to your phone",
+                text: "Order tacos, track delivery, and trigger an eating animation right from home."
             },
             stats: [
-                { value: "12m", label: "entrega" },
-                { value: "4.9", label: "avaliacao" },
-                { value: "24h", label: "aberto" }
+                { value: "12m", label: "delivery" },
+                { value: "4.9", label: "rating" },
+                { value: "24h", label: "open" }
             ],
             cards: [
-                { eyebrow: "Combo", title: "2 tacos + fritas", text: "Pedido mais vendido nas madrugadas do servidor." },
-                { eyebrow: "Retirada", title: "Loja do Centro", text: "Retire no balcao ou envie rota para o motorista." }
+                { eyebrow: "Combo", title: "2 tacos + fries", text: "Most ordered late-night meal on the server." },
+                { eyebrow: "Pickup", title: "Downtown Store", text: "Pick up at the counter or send a route to the driver." }
             ],
             actions: [
-                { label: "Animacao", command: "/anim", primary: true },
-                { label: "Ver rota", command: "/gps" }
+                { label: "Animation", command: "/anim", primary: true },
+                { label: "View route", command: "/gps" }
             ]
         }
     };
 
     const recentMeta = {
-        whatsapp: { label: "WhatsApp", preview: "Conversas, chat e respostas locais." },
-        maps: { label: "Maps", preview: "Mapa do jogo, rota, zoom e atalhos rapidos." },
-        instagram: { label: "Instagram", preview: "Stories, feed, likes e acesso VIP." },
-        threads: { label: "Threads", preview: "Fios curtos da comunidade da cidade." },
-        bank: { label: "Nubank", preview: "Conta roxa, pix, cartao e atalhos." },
-        music: { label: "Music", preview: "Radio com audio 3D e salas diferentes." },
-        olx: { label: "OLX", preview: "Classificados, vendas e rota ate o vendedor." },
-        tinder: { label: "Tinder", preview: "Perfis, likes e localizacao rapida." },
-        notas: { label: "Notas", preview: "Checklist e tarefas do dia." },
-        ifood: { label: "iFood", preview: "Pedidos e acompanhamento da entrega." },
-        uber: { label: "Uber", preview: "Corrida ativa com ETA e rota." },
-        news: { label: "News", preview: "Anuncios, tema e live sync." },
-        bitco: { label: "Bitco", preview: "Carteira digital e variacao da madrugada." },
-        calc: { label: "Calc", preview: "Calculadora funcional dentro do celular." },
-        memo: { label: "Anotacoes", preview: "Blocos e lembretes fixados." },
-        campo: { label: "Campo Min.", preview: "Painel tatico com risco e suporte." },
-        taco: { label: "Taco", preview: "Lanchonete com rota e animacao." }
+        whatsapp: { label: "WhatsApp", preview: "Chats, messaging, and quick replies." },
+        maps: { label: "Maps", preview: "Game map, routes, zoom, and quick pins." },
+        instagram: { label: "Instagram", preview: "Stories, feed, likes, and VIP access." },
+        threads: { label: "Threads", preview: "Short community threads around the city." },
+        bank: { label: "Nubank", preview: "Purple account, transfers, card, and shortcuts." },
+        music: { label: "Music", preview: "3D spatial radio and custom room presets." },
+        olx: { label: "Market", preview: "Classifieds, sales, and routes to sellers." },
+        tinder: { label: "Tinder", preview: "Nearby profiles, likes, and quick location." },
+        notas: { label: "Notes", preview: "Daily checklist and tasks." },
+        ifood: { label: "iFood", preview: "Orders and live delivery tracking." },
+        uber: { label: "Uber", preview: "Active ride with ETA and route." },
+        news: { label: "News", preview: "Announcements, themes, and live sync." },
+        bitco: { label: "Bitco", preview: "Digital wallet and overnight price moves." },
+        calc: { label: "Calc", preview: "Working calculator inside the phone." },
+        memo: { label: "Memos", preview: "Pinned notes and reminders." },
+        campo: { label: "Mines", preview: "Tactical panel with zone risk and backup." },
+        taco: { label: "Taco", preview: "Diner with GPS route and food animation." }
     };
 
     const topLevelScreens = {
@@ -2603,7 +2603,7 @@
         likedPosts: new Set(),
         bankTab: "overview",
         bankBalanceVisible: true,
-        liveAnnouncement: "Maps no celular, audio ativo e sync ao vivo",
+        liveAnnouncement: "Phone maps, active audio, and live sync",
         mapZoom: 1.08,
         calcDisplay: "0",
         calcStoredValue: null,
@@ -2653,21 +2653,21 @@
             callBridge("runCommand", command);
         }
         if (isPreview) {
-            showPreviewToast(label || command || "Comando executado");
+            showPreviewToast(label || command || "Command executed");
         }
     }
 
     function openInventory() {
         callBridge("openInventory");
         if (isPreview) {
-            showPreviewToast("Inventario acionado");
+            showPreviewToast("Inventory opened");
         }
     }
 
     function closePhone() {
         callBridge("closePhone");
         if (isPreview) {
-            showPreviewToast("Fechar celular");
+            showPreviewToast("Close phone");
         }
     }
 
@@ -2726,7 +2726,7 @@
             return;
         }
         if (config.command) {
-            dispatchCommand(config.command, `${config.label || "App"} acionado`);
+            dispatchCommand(config.command, `${config.label || "App"} opened`);
         }
     }
 
@@ -2735,7 +2735,7 @@
         button.className = className;
         button.type = "button";
         button.dataset.appKey = config.key;
-        button.setAttribute("aria-label", config.label || "Atalho");
+        button.setAttribute("aria-label", config.label || "Shortcut");
         button.innerHTML = `
             <div class="icon-tile ${config.className}">${iconLibrary[config.icon] || ""}</div>
             ${config.label ? `<span class="app-label">${config.label}</span>` : ""}
@@ -2764,7 +2764,7 @@
                     <header class="app-topbar whatsapp-topbar">
                         <div>
                             <div class="whatsapp-title">WhatsApp</div>
-                            <div class="app-subtitle">Conectado ao celular do RP</div>
+                            <div class="app-subtitle">Connected to RP phone</div>
                         </div>
                         <div class="app-tools">
                             <span class="mini-line"></span>
@@ -2808,7 +2808,7 @@
                         <button class="surface-button" type="button" data-nav="back">‹</button>
                         <div>
                             <div class="whatsapp-title">${chat.name}</div>
-                            <div class="app-subtitle">online agora</div>
+                            <div class="app-subtitle">online now</div>
                         </div>
                         <div class="app-tools">
                             <span class="mini-dot"></span>
@@ -2825,12 +2825,12 @@
                     </div>
                     <div>
                         <div class="wa-quick-row">
-                            <button class="mini-action" type="button" data-quick-reply="Partiu Nu agora.">Nu</button>
-                            <button class="mini-action" type="button" data-quick-reply="Te mando no insta ja.">Insta</button>
-                            <button class="mini-action" type="button" data-command="/gps">Local</button>
+                            <button class="mini-action" type="button" data-quick-reply="Heading to the bank now.">Bank</button>
+                            <button class="mini-action" type="button" data-quick-reply="Sending it on Insta soon.">Insta</button>
+                            <button class="mini-action" type="button" data-command="/gps">Pin</button>
                         </div>
                         <form class="wa-composer" data-chat-form>
-                            <input class="wa-input" id="waDraft" type="text" placeholder="Mensagem..." autocomplete="off">
+                            <input class="wa-input" id="waDraft" type="text" placeholder="Message..." autocomplete="off">
                             <button class="wa-send" type="submit">OK</button>
                         </form>
                     </div>
@@ -2889,12 +2889,12 @@
                                         <button class="ig-icon" type="button">⌑</button>
                                     </div>
                                     <div class="ig-copy">
-                                        <div class="ig-likes">${likes.toLocaleString("pt-BR")} curtidas</div>
+                                        <div class="ig-likes">${likes.toLocaleString("en-US")} likes</div>
                                         <div class="ig-caption"><strong>${post.user}</strong>${post.caption}</div>
                                         <div class="ig-chip-row">
-                                            <button class="ig-chip" type="button" data-command="/loja">Loja VIP</button>
-                                            <button class="ig-chip" type="button" data-command="/gps">Local</button>
-                                            <button class="ig-chip" type="button" data-command="/doc">Perfil RP</button>
+                                            <button class="ig-chip" type="button" data-command="/loja">VIP Shop</button>
+                                            <button class="ig-chip" type="button" data-command="/gps">Location</button>
+                                            <button class="ig-chip" type="button" data-command="/doc">RP Profile</button>
                                         </div>
                                     </div>
                                 </article>
@@ -2914,91 +2914,91 @@
     }
 
     function renderBank() {
-        const hiddenBalance = "R$ •••••";
-        const balance = state.bankBalanceVisible ? "R$ 28.540,90" : hiddenBalance;
+        const hiddenBalance = "$ •••••";
+        const balance = state.bankBalanceVisible ? "$28,540.90" : hiddenBalance;
         const content = state.bankTab === "pix"
             ? `
                 <div class="bank-action-grid">
                     <button class="bank-action-card bank-command" type="button" data-command="/atm">
-                        <small>Pix</small>
-                        <strong>Transferir agora</strong>
+                        <small>Transfer</small>
+                        <strong>Send money now</strong>
                     </button>
                     <button class="bank-action-card bank-command" type="button" data-command="/doc">
                         <small>Docs</small>
-                        <strong>Identidade bancaria</strong>
+                        <strong>Bank identity</strong>
                     </button>
                     <button class="bank-action-card bank-command" type="button" data-command="/gps">
-                        <small>Mapa</small>
-                        <strong>Agencias proximas</strong>
+                        <small>Map</small>
+                        <strong>Nearby branches</strong>
                     </button>
                     <button class="bank-action-card bank-command" type="button" data-command="/casa">
-                        <small>Casa</small>
-                        <strong>Pagar propriedade</strong>
+                        <small>House</small>
+                        <strong>Pay property</strong>
                     </button>
                 </div>
-                <button class="bank-primary" type="button" data-command="/atm">Abrir ATM</button>
+                <button class="bank-primary" type="button" data-command="/atm">Open ATM</button>
             `
             : state.bankTab === "cards"
                 ? `
                     <div class="bank-row">
                         <div class="bank-mini-card">
-                            <small>Cartao</small>
-                            <strong>Final 0931</strong>
+                            <small>Card</small>
+                            <strong>Ending 0931</strong>
                         </div>
                         <div class="bank-mini-card">
-                            <small>Limite</small>
-                            <strong>R$ 12.000</strong>
+                            <small>Limit</small>
+                            <strong>$12,000</strong>
                         </div>
                         <div class="bank-mini-card">
-                            <small>Fatura</small>
-                            <strong>R$ 1.842</strong>
+                            <small>Bill</small>
+                            <strong>$1,842</strong>
                         </div>
                     </div>
                     <div class="bank-list">
                         <div class="bank-item">
                             <span class="bank-item-icon">CR</span>
-                            <div><strong>Credito disponivel</strong><small>Atualizado agora</small></div>
-                            <span class="bank-item-value">R$ 10.158</span>
+                            <div><strong>Available credit</strong><small>Updated just now</small></div>
+                            <span class="bank-item-value">$10,158</span>
                         </div>
                         <div class="bank-item">
                             <span class="bank-item-icon">PT</span>
-                            <div><strong>Parcelas em aberto</strong><small>2 ativas</small></div>
-                            <span class="bank-item-value">R$ 620</span>
+                            <div><strong>Open installments</strong><small>2 active</small></div>
+                            <span class="bank-item-value">$620</span>
                         </div>
                     </div>
-                    <button class="bank-primary" type="button" data-command="/atm">Gerenciar conta</button>
+                    <button class="bank-primary" type="button" data-command="/atm">Manage account</button>
                 `
                 : `
                     <div class="bank-row">
                         <div class="bank-mini-card">
-                            <small>Pix</small>
-                            <strong>Disponivel</strong>
+                            <small>Transfer</small>
+                            <strong>Available</strong>
                         </div>
                         <div class="bank-mini-card">
-                            <small>Limite</small>
-                            <strong>R$ 12.000</strong>
+                            <small>Limit</small>
+                            <strong>$12,000</strong>
                         </div>
                         <div class="bank-mini-card">
-                            <small>Conta</small>
+                            <small>Account</small>
                             <strong>Premium</strong>
                         </div>
                     </div>
                     <div class="bank-action-grid">
                         <button class="bank-action-card bank-command" type="button" data-command="/atm">
-                            <small>Atalho</small>
-                            <strong>Acessar ATM</strong>
+                            <small>Shortcut</small>
+                            <strong>Access ATM</strong>
                         </button>
                         <button class="bank-action-card bank-command" type="button" data-command="/loja">
                             <small>VIP</small>
-                            <strong>Loja bancaria</strong>
+                            <strong>Bank store</strong>
                         </button>
                         <button class="bank-action-card bank-command" type="button" data-command="/doc">
                             <small>Docs</small>
-                            <strong>Extrato rapido</strong>
+                            <strong>Quick statement</strong>
                         </button>
                         <button class="bank-action-card bank-command" type="button" data-command="/casa">
-                            <small>Casa</small>
-                            <strong>Pagamentos</strong>
+                            <small>House</small>
+                            <strong>Payments</strong>
                         </button>
                     </div>
                     <div class="bank-list">
@@ -3013,7 +3013,7 @@
                             </div>
                         `).join("")}
                     </div>
-                    <button class="bank-primary" type="button" data-command="/atm">Entrar no Bank</button>
+                    <button class="bank-primary" type="button" data-command="/atm">Enter Bank</button>
                 `;
 
         return `
@@ -3024,7 +3024,7 @@
                             <span class="bank-mark">B</span>
                             <div>
                                 <div class="app-title">BANK</div>
-                                <div class="app-subtitle">Conta principal conectada</div>
+                                <div class="app-subtitle">Primary account connected</div>
                             </div>
                         </div>
                         <div class="app-tools">
@@ -3035,15 +3035,15 @@
                     </header>
                     <div class="bank-shell">
                         <div class="bank-tabs">
-                            <button class="bank-tab ${state.bankTab === "overview" ? "active" : ""}" type="button" data-bank-tab="overview">Resumo</button>
-                            <button class="bank-tab ${state.bankTab === "pix" ? "active" : ""}" type="button" data-bank-tab="pix">Pix</button>
-                            <button class="bank-tab ${state.bankTab === "cards" ? "active" : ""}" type="button" data-bank-tab="cards">Cartao</button>
+                            <button class="bank-tab ${state.bankTab === "overview" ? "active" : ""}" type="button" data-bank-tab="overview">Overview</button>
+                            <button class="bank-tab ${state.bankTab === "pix" ? "active" : ""}" type="button" data-bank-tab="pix">Transfer</button>
+                            <button class="bank-tab ${state.bankTab === "cards" ? "active" : ""}" type="button" data-bank-tab="cards">Card</button>
                         </div>
                         <section class="bank-card">
-                            <small>Saldo disponivel</small>
+                            <small>Available balance</small>
                             <div class="bank-balance-row">
                                 <div class="bank-balance">${balance}</div>
-                                <button class="bank-toggle" type="button" data-bank-toggle="balance">${state.bankBalanceVisible ? "Ocultar" : "Mostrar"}</button>
+                                <button class="bank-toggle" type="button" data-bank-toggle="balance">${state.bankBalanceVisible ? "Hide" : "Show"}</button>
                             </div>
                         </section>
                         ${content}
@@ -3054,105 +3054,105 @@
     }
 
     function renderNubank() {
-        const hiddenBalance = "R$ •••••";
-        const balance = state.bankBalanceVisible ? "R$ 28.540,90" : hiddenBalance;
+        const hiddenBalance = "$ •••••";
+        const balance = state.bankBalanceVisible ? "$28,540.90" : hiddenBalance;
         const content = state.bankTab === "pix"
             ? `
                 <div class="bank-row">
                     <div class="bank-mini-card">
-                        <small>Chave</small>
-                        <strong>cpf e telefone ativos</strong>
+                        <small>Key</small>
+                        <strong>ID and phone active</strong>
                     </div>
                     <div class="bank-mini-card">
-                        <small>Cobrar</small>
-                        <strong>gerar qr code na hora</strong>
+                        <small>Request</small>
+                        <strong>instant QR code</strong>
                     </div>
                     <div class="bank-mini-card">
-                        <small>Extrato</small>
-                        <strong>ultimos pix salvos</strong>
+                        <small>Statement</small>
+                        <strong>recent transfers saved</strong>
                     </div>
                 </div>
                 <div class="bank-action-grid">
                     <button class="bank-action-card bank-command" type="button" data-command="/atm">
-                        <small>Area Pix</small>
-                        <strong>transferir agora</strong>
+                        <small>Transfer Area</small>
+                        <strong>send money now</strong>
                     </button>
                     <button class="bank-action-card bank-command" type="button" data-command="/doc">
-                        <small>Copia e cola</small>
-                        <strong>colar codigo pix</strong>
+                        <small>Copy & paste</small>
+                        <strong>paste payment code</strong>
                     </button>
                     <button class="bank-action-card bank-command" type="button" data-command="/gps">
-                        <small>Receber</small>
-                        <strong>mostrar qr code</strong>
+                        <small>Receive</small>
+                        <strong>show QR code</strong>
                     </button>
                     <button class="bank-action-card bank-command" type="button" data-command="/casa">
-                        <small>Depositar</small>
-                        <strong>mover dinheiro</strong>
+                        <small>Deposit</small>
+                        <strong>move funds</strong>
                     </button>
                 </div>
-                <button class="bank-primary" type="button" data-command="/atm">Ir para area Pix</button>
+                <button class="bank-primary" type="button" data-command="/atm">Go to Transfers</button>
             `
             : state.bankTab === "cards"
                 ? `
                     <div class="bank-row">
                         <div class="bank-mini-card">
-                            <small>Cartao</small>
-                            <strong>final 0931</strong>
+                            <small>Card</small>
+                            <strong>ending 0931</strong>
                         </div>
                         <div class="bank-mini-card">
-                            <small>Limite</small>
-                            <strong>R$ 12.000,00</strong>
+                            <small>Limit</small>
+                            <strong>$12,000.00</strong>
                         </div>
                         <div class="bank-mini-card">
-                            <small>Fatura</small>
-                            <strong>R$ 1.842,39</strong>
+                            <small>Bill</small>
+                            <strong>$1,842.39</strong>
                         </div>
                     </div>
                     <div class="bank-list">
                         <div class="bank-item">
                             <span class="bank-item-icon">CV</span>
-                            <div><strong>Cartao virtual ativo</strong><small>compra online pronta</small></div>
+                            <div><strong>Virtual card active</strong><small>ready for online purchases</small></div>
                             <span class="bank-item-value">ok</span>
                         </div>
                         <div class="bank-item">
                             <span class="bank-item-icon">FT</span>
-                            <div><strong>Fechamento da fatura</strong><small>vence em 7 dias</small></div>
-                            <span class="bank-item-value">R$ 620,13</span>
+                            <div><strong>Statement closing</strong><small>due in 7 days</small></div>
+                            <span class="bank-item-value">$620.13</span>
                         </div>
                     </div>
-                    <button class="bank-primary" type="button" data-command="/atm">Ver meu cartao</button>
+                    <button class="bank-primary" type="button" data-command="/atm">View my card</button>
                 `
                 : `
                     <div class="bank-row">
                         <div class="bank-mini-card">
-                            <small>Caixinha</small>
-                            <strong>meta viagem ativa</strong>
+                            <small>Savings</small>
+                            <strong>trip goal active</strong>
                         </div>
                         <div class="bank-mini-card">
-                            <small>Cartao</small>
-                            <strong>limite R$ 12.000</strong>
+                            <small>Card</small>
+                            <strong>$12,000 limit</strong>
                         </div>
                         <div class="bank-mini-card">
-                            <small>Pix</small>
-                            <strong>disponivel 24h</strong>
+                            <small>Transfer</small>
+                            <strong>available 24/7</strong>
                         </div>
                     </div>
                     <div class="bank-action-grid">
                         <button class="bank-action-card bank-command" type="button" data-command="/atm">
-                            <small>Conta</small>
-                            <strong>acompanhar saldo</strong>
+                            <small>Account</small>
+                            <strong>track balance</strong>
                         </button>
                         <button class="bank-action-card bank-command" type="button" data-command="/loja">
-                            <small>Cartao</small>
-                            <strong>ajustar limite</strong>
+                            <small>Card</small>
+                            <strong>adjust limit</strong>
                         </button>
                         <button class="bank-action-card bank-command" type="button" data-command="/doc">
-                            <small>Pix</small>
-                            <strong>transferir ou cobrar</strong>
+                            <small>Transfer</small>
+                            <strong>send or request</strong>
                         </button>
                         <button class="bank-action-card bank-command" type="button" data-command="/casa">
-                            <small>Descubra</small>
-                            <strong>novas funcoes roxas</strong>
+                            <small>Explore</small>
+                            <strong>new purple features</strong>
                         </button>
                     </div>
                     <div class="bank-list">
@@ -3167,7 +3167,7 @@
                             </div>
                         `).join("")}
                     </div>
-                    <button class="bank-primary" type="button" data-command="/atm">Acessar minha conta</button>
+                    <button class="bank-primary" type="button" data-command="/atm">Access my account</button>
                 `;
 
         return `
@@ -3183,23 +3183,23 @@
                             </div>
                         </div>
                         <div>
-                            <div class="app-title">Ola, Diogo</div>
-                            <div class="app-subtitle">Conta Nubank conectada no celular RP</div>
+                            <div class="app-title">Hello, Diogo</div>
+                            <div class="app-subtitle">Nubank account connected on RP phone</div>
                         </div>
                     </header>
                     <div class="bank-shell">
                         <div class="bank-tabs">
-                            <button class="bank-tab ${state.bankTab === "overview" ? "active" : ""}" type="button" data-bank-tab="overview">Conta</button>
-                            <button class="bank-tab ${state.bankTab === "pix" ? "active" : ""}" type="button" data-bank-tab="pix">Pix</button>
-                            <button class="bank-tab ${state.bankTab === "cards" ? "active" : ""}" type="button" data-bank-tab="cards">Cartao</button>
+                            <button class="bank-tab ${state.bankTab === "overview" ? "active" : ""}" type="button" data-bank-tab="overview">Account</button>
+                            <button class="bank-tab ${state.bankTab === "pix" ? "active" : ""}" type="button" data-bank-tab="pix">Transfer</button>
+                            <button class="bank-tab ${state.bankTab === "cards" ? "active" : ""}" type="button" data-bank-tab="cards">Card</button>
                         </div>
                         <section class="bank-card">
-                            <small>Conta</small>
+                            <small>Account</small>
                             <div class="bank-balance-row">
                                 <div class="bank-balance">${balance}</div>
-                                <button class="bank-toggle" type="button" data-bank-toggle="balance">${state.bankBalanceVisible ? "Ocultar" : "Mostrar"}</button>
+                                <button class="bank-toggle" type="button" data-bank-toggle="balance">${state.bankBalanceVisible ? "Hide" : "Show"}</button>
                             </div>
-                            <div class="bank-caption">Saldo disponivel para movimentar agora</div>
+                            <div class="bank-caption">Available balance ready to use now</div>
                         </section>
                         ${content}
                     </div>
@@ -3249,7 +3249,7 @@
         const newsBanner = appKey === "news"
             ? `
                 <div class="utility-banner">
-                    <strong style="display:block;font-size:8px;margin-bottom:4px;color:#fff;">Status ao vivo</strong>
+                    <strong style="display:block;font-size:8px;margin-bottom:4px;color:#fff;">Live status</strong>
                     <span id="opsStatusCopy">${state.liveAnnouncement}</span>
                 </div>
             `
@@ -3306,27 +3306,27 @@
                             <span class="utility-pulse" style="background:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.4), transparent 36%), #34c759;"></span>
                             <div>
                                 <div class="app-title">Maps</div>
-                                <div class="app-subtitle">Mapa do jogo, rota e zoom no celular</div>
+                                <div class="app-subtitle">Game map, route, and zoom in phone</div>
                             </div>
                         </div>
                         <div class="live-screen-pill">GPS</div>
                     </header>
                     <div class="utility-shell">
                         <section class="utility-hero">
-                            <span class="utility-eyebrow">Rota ativa</span>
-                            <strong>Centro de Los Santos ate a loja premium</strong>
-                            <p>O mapa so aparece dentro do celular, com atalhos de rota e controle de zoom no proprio app.</p>
+                            <span class="utility-eyebrow">Active route</span>
+                            <strong>Downtown Los Santos to the premium shop</strong>
+                            <p>The map stays inside your phone, with quick route pins and zoom controls right in the app.</p>
                         </section>
                         <section class="map-chip-row">
-                            <button class="map-chip" type="button" data-map-route="Casa"><span>Destino</span><strong>Casa</strong></button>
-                            <button class="map-chip" type="button" data-map-route="Trampo"><span>Destino</span><strong>Trampo</strong></button>
-                            <button class="map-chip" type="button" data-map-route="Loja"><span>Destino</span><strong>Loja</strong></button>
+                            <button class="map-chip" type="button" data-map-route="Home"><span>Destination</span><strong>Home</strong></button>
+                            <button class="map-chip" type="button" data-map-route="Work"><span>Destination</span><strong>Work</strong></button>
+                            <button class="map-chip" type="button" data-map-route="Shop"><span>Destination</span><strong>Shop</strong></button>
                         </section>
                         <div class="map-live-canvas" id="phoneMapCanvas"></div>
                         <div class="map-live-actions">
                             <button class="live-card-button" type="button" data-map-zoom="in">Zoom +</button>
                             <button class="live-card-button" type="button" data-map-zoom="out">Zoom -</button>
-                            <button class="live-card-button" type="button" data-command="/gps">Enviar rota</button>
+                            <button class="live-card-button" type="button" data-command="/gps">Send route</button>
                         </div>
                     </div>
                 </div>
@@ -3346,7 +3346,7 @@
                             <span class="utility-pulse" style="background:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.4), transparent 36%), #ff5878;"></span>
                             <div>
                                 <div class="app-title">Music</div>
-                                <div class="app-subtitle">Radio do veiculo com audio espacial</div>
+                                <div class="app-subtitle">Vehicle radio with spatial audio</div>
                             </div>
                         </div>
                         <div class="live-screen-pill">Audio</div>
@@ -3355,21 +3355,21 @@
                         <section class="utility-hero">
                             <span class="utility-eyebrow">Now playing</span>
                             <strong>Night Drive FM</strong>
-                            <p>O audio sai do proprio app com alternancia de sala, grave mais forte e medidor ao vivo.</p>
+                            <p>Audio plays directly from the app with room presets, punchy bass, and a live level meter.</p>
                         </section>
                         <div class="audio-meter"><div class="audio-meter-fill" id="audioMeterFill"></div></div>
                         <div class="audio-row">
-                            <strong>Sala ativa</strong>
-                            <span id="audioRoomLabel">Club | foco central no painel</span>
+                            <strong>Active room</strong>
+                            <span id="audioRoomLabel">Club | centered dashboard focus</span>
                         </div>
                         <section class="music-station-grid">
                             <article class="music-station">
                                 <strong>Night Drive FM</strong>
-                                <span>Synth lento, grave forte e painel fechado.</span>
+                                <span>Slow synth, deep bass, and closed cabin sound.</span>
                             </article>
                             <article class="music-station">
                                 <strong>Garage Bass</strong>
-                                <span>Mais eco, menos brilho e ambiencia de garagem.</span>
+                                <span>More echo, warmer highs, and garage acoustics.</span>
                             </article>
                         </section>
                         <div class="map-live-actions">
@@ -3392,14 +3392,14 @@
                             <span class="utility-pulse" style="background:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.4), transparent 36%), #f59e0b;"></span>
                             <div>
                                 <div class="app-title">Calculator</div>
-                                <div class="app-subtitle">Operacoes rapidas dentro do celular</div>
+                                <div class="app-subtitle">Quick math inside your phone</div>
                             </div>
                         </div>
                         <div class="live-screen-pill">Calc</div>
                     </header>
                     <div class="calc-shell">
                         <section class="calc-display">
-                            <small>Resultado</small>
+                            <small>Result</small>
                             <strong id="calcDisplay">${state.calcDisplay}</strong>
                         </section>
                         <section class="calc-keypad">
@@ -3483,8 +3483,8 @@
             meter.style.width = `${Math.max(12, Math.round(level * 100))}%`;
             const room = phoneAudioStudio.getRoomName ? phoneAudioStudio.getRoomName() : "Club";
             roomLabel.textContent = phoneAudioStudio.isPlaying()
-                ? `${room} | fonte ativa no painel`
-                : `${room} | em espera`;
+                ? `${room} | active audio source`
+                : `${room} | standby`;
         }, runtimeLowRamMode ? 260 : 180);
     }
 
@@ -3505,7 +3505,7 @@
 
     function formatCalculatorValue(value) {
         if (!Number.isFinite(value)) {
-            return "Erro";
+            return "Error";
         }
         if (Math.abs(value) >= 1e9 || (Math.abs(value) > 0 && Math.abs(value) < 1e-6)) {
             return value.toExponential(4);
@@ -3535,7 +3535,7 @@
     }
 
     function handleCalculatorInput(key) {
-        if (state.calcDisplay === "Erro" && key !== "clear") {
+        if (state.calcDisplay === "Error" && key !== "clear") {
             state.calcDisplay = "0";
             state.calcStoredValue = null;
             state.calcOperator = null;
@@ -3684,14 +3684,14 @@
 
         overlay.classList.remove("hidden");
         overlay.innerHTML = `
-            <div class="recents-title">Apps recentes</div>
+            <div class="recents-title">Recent apps</div>
             ${state.recentApps.length ? state.recentApps.map((appKey) => `
                 <button class="recent-card" type="button" data-recent-app="${appKey}">
                     <span class="recent-chip">${recentMeta[appKey].label}</span>
                     <strong>${recentMeta[appKey].label}</strong>
                     <p>${recentMeta[appKey].preview}</p>
                 </button>
-            `).join("") : `<div class="recents-empty">Abra alguns apps para popular os recentes do celular.</div>`}
+            `).join("") : `<div class="recents-empty">Open some apps to populate phone recents.</div>`}
         `;
     }
 
@@ -3732,9 +3732,10 @@
             return;
         }
         const now = new Date();
-        const value = now.toLocaleTimeString("pt-BR", {
+        const value = now.toLocaleTimeString("en-US", {
             hour: "2-digit",
-            minute: "2-digit"
+            minute: "2-digit",
+            hour12: false
         });
         if (!force && lastClockValue === value) {
             return;
@@ -3903,7 +3904,7 @@
         if (voiceButton) {
             runtime.startVoiceCommand("phone");
             if (isPreview) {
-                showPreviewToast("Fale: ligar motor, abrir inventario, Maps, Music ou Nubank");
+                showPreviewToast("Say: start engine, open inventory, Maps, Music, or Nubank");
             }
             return;
         }
@@ -3928,7 +3929,7 @@
 
         const mapRouteButton = event.target.closest("[data-map-route]");
         if (mapRouteButton) {
-            dispatchCommand("/gps", `Rota para ${mapRouteButton.dataset.mapRoute}`);
+            dispatchCommand("/gps", `Route to ${mapRouteButton.dataset.mapRoute}`);
             return;
         }
 
@@ -3949,7 +3950,7 @@
                 phoneAudioStudio.resume();
             }
             const playing = phoneAudioStudio.toggle();
-            showPreviewToast(playing ? "Music ligado" : "Music pausado");
+            showPreviewToast(playing ? "Music on" : "Music paused");
             return;
         }
 
@@ -3962,7 +3963,7 @@
             const label = document.getElementById("audioRoomLabel");
             if (label) {
                 const roomName = phoneAudioStudio.getRoomName ? phoneAudioStudio.getRoomName() : audioRoom.dataset.audioRoom;
-                label.textContent = `${roomName} | ambiente atualizado`;
+                label.textContent = `${roomName} | room preset updated`;
             }
             return;
         }
@@ -3974,24 +3975,24 @@
             } else {
                 document.documentElement.style.setProperty("--screen-bg", "radial-gradient(circle at 50% 18%, rgba(60, 89, 148, 0.16), transparent 28%), linear-gradient(180deg, #0b0c10 0%, #050608 100%)");
             }
-            showPreviewToast("Tema aplicado");
+            showPreviewToast("Theme applied");
             return;
         }
 
         const liveAnnounce = event.target.closest("[data-live-announce]");
         if (liveAnnounce) {
-            state.liveAnnouncement = "Anuncio global enviado pela malha live";
+            state.liveAnnouncement = "Global broadcast sent via live sync";
             const copy = document.getElementById("opsStatusCopy");
             if (copy) {
                 copy.textContent = state.liveAnnouncement;
             }
-            showPreviewToast("Anuncio disparado");
+            showPreviewToast("Broadcast sent");
             return;
         }
 
         const commandButton = event.target.closest("[data-command]");
         if (commandButton) {
-            dispatchCommand(commandButton.dataset.command, "Acao disparada");
+            dispatchCommand(commandButton.dataset.command, "Action triggered");
             return;
         }
 
@@ -4040,7 +4041,7 @@
         }
 
         const list = whatsappMessages[state.activeChatId] || [];
-        list.push({ from: "me", text: value, time: "agora" });
+        list.push({ from: "me", text: value, time: "now" });
         whatsappMessages[state.activeChatId] = list;
         input.value = "";
         renderCurrentScreen();
@@ -4063,8 +4064,8 @@
     window.addEventListener("xyron:live-status", (event) => {
         const connected = !!(event.detail && event.detail.connected);
         state.liveAnnouncement = connected
-            ? "WebSocket conectado: anuncios e temas em tempo real"
-            : "Hot-reload em espera. Fallback por polling ativo.";
+            ? "WebSocket connected: live announcements and themes active"
+            : "Hot-reload standing by. Polling fallback active.";
         syncRuntimeHud();
         const ops = document.getElementById("opsStatusCopy");
         if (ops) {
@@ -4073,7 +4074,7 @@
     });
 
     window.addEventListener("xyron:announcement", (event) => {
-        const message = (event.detail && event.detail.message) || "Atualizacao live recebida";
+        const message = (event.detail && event.detail.message) || "Live update received";
         state.liveAnnouncement = message;
         syncRuntimeHud();
         showPreviewToast(message);
@@ -4094,12 +4095,12 @@
             openInventory();
         }
         if (transcript) {
-            showPreviewToast(`Voz: ${transcript}`);
+            showPreviewToast(`Voice: ${transcript}`);
         }
     });
 
     window.addEventListener("xyron:voice-error", () => {
-        showPreviewToast("Voz indisponivel agora");
+        showPreviewToast("Voice unavailable right now");
     });
 
     window.XyronOverlayVisibilityChanged = handleOverlayVisibilityChange;

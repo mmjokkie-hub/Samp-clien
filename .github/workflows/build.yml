@@ -21,7 +21,30 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android SDK platforms and build-tools
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: armv7-linux-androideabi
+
+      - name: Cache Cargo and sampcef Rust target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/registry
+            ~/.cargo/git
+            sampcef-port/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('sampcef-port/Cargo.lock', 'sampcef-port/Cargo.toml', 'sampcef-port/**/Cargo.toml') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-
+
+      - name: Install cargo-ndk
+        run: |
+          if ! cargo ndk --version >/dev/null 2>&1; then
+            cargo install cargo-ndk --locked
+          fi
+
+      - name: Install Android SDK, build-tools, and NDK
         run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
@@ -32,7 +55,19 @@ jobs:
           fi
           echo "Using sdkmanager: $SDKMANAGER"
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-33" "platforms;android-35" "build-tools;34.0.0" "build-tools;35.0.0"
+          "$SDKMANAGER" "platforms;android-34" "platforms;android-35" "build-tools;34.0.0" "build-tools;35.0.0" "ndk;27.2.12479018"
+          NDK_HOME="$SDK_ROOT/ndk/27.2.12479018"
+          echo "ANDROID_NDK_HOME=$NDK_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$NDK_HOME" >> "$GITHUB_ENV"
+
+      - name: Build sampcef native core (libsampcef.so)
+        run: |
+          bash sampcef-port/android/scripts/build-core.sh --abi armeabi-v7a --api 24
+
+      - name: Build libSAMP.so via ndk-build
+        run: |
+          "$ANDROID_NDK_HOME/ndk-build" -C jni/jni -j"$(nproc)"
+          cp jni/libs/armeabi-v7a/libSAMP.so app/src/main/jniLibs/armeabi-v7a/libSAMP.so
 
       - name: Cache Gradle packages
         uses: actions/cache@v4

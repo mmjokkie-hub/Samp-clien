@@ -196,7 +196,7 @@ public class EditorFragment extends Fragment {
         nameView.setText(entry.displayName);
         metaView.setText(buildMeta(entry));
         pathView.setText(entry.relativePath);
-        openAction.setText(entry.directory ? "Entrar" : "Abrir");
+        openAction.setText(entry.directory ? "Open" : "Edit");
         compileAction.setVisibility(entry.directory || !PawnCompilerManager.isCompilableFile(entry.relativePath)
                 ? View.GONE
                 : View.VISIBLE);
@@ -220,7 +220,7 @@ public class EditorFragment extends Fragment {
         }
 
         if (!HostFileManager.isEditableText(entry)) {
-            Toast.makeText(requireContext(), "Esse arquivo nao e editavel como texto no editor.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "This file cannot be edited as text in the editor.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -229,10 +229,10 @@ public class EditorFragment extends Fragment {
             selectedFilePath = entry.relativePath;
             editorInput.setText(content);
             editorInput.setSelection(editorInput.getText() == null ? 0 : editorInput.getText().length());
-            compileOutput.setText("Arquivo aberto: " + entry.displayName);
+            compileOutput.setText("Opened file: " + entry.displayName);
             refreshEditorState();
         } catch (Exception e) {
-            Toast.makeText(requireContext(), "Nao foi possivel abrir o arquivo.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Could not open file.", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -272,18 +272,18 @@ public class EditorFragment extends Fragment {
 
     private void saveCurrentFile() {
         if (TextUtils.isEmpty(selectedFilePath)) {
-            Toast.makeText(requireContext(), "Abra um arquivo para salvar.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Open a file to save.", Toast.LENGTH_SHORT).show();
             return;
         }
 
         String content = editorInput.getText() == null ? "" : editorInput.getText().toString();
         boolean saved = HostFileManager.writeEditableText(selectedFilePath, content);
         if (!saved) {
-            Toast.makeText(requireContext(), "Nao foi possivel salvar o arquivo.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Could not save file.", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        Toast.makeText(requireContext(), "Arquivo salvo.", Toast.LENGTH_SHORT).show();
+        Toast.makeText(requireContext(), "File saved.", Toast.LENGTH_SHORT).show();
         refreshEditorState();
         refreshFileList();
     }
@@ -294,15 +294,15 @@ public class EditorFragment extends Fragment {
 
     private void compileEntry(String relativePath) {
         if (compileInFlight) {
-            Toast.makeText(requireContext(), "Ja existe uma compilacao em andamento.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "A compilation is already running.", Toast.LENGTH_SHORT).show();
             return;
         }
         if (TextUtils.isEmpty(relativePath)) {
-            Toast.makeText(requireContext(), "Abra um .pwn antes de compilar.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Open a .pwn file before compiling.", Toast.LENGTH_SHORT).show();
             return;
         }
         if (!PawnCompilerManager.isCompilableFile(relativePath)) {
-            Toast.makeText(requireContext(), "Selecione um arquivo .pwn para compilar.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Select a .pwn file to compile.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -312,7 +312,7 @@ public class EditorFragment extends Fragment {
 
         compileInFlight = true;
         refreshEditorState();
-        compileOutput.setText("Compilando...");
+        compileOutput.setText("Compiling...");
 
         new Thread(() -> {
             PawnCompilerManager.CompileResult result = PawnCompilerManager.compile(requireContext(), relativePath);
@@ -326,9 +326,9 @@ public class EditorFragment extends Fragment {
                 refreshEditorState();
                 refreshFileList();
                 if (result.success) {
-                    Toast.makeText(requireContext(), "Compilacao concluida.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), "Compilation finished.", Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(requireContext(), "A compilacao retornou erro.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), "Compilation returned an error.", Toast.LENGTH_SHORT).show();
                 }
             });
         }, "xyron-pawn-compile").start();
@@ -347,12 +347,12 @@ public class EditorFragment extends Fragment {
             fileSelected = false;
         }
 
-        currentFileName.setText(fileSelected ? file.getName() : "Nenhum arquivo aberto");
-        currentFilePath.setText(fileSelected ? selectedFilePath : "Abra um .pwn ou .inc para editar e compilar.");
+        currentFileName.setText(fileSelected ? file.getName() : "No file opened");
+        currentFilePath.setText(fileSelected ? selectedFilePath : "Open a .pwn or .inc file to edit and compile.");
         editorInput.setEnabled(fileSelected);
         editorInput.setAlpha(fileSelected ? 1f : 0.72f);
         if (!fileSelected && TextUtils.isEmpty(editorInput.getText())) {
-            editorInput.setHint("Abra um script, include ou config para editar aqui.");
+            editorInput.setHint("Open a script, include, or config to edit here.");
         }
 
         boolean canCompile = fileSelected && PawnCompilerManager.isCompilableFile(selectedFilePath) && !compileInFlight;
@@ -360,7 +360,7 @@ public class EditorFragment extends Fragment {
         buttonSave.setAlpha(fileSelected && !compileInFlight ? 1f : 0.45f);
         buttonCompile.setEnabled(canCompile);
         buttonCompile.setAlpha(canCompile ? 1f : 0.45f);
-        buttonCompile.setText(compileInFlight ? "Compilando..." : "Compilar .pwn");
+        buttonCompile.setText(compileInFlight ? "Compiling..." : "Compile .pwn");
     }
 
     private void launchImportPicker() {
@@ -377,17 +377,17 @@ public class EditorFragment extends Fragment {
 
         String displayName = resolveDisplayName(fileUri);
         if (TextUtils.isEmpty(displayName)) {
-            displayName = "arquivo-importado";
+            displayName = "imported-file";
         }
 
         try {
             File targetFile = HostFileManager.resolveChildPath(currentRelativePath, displayName);
             if (targetFile == null) {
-                postToast("Nao foi possivel importar para esta pasta.");
+                postToast("Could not import into this folder.");
                 return;
             }
             copyUriToFile(fileUri, targetFile);
-            postToast("Arquivo importado em " + HostFileManager.getDisplayPath(currentRelativePath));
+            postToast("File imported to " + HostFileManager.getDisplayPath(currentRelativePath));
             if (getActivity() != null) {
                 getActivity().runOnUiThread(() -> {
                     refreshFileList();
@@ -398,7 +398,7 @@ public class EditorFragment extends Fragment {
                 });
             }
         } catch (Exception e) {
-            postToast("Falha ao importar o arquivo para o editor.");
+            postToast("Failed to import file into the editor.");
         }
     }
 
@@ -415,10 +415,10 @@ public class EditorFragment extends Fragment {
         TextView cancelButton = dialogView.findViewById(R.id.dialog_host_create_cancel);
         TextView saveButton = dialogView.findViewById(R.id.dialog_host_create_save);
 
-        badgeView.setText(includeFile ? "Novo include" : "Novo script");
-        titleView.setText(includeFile ? "Criar include nesta pasta" : "Criar script Pawn nesta pasta");
+        badgeView.setText(includeFile ? "New include" : "New script");
+        titleView.setText(includeFile ? "Create include in this folder" : "Create Pawn script in this folder");
         pathView.setText(HostFileManager.getDisplayPath(currentRelativePath));
-        inputView.setHint(includeFile ? "nome_do_include.inc" : "nome_do_script.pwn");
+        inputView.setHint(includeFile ? "include_name.inc" : "script_name.pwn");
 
         AlertDialog dialog = new AlertDialog.Builder(requireContext())
                 .setView(dialogView)
@@ -448,7 +448,7 @@ public class EditorFragment extends Fragment {
             }
             refreshAll();
             loadSelectedFile();
-            Toast.makeText(requireContext(), "Arquivo criado no editor.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "File created in editor.", Toast.LENGTH_SHORT).show();
         });
 
         dialog.show();
@@ -467,8 +467,8 @@ public class EditorFragment extends Fragment {
         TextView cancelButton = dialogView.findViewById(R.id.dialog_host_rename_cancel);
         TextView saveButton = dialogView.findViewById(R.id.dialog_host_rename_save);
 
-        badgeView.setText(entry.directory ? "Renomear pasta" : "Renomear arquivo");
-        titleView.setText(entry.directory ? "Trocar nome da pasta" : "Trocar nome do arquivo");
+        badgeView.setText(entry.directory ? "Rename folder" : "Rename file");
+        titleView.setText(entry.directory ? "Change folder name" : "Change file name");
         pathView.setText(entry.relativePath);
         input.setText(entry.displayName);
         input.setSelection(entry.displayName.length());
@@ -497,19 +497,19 @@ public class EditorFragment extends Fragment {
             dialog.dismiss();
             refreshAll();
             loadSelectedFile();
-            Toast.makeText(requireContext(), "Item renomeado.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Item renamed.", Toast.LENGTH_SHORT).show();
         });
 
         dialog.show();
     }
 
     private void confirmDelete(HostFileManager.BrowserEntry entry) {
-        String label = entry.directory ? "pasta" : "arquivo";
+        String label = entry.directory ? "folder" : "file";
         new AlertDialog.Builder(requireContext())
-                .setTitle("Excluir " + label)
-                .setMessage("Excluir " + entry.displayName + "?\n\n" + entry.relativePath)
-                .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Excluir", (dialog, which) -> {
+                .setTitle("Delete " + label)
+                .setMessage("Delete " + entry.displayName + "?\n\n" + entry.relativePath)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Delete", (dialog, which) -> {
                     HostFileManager.FileActionResult result = HostFileManager.deleteEntry(entry.relativePath);
                     if (!result.success) {
                         Toast.makeText(requireContext(), result.message, Toast.LENGTH_SHORT).show();
@@ -521,7 +521,7 @@ public class EditorFragment extends Fragment {
                         editorInput.setText("");
                     }
                     refreshAll();
-                    Toast.makeText(requireContext(), "Item removido.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), "Item removed.", Toast.LENGTH_SHORT).show();
                 })
                 .show();
     }
@@ -553,38 +553,38 @@ public class EditorFragment extends Fragment {
 
     private String buildTypeBadge(HostFileManager.BrowserEntry entry) {
         if (entry.directory) {
-            return "PASTA";
+            return "FOLDER";
         }
         String extension = extensionOf(entry.displayName);
         if (TextUtils.isEmpty(extension)) {
-            return "ARQUIVO";
+            return "FILE";
         }
         return extension.toUpperCase(Locale.US);
     }
 
     private String buildMeta(HostFileManager.BrowserEntry entry) {
         if (entry.directory) {
-            return entry.category + " | " + entry.childCount + " item(ns)";
+            return entry.category + " | " + entry.childCount + " item(s)";
         }
         String mode = PawnCompilerManager.isCompilableFile(entry.relativePath)
-                ? "Compilavel"
-                : (entry.editableText ? "Editavel" : "Leitura");
+                ? "Compilable"
+                : (entry.editableText ? "Editable" : "Read-only");
         return entry.category + " | " + HostFileManager.formatSize(entry.sizeBytes) + " | " + mode;
     }
 
     private String buildPawnTemplate(String fileName) {
-        String baseName = fileName == null ? "meu_script" : fileName.replace(".pwn", "");
+        String baseName = fileName == null ? "my_script" : fileName.replace(".pwn", "");
         return "#include <open.mp>\n\n"
                 + "main() {}\n\n"
                 + "public OnGameModeInit()\n"
                 + "{\n"
-                + "    print(\"" + baseName + " carregado\");\n"
+                + "    print(\"" + baseName + " loaded\");\n"
                 + "    return 1;\n"
                 + "}\n";
     }
 
     private String buildIncludeTemplate(String fileName) {
-        String guard = fileName == null ? "_NOVO_INCLUDE_" : fileName.toUpperCase(Locale.US).replace('.', '_');
+        String guard = fileName == null ? "_NEW_INCLUDE_" : fileName.toUpperCase(Locale.US).replace('.', '_');
         return "#if defined _" + guard + "\n"
                 + "    #endinput\n"
                 + "#endif\n"
@@ -615,17 +615,17 @@ public class EditorFragment extends Fragment {
 
     private void copyUriToFile(Uri fileUri, File targetFile) throws Exception {
         if (targetFile == null) {
-            throw new IllegalArgumentException("Destino invalido.");
+            throw new IllegalArgumentException("Invalid destination.");
         }
         File parent = targetFile.getParentFile();
         if (parent != null && !parent.exists() && !parent.mkdirs()) {
-            throw new IllegalArgumentException("Nao foi possivel criar a pasta de destino.");
+            throw new IllegalArgumentException("Could not create destination folder.");
         }
 
         try (InputStream inputStream = requireContext().getContentResolver().openInputStream(fileUri);
              FileOutputStream outputStream = new FileOutputStream(targetFile, false)) {
             if (inputStream == null) {
-                throw new IllegalArgumentException("Falha ao abrir o arquivo selecionado.");
+                throw new IllegalArgumentException("Failed to open selected file.");
             }
 
             byte[] buffer = new byte[8192];

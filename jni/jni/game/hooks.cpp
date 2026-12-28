@@ -4,6 +4,7 @@
 #include "game.h"
 #include "../net/netgame.h"
 #include "../gui/gui.h"
+#include "../cef/CefIntegration.h"
 //#include "../vendor/curl/easy.h"
 
 extern UI* pUI;
@@ -718,9 +719,11 @@ void CObject_Render_hook(uintptr_t thiz)
 		}
 	}
 
+	SampCefIntegration::PreObjectRender(thiz);
     ((void (*)(void))(g_libGTASA + 0x5D1F48 + 1))();
 	CObject_Render(thiz);
     ((void (*)(void))(g_libGTASA + 0x5D1F5C + 1))();
+	SampCefIntegration::PostObjectRender(thiz);
 }
 
 /*((void (*)(void))(g_libGTASA + 0x5D1F48 + 1))();
@@ -897,6 +900,11 @@ void AND_TouchEvent_hook(int type, int num, int posX, int posY)
 
 	if (pGame->IsGamePaused())
 		return AND_TouchEvent(type, num, posX, posY);
+
+	if (SampCefIntegration::IsInputBlocked()) {
+		AND_TouchEvent(1, 0, 0, 0);
+		return;
+	}
 
 	if (pUI != nullptr)
 	{
@@ -1949,13 +1957,13 @@ int CPed_UpdatePosition_hook(PED_TYPE* a1)
 	return result;
 }
 
-int (*RpClumpForAllAtomics)(int a1);
-int RpClumpForAllAtomics_hook(int a1)
+int (*RpClumpForAllAtomics_crashfix)(int a1);
+int RpClumpForAllAtomics_crashfix_hook(int a1)
 {
 	int result; // r0
 
 	if ( a1 )
-		result = RpClumpForAllAtomics(a1);
+		result = RpClumpForAllAtomics_crashfix(a1);
 	else
 		result = 0;
 	return result;
@@ -1994,6 +2002,7 @@ void (*MainMenuScreen__OnExit)();
 void MainMenuScreen__OnExit_hook()
 {
 	pGame->bIsGameExiting = true;
+	SampCefIntegration::Shutdown();
 
 	pNetGame->GetRakClient()->Disconnect(0);
 
@@ -2254,7 +2263,7 @@ void InstallCrashFixHooks()
 	ARMHook::installPLTHook(g_libGTASA + 0x671458, (uintptr_t)CPed_UpdatePosition_hook, (uintptr_t*)&CPed_UpdatePosition);
 	ARMHook::installPLTHook(g_libGTASA + 0x675490, (uintptr_t)RwFrameAddChild_hook, (uintptr_t*)&RwFrameAddChild);
 	ARMHook::installPLTHook(g_libGTASA + 0x672D14, (uintptr_t)CTextureDatabaseRuntime__GetEntry_hook, (uintptr_t*)&CTextureDatabaseRuntime__GetEntry);
-	//ARMHook::installPLTHook(g_libGTASA + 0x66FBD0, (uintptr_t)RpClumpForAllAtomics_hook, (uintptr_t*)&RpClumpForAllAtomics);
+	//ARMHook::installPLTHook(g_libGTASA + 0x66FBD0, (uintptr_t)RpClumpForAllAtomics_crashfix_hook, (uintptr_t*)&RpClumpForAllAtomics_crashfix);
 	ARMHook::installPLTHook(g_libGTASA + 0x6730F0, (uintptr_t)rpMaterialListDeinitialize_hook, (uintptr_t*)&rpMaterialListDeinitialize);
 	//ARMHook::installPLTHook(g_libGTASA + 0x6778B0, (uintptr_t)rxOpenGLDefaultAllInOneRenderCB_hook, (uintptr_t*)&rxOpenGLDefaultAllInOneRenderCB);
 	//ARMHook::installPLTHook(g_libGTASA + 0x677CB4, (uintptr_t)CCustomBuildingDNPipeline__CustomPipeRenderCB_hook, (uintptr_t*)&CCustomBuildingDNPipeline__CustomPipeRenderCB);

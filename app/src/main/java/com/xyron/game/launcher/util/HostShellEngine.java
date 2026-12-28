@@ -127,13 +127,13 @@ public final class HostShellEngine {
                     + "    DisableInteriorEnterExits();\n"
                     + "    UsePlayerPedAnims();\n"
                     + "    AddPlayerClass(0, XYRON_SPAWN_X, XYRON_SPAWN_Y, XYRON_SPAWN_Z, XYRON_SPAWN_A, WEAPON_FIST, 0, WEAPON_FIST, 0, WEAPON_FIST, 0);\n"
-                    + "    print(\"Bootstrap SA-MP do host local carregado.\");\n"
+                    + "    print(\"Local host SA-MP bootstrap loaded.\");\n"
                     + "    return 1;\n"
                     + "}\n"
                     + "\n"
                     + "public OnPlayerConnect(playerid)\n"
                     + "{\n"
-                    + "    SendClientMessage(playerid, -1, \"Bem-vindo ao host SA-MP local do launcher News RP.\");\n"
+                    + "    SendClientMessage(playerid, -1, \"Welcome to the News RP launcher local SA-MP host.\");\n"
                     + "    return 1;\n"
                     + "}\n"
                     + "\n"
@@ -169,11 +169,11 @@ public final class HostShellEngine {
     public static CommandResult execute(Context context, String rawCommand) {
         String command = rawCommand == null ? "" : rawCommand.trim();
         if (context == null) {
-            return CommandResult.error("Contexto do launcher indisponivel.");
+            return CommandResult.error("Launcher context unavailable.");
         }
 
         if (command.isEmpty()) {
-            return CommandResult.error("Digite um comando. Exemplo: host help");
+            return CommandResult.error("Enter a command. Example: host help");
         }
 
         String normalized = command.toLowerCase(Locale.US);
@@ -183,7 +183,7 @@ public final class HostShellEngine {
                 return CommandResult.success(buildHelpText(), false, false);
             case "clear":
             case "host clear":
-                return CommandResult.success("Console limpo.", true, false);
+                return CommandResult.success("Console cleared.", true, false);
             case "host boot":
                 return bootHost(context);
             case "host install":
@@ -208,7 +208,7 @@ public final class HostShellEngine {
                 return logs(context);
             default:
                 return CommandResult.error(
-                        "Comando nao reconhecido: " + command + "\nUse host help para ver os comandos."
+                        "Unrecognized command: " + command + "\nUse host help to see available commands."
                 );
         }
     }
@@ -298,7 +298,8 @@ public final class HostShellEngine {
         if (state == null || !STATE_ERROR.equals(state.status) || TextUtils.isEmpty(state.note)) {
             return false;
         }
-        return state.note.toLowerCase(Locale.US).contains("nenhum runtime arm")
+        String normalizedNote = state.note.toLowerCase(Locale.US);
+        return (normalizedNote.contains("no arm runtime") || normalizedNote.contains("nenhum runtime arm"))
                 && resolveRuntimeBinary(context) != null;
     }
 
@@ -310,14 +311,14 @@ public final class HostShellEngine {
         File runtime = resolveRuntimeBinary(context);
         if (runtime != null) {
             if (isPackagedRuntime(context, runtime)) {
-                return "Runtime empacotado encontrado em " + runtime.getAbsolutePath();
+                return "Packaged runtime found at " + runtime.getAbsolutePath();
             }
-            return "Runtime encontrado em " + runtime.getAbsolutePath();
+            return "Runtime found at " + runtime.getAbsolutePath();
         }
         File workspaceRoot = new File(LocalHostManager.getSharedWorkspacePath());
-        return "Nenhum runtime ARM encontrado no pacote nem em "
+        return "No ARM runtime found in the package or in "
                 + new File(workspaceRoot, "server").getAbsolutePath()
-                + " ou "
+                + " or "
                 + new File(workspaceRoot, "bin").getAbsolutePath();
     }
 
@@ -331,25 +332,25 @@ public final class HostShellEngine {
         try {
             embeddedWorkspace = preparePackagedRuntimeWorkspace(context);
             if (embeddedWorkspace != null) {
-                embeddedMessage = "sim (" + embeddedWorkspace.linkedComponents + " componentes)";
+                embeddedMessage = "yes (" + embeddedWorkspace.linkedComponents + " components)";
             } else {
-                embeddedMessage = "nao";
+                embeddedMessage = "no";
             }
         } catch (IOException e) {
-            embeddedMessage = "falha (" + e.getMessage() + ")";
+            embeddedMessage = "failed (" + e.getMessage() + ")";
         }
 
         StringBuilder output = new StringBuilder();
-        output.append("Pacote local preparado: ").append(prepared ? "sim" : "nao").append("\n");
-        output.append("Loopback ativo: ").append(selected ? "sim" : "nao").append("\n");
+        output.append("Local package prepared: ").append(prepared ? "yes" : "no").append("\n");
+        output.append("Loopback active: ").append(selected ? "yes" : "no").append("\n");
         output.append("Workspace: ").append(LocalHostManager.getSharedWorkspacePath()).append("\n");
-        output.append("Runtime embutido copiado: ").append(copied).append(" arquivo(s)\n");
-        output.append("Runtime interno pronto: ").append(embeddedMessage).append("\n");
+        output.append("Embedded runtime copied: ").append(copied).append(" file(s)\n");
+        output.append("Internal runtime ready: ").append(embeddedMessage).append("\n");
         if (embeddedWorkspace != null) {
-            output.append("Runtime interno: ").append(embeddedWorkspace.serverDir.getAbsolutePath()).append("\n");
+            output.append("Internal runtime: ").append(embeddedWorkspace.serverDir.getAbsolutePath()).append("\n");
         }
-        output.append("Aceitos no host:\n");
-        output.append("- runtime empacotado na APK em nativeLibraryDir\n");
+        output.append("Accepted in host:\n");
+        output.append("- runtime packaged in APK under nativeLibraryDir\n");
         output.append("- server/samp-server + server/components/*.so\n");
         output.append("- bin/samp03svr-arm\n");
         output.append("- bin/samp-server, bin/samp03svr");
@@ -360,11 +361,11 @@ public final class HostShellEngine {
     private static CommandResult useLoopback(Context context) {
         boolean selected = LocalHostManager.selectLoopbackServer(context);
         if (!selected) {
-            return CommandResult.error("Nao foi possivel ativar o loopback " + LocalHostManager.getLoopbackAddress());
+            return CommandResult.error("Could not activate loopback " + LocalHostManager.getLoopbackAddress());
         }
 
         return CommandResult.success(
-                "Loopback salvo como servidor ativo: " + LocalHostManager.getLoopbackAddress(),
+                "Loopback saved as active server: " + LocalHostManager.getLoopbackAddress(),
                 false,
                 true
         );
@@ -374,18 +375,18 @@ public final class HostShellEngine {
         LocalHostManager.HostState state = LocalHostManager.getState(context);
         File runtime = resolveRuntimeBinary(context);
         StringBuilder output = new StringBuilder();
-        output.append("Host preparado: ").append(state.workspacePrepared ? "sim" : "nao").append("\n");
-        output.append("Servidor local salvo: ").append(state.loopbackSaved ? "sim" : "nao").append("\n");
-        output.append("Servidor local ativo: ").append(state.loopbackSelected ? "sim" : "nao").append("\n");
-        output.append("Processo em execucao: ").append(isHostRunning() ? "sim" : "nao").append("\n");
+        output.append("Host prepared: ").append(state.workspacePrepared ? "yes" : "no").append("\n");
+        output.append("Local server saved: ").append(state.loopbackSaved ? "yes" : "no").append("\n");
+        output.append("Local server active: ").append(state.loopbackSelected ? "yes" : "no").append("\n");
+        output.append("Process running: ").append(isHostRunning() ? "yes" : "no").append("\n");
         output.append("Loopback: ").append(state.loopbackAddress).append("\n");
         output.append("Workspace: ").append(LocalHostManager.getSharedWorkspacePath()).append("\n");
         output.append("Log: ").append(getLogFile(context).getAbsolutePath()).append("\n");
-        output.append("Runtime: ").append(runtime == null ? "nao encontrado" : runtime.getAbsolutePath());
+        output.append("Runtime: ").append(runtime == null ? "not found" : runtime.getAbsolutePath());
 
         if (runtime != null && isPackagedRuntime(context, runtime)) {
             File embeddedRuntimeDir = new File(new File(context.getFilesDir(), EMBEDDED_RUNTIME_ROOT_NAME), EMBEDDED_SERVER_DIR_NAME);
-            output.append("\nRuntime interno: ").append(embeddedRuntimeDir.getAbsolutePath());
+            output.append("\nInternal runtime: ").append(embeddedRuntimeDir.getAbsolutePath());
         }
 
         if (isHostRunning()) {
@@ -398,7 +399,7 @@ public final class HostShellEngine {
 
     private static CommandResult startHost(Context context) {
         if (isHostRunning(context)) {
-            return CommandResult.success("O host local ja esta rodando nesta sessao.", false, true);
+            return CommandResult.success("The local host is already running in this session.", false, true);
         }
 
         boolean prepared = LocalHostManager.prepareSharedWorkspace(context);
@@ -407,9 +408,9 @@ public final class HostShellEngine {
 
         if (!prepared || !selected) {
             return CommandResult.error(
-                    "Nao foi possivel preparar a base do host antes do start.\n"
-                            + "Workspace preparado: " + (prepared ? "sim" : "nao") + "\n"
-                            + "Loopback salvo: " + (selected ? "sim" : "nao") + "\n"
+                    "Could not prepare the host base before starting.\n"
+                            + "Workspace prepared: " + (prepared ? "yes" : "no") + "\n"
+                            + "Loopback saved: " + (selected ? "yes" : "no") + "\n"
                             + "Workspace: " + LocalHostManager.getSharedWorkspacePath()
             );
         }
@@ -422,12 +423,12 @@ public final class HostShellEngine {
         File runtime = resolveRuntimeBinary(context);
         if (runtime == null) {
             return CommandResult.error(
-                    "Nenhum runtime ARM foi encontrado no pacote desta build.\n"
-                            + "Coloque um bundle compativel em "
+                    "No ARM runtime was found in this build package.\n"
+                            + "Place a compatible bundle in "
                             + new File(LocalHostManager.getSharedWorkspacePath(), "server").getAbsolutePath()
-                            + "\nou um binario solto em "
+                            + "\nor a standalone binary in "
                             + new File(LocalHostManager.getSharedWorkspacePath(), "bin").getAbsolutePath()
-                            + "\nDepois rode host start de novo."
+                            + "\nThen run host start again."
             );
         }
 
@@ -436,11 +437,11 @@ public final class HostShellEngine {
             try {
                 RuntimeWorkspace workspace = preparePackagedRuntimeWorkspace(context);
                 if (workspace == null) {
-                    return CommandResult.error("O runtime empacotado existe, mas a pasta interna nao foi preparada.");
+                    return CommandResult.error("The packaged runtime exists, but the internal folder could not be prepared.");
                 }
                 serverDir = workspace.serverDir;
             } catch (IOException e) {
-                return CommandResult.error("Falha ao preparar o runtime interno.\nErro: " + e.getMessage());
+                return CommandResult.error("Failed to prepare internal runtime.\nError: " + e.getMessage());
             }
         }
 
@@ -462,29 +463,29 @@ public final class HostShellEngine {
                 hostProcess = process;
                 hostStartedAtMs = System.currentTimeMillis();
             }
-            writeRuntimeState(context, STATE_STARTING, pid, hostStartedAtMs, "Host local iniciando na porta 7777...");
+            writeRuntimeState(context, STATE_STARTING, pid, hostStartedAtMs, "Local host starting on port 7777...");
             startLogPump(process, logFile);
 
             HostStartupCheck startupCheck = waitForStartupReadiness(context, process);
 
             boolean stillRunning = process.isAlive();
             StringBuilder output = new StringBuilder();
-            output.append("Comando de start enviado.\n");
+            output.append("Start command sent.\n");
             output.append("Runtime: ").append(runtime.getAbsolutePath()).append("\n");
-            output.append("Diretorio: ").append(serverDir.getAbsolutePath()).append("\n");
+            output.append("Directory: ").append(serverDir.getAbsolutePath()).append("\n");
             output.append("Log: ").append(logFile.getAbsolutePath()).append("\n");
             if (!TextUtils.isEmpty(bootstrapResult.message)) {
                 output.append(bootstrapResult.message).append("\n");
             }
-            output.append("Processo vivo: ").append(stillRunning ? "sim" : "nao");
+            output.append("Process alive: ").append(stillRunning ? "yes" : "no");
             if (startupCheck.online) {
-                writeRuntimeState(context, STATE_ONLINE, pid, hostStartedAtMs, "Servidor local online na porta 7777.");
-                output.append("\nServidor pronto em ").append(startupCheck.elapsedMs).append(" ms.");
+                writeRuntimeState(context, STATE_ONLINE, pid, hostStartedAtMs, "Local server online on port 7777.");
+                output.append("\nServer ready in ").append(startupCheck.elapsedMs).append(" ms.");
             } else if (!stillRunning) {
-                writeRuntimeState(context, STATE_ERROR, 0L, 0L, "O processo do host saiu logo depois do start.");
-                output.append("\nO processo saiu rapido. Rode host logs para ver a saida.");
+                writeRuntimeState(context, STATE_ERROR, 0L, 0L, "The host process exited right after start.");
+                output.append("\nThe process exited quickly. Run host logs to see the output.");
             } else {
-                output.append("\nO host ainda esta aquecendo. Aguarde alguns segundos e atualize a tela.");
+                output.append("\nThe host is still warming up. Wait a few seconds and refresh.");
             }
 
             return startupCheck.online
@@ -493,10 +494,10 @@ public final class HostShellEngine {
                     ? CommandResult.success(output.toString(), false, true)
                     : CommandResult.error(output.toString());
         } catch (Exception e) {
-            appendLogLine(logFile, timestamp() + " Falha ao iniciar runtime: " + e.getMessage());
-            writeRuntimeState(context, STATE_ERROR, 0L, 0L, "Falha ao iniciar o runtime do host.");
+            appendLogLine(logFile, timestamp() + " Failed to start runtime: " + e.getMessage());
+            writeRuntimeState(context, STATE_ERROR, 0L, 0L, "Failed to start host runtime.");
             return CommandResult.error(
-                    "Falha ao iniciar o runtime.\nVerifique host logs para detalhes.\nErro: " + e.getMessage()
+                    "Failed to start runtime.\nCheck host logs for details.\nError: " + e.getMessage()
             );
         }
     }
@@ -541,9 +542,9 @@ public final class HostShellEngine {
                 hostStartedAtMs = 0L;
             }
             if (context != null) {
-                writeRuntimeState(context, STATE_STOPPED, 0L, 0L, "Host local desligado.");
+                writeRuntimeState(context, STATE_STOPPED, 0L, 0L, "Local host stopped.");
             }
-            return CommandResult.error("Nenhum processo de host local esta rodando agora.");
+            return CommandResult.error("No local host process is currently running.");
         }
 
         synchronized (PROCESS_LOCK) {
@@ -551,25 +552,25 @@ public final class HostShellEngine {
             hostStartedAtMs = 0L;
         }
         if (context != null) {
-            writeRuntimeState(context, STATE_STOPPED, 0L, 0L, "Host local desligado.");
+            writeRuntimeState(context, STATE_STOPPED, 0L, 0L, "Local host stopped.");
         }
 
-        return CommandResult.success("Host local finalizado.", false, true);
+        return CommandResult.success("Local host stopped.", false, true);
     }
 
     private static CommandResult logs(Context context) {
         File logFile = getLogFile(context);
         if (!logFile.exists()) {
-            return CommandResult.error("Nenhum log do host foi gerado ainda.");
+            return CommandResult.error("No host log has been generated yet.");
         }
 
         List<String> lines = readTail(logFile, 24);
         if (lines.isEmpty()) {
-            return CommandResult.error("O log do host esta vazio.");
+            return CommandResult.error("The host log is empty.");
         }
 
         StringBuilder output = new StringBuilder();
-        output.append("Ultimas linhas de ").append(logFile.getAbsolutePath()).append(":\n");
+        output.append("Latest lines from ").append(logFile.getAbsolutePath()).append(":\n");
         for (String line : lines) {
             output.append(line).append("\n");
         }
@@ -578,50 +579,50 @@ public final class HostShellEngine {
 
     private static String buildHelpText() {
         return "Host Shell\n"
-                + "host boot    -> prepara a base, ativa o loopback e sobe o host\n"
-                + "host install  -> prepara a base local, loopback e runtime interno\n"
-                + "host use-local -> marca 127.0.0.1:7777 como servidor ativo\n"
-                + "host status   -> mostra estado do host e do runtime\n"
-                + "host join     -> mostra como entrar via local, Wi-Fi e internet\n"
-                + "host pinggy   -> mostra o atalho e o script do tunel UDP\n"
-                + "host files    -> mostra os arquivos editaveis do servidor\n"
-                + "host start    -> sobe o runtime ARM empacotado ou externo\n"
-                + "host stop     -> encerra o processo local\n"
-                + "host logs     -> mostra as ultimas linhas do log\n"
-                + "host clear    -> limpa o console\n"
+                + "host boot    -> prepares base, enables loopback and starts host\n"
+                + "host install  -> prepares local base, loopback and internal runtime\n"
+                + "host use-local -> sets 127.0.0.1:7777 as active server\n"
+                + "host status   -> shows host and runtime status\n"
+                + "host join     -> shows how to join via local, Wi-Fi and internet\n"
+                + "host pinggy   -> shows UDP tunnel shortcut and script\n"
+                + "host files    -> shows editable server files\n"
+                + "host start    -> starts packaged or external ARM runtime\n"
+                + "host stop     -> stops local process\n"
+                + "host logs     -> shows latest log lines\n"
+                + "host clear    -> clears console\n"
                 + "\n"
-                + "Layouts aceitos:\n"
-                + "- runtime SA-MP ARM empacotado na APK\n"
+                + "Accepted layouts:\n"
+                + "- SA-MP ARM runtime packaged inside APK\n"
                 + "- assets/host-runtime/server/samp-server\n"
                 + "- assets/host-runtime/server/components/*.so\n"
                 + "- assets/host-runtime/bin/samp03svr-arm\n"
-                + "- jniLibs/<abi>/runtime do host SA-MP";
+                + "- jniLibs/<abi>/SA-MP host runtime";
     }
 
     private static String buildPinggyHelp() {
-        return "Tunel UDP via Pinggy\n"
-                + "Botao do launcher: Host > Abrir tunel remoto\n"
-                + "Motor interno: assets/tunnel/xyron-pinggy-udp-arm64\n"
+        return "Pinggy UDP Tunnel\n"
+                + "Launcher button: Host > Open remote tunnel\n"
+                + "Internal engine: assets/tunnel/xyron-pinggy-udp-arm64\n"
                 + "Log: " + PinggyTunnelManager.getLogFile(HostRuntimeContextHolder.peek()).getAbsolutePath() + "\n"
                 + "\n"
-                + "Em aparelhos ARM64, o APK:\n"
-                + "- liga o host local se necessario\n"
-                + "- resolve o servidor Pinggy pelo Android\n"
-                + "- abre Pinggy UDP para localhost:" + LocalHostManager.LOCAL_PORT + "\n"
-                + "- mostra o endereco publico no painel Host\n"
+                + "On ARM64 devices, the APK:\n"
+                + "- starts the local host if needed\n"
+                + "- resolves the Pinggy server via Android\n"
+                + "- opens Pinggy UDP for localhost:" + LocalHostManager.LOCAL_PORT + "\n"
+                + "- displays the public address in the Host panel\n"
                 + "\n"
-                + "Fallback Termux: " + LocalHostManager.getSharedPinggyScriptPath() + "\n"
-                + "O script:\n"
-                + "- verifica Node.js e npm\n"
-                + "- instala pinggy se faltar\n"
-                + "- abre: pinggy --type udp -l " + LocalHostManager.LOCAL_PORT + "\n"
+                + "Termux fallback: " + LocalHostManager.getSharedPinggyScriptPath() + "\n"
+                + "The script:\n"
+                + "- checks Node.js and npm\n"
+                + "- installs pinggy if missing\n"
+                + "- runs: pinggy --type udp -l " + LocalHostManager.LOCAL_PORT + "\n"
                 + "\n"
-                + "A porta publica muda a cada nova sessao na faixa gratis.";
+                + "The public port changes on each new session on the free tier.";
     }
 
     public static CommandResult bootHost(Context context) {
         if (context == null) {
-            return CommandResult.error("Contexto do launcher indisponivel.");
+            return CommandResult.error("Launcher context unavailable.");
         }
 
         CommandResult installResult = installHost(context);
@@ -632,7 +633,7 @@ public final class HostShellEngine {
 
         CommandResult startResult = startHost(context);
         StringBuilder output = new StringBuilder();
-        output.append("Fluxo rapido do host\n\n");
+        output.append("Quick host flow\n\n");
         output.append(installResult.output);
         output.append("\n\n");
         output.append(startResult.output);
@@ -732,7 +733,7 @@ public final class HostShellEngine {
         syncImportedComponents(new File(sharedServerDir, COMPONENTS_DIR_NAME), componentsDir);
 
         if (linkedComponents == 0) {
-            throw new IOException("Nenhum componente empacotado foi encontrado em " + nativeDir.getAbsolutePath());
+            throw new IOException("No packaged components were found in " + nativeDir.getAbsolutePath());
         }
 
         return new RuntimeWorkspace(serverDir, linkedComponents);
@@ -867,36 +868,47 @@ public final class HostShellEngine {
             return;
         }
         if (file.exists()) {
-            throw new IOException("Nao foi possivel remover " + file.getAbsolutePath());
+            throw new IOException("Could not remove " + file.getAbsolutePath());
         }
     }
 
     private static String firstUsefulLine(String output) {
         if (TextUtils.isEmpty(output)) {
-            return "Falha ao ligar o host local.";
+            return "Failed to start local host.";
         }
         String[] lines = output.split("\\r?\\n");
         for (String line : lines) {
             String value = line == null ? "" : line.trim();
             if (value.isEmpty()
+                    || value.equalsIgnoreCase("Quick host flow")
                     || value.equalsIgnoreCase("Fluxo rapido do host")
+                    || value.equalsIgnoreCase("Accepted in host:")
                     || value.equalsIgnoreCase("Aceitos no host:")) {
                 continue;
             }
-            if (value.toLowerCase(Locale.US).contains("falha")
-                    || value.toLowerCase(Locale.US).contains("erro")
-                    || value.toLowerCase(Locale.US).contains("processo saiu")
-                    || value.toLowerCase(Locale.US).contains("nao foi possivel")) {
+            String lower = value.toLowerCase(Locale.US);
+            if (lower.contains("fail")
+                    || lower.contains("error")
+                    || lower.contains("exited")
+                    || lower.contains("could not")
+                    || lower.contains("not found")
+                    || lower.contains("unable")
+                    || lower.contains("falha")
+                    || lower.contains("erro")
+                    || lower.contains("processo saiu")
+                    || lower.contains("nao foi possivel")) {
                 return value;
             }
         }
         for (String line : lines) {
             String value = line == null ? "" : line.trim();
-            if (!value.isEmpty() && !value.equalsIgnoreCase("Fluxo rapido do host")) {
+            if (!value.isEmpty()
+                    && !value.equalsIgnoreCase("Quick host flow")
+                    && !value.equalsIgnoreCase("Fluxo rapido do host")) {
                 return value;
             }
         }
-        return "Falha ao ligar o host local.";
+        return "Failed to start local host.";
     }
 
     private static void copyFileIfPresent(File sourceFile, File targetFile) throws IOException {
@@ -921,10 +933,10 @@ public final class HostShellEngine {
 
     private static void ensureDir(File dir) throws IOException {
         if (dir == null) {
-            throw new IOException("Diretorio do runtime invalido.");
+            throw new IOException("Invalid runtime directory.");
         }
         if (!dir.exists() && !dir.mkdirs()) {
-            throw new IOException("Nao foi possivel criar " + dir.getAbsolutePath());
+            throw new IOException("Could not create " + dir.getAbsolutePath());
         }
     }
 
@@ -1001,13 +1013,13 @@ public final class HostShellEngine {
                     if (context != null && line.contains("Legacy Network started on port")) {
                         sawOnlineLine = true;
                         writeRuntimeState(context, STATE_ONLINE, getProcessPid(process), hostStartedAtMs,
-                                "Servidor local online na porta 7777.");
+                                "Local server online on port 7777.");
                     }
                 }
             } catch (IOException e) {
-                appendLogLine(logFile, timestamp() + " Falha ao ler saida do runtime: " + e.getMessage());
+                appendLogLine(logFile, timestamp() + " Failed to read runtime output: " + e.getMessage());
                 if (context != null && isHostRunning()) {
-                    writeRuntimeState(context, STATE_ERROR, 0L, 0L, "A leitura do runtime foi interrompida.");
+                    writeRuntimeState(context, STATE_ERROR, 0L, 0L, "Runtime log reading was interrupted.");
                 }
             } finally {
                 boolean wasCurrentProcess = false;
@@ -1021,12 +1033,12 @@ public final class HostShellEngine {
                 if (context != null && wasCurrentProcess) {
                     boolean stillOnline = sawOnlineLine && probeLoopbackAfterPipeClose();
                     if (stillOnline) {
-                        appendLogLine(logFile, timestamp() + " Runtime principal fechou o pipe, mas o host segue respondendo no loopback.");
+                        appendLogLine(logFile, timestamp() + " Main runtime closed pipe, but host still responds on loopback.");
                         writeRuntimeState(context, STATE_ONLINE, 0L, System.currentTimeMillis(),
-                                "Servidor local online na porta 7777.");
+                                "Local server online on port 7777.");
                     } else {
-                        appendLogLine(logFile, timestamp() + " Runtime do host finalizado ou sem resposta no loopback.");
-                        writeRuntimeState(context, STATE_STOPPED, 0L, 0L, "Host local desligado.");
+                        appendLogLine(logFile, timestamp() + " Host runtime finished or not responding on loopback.");
+                        writeRuntimeState(context, STATE_STOPPED, 0L, 0L, "Local host stopped.");
                     }
                 }
             }
@@ -1043,7 +1055,7 @@ public final class HostShellEngine {
             return "Starting SA-MP compatible host runtime";
         }
         if (line.contains("Couldn't announce legacy network to open.mp list")) {
-            return "[SA-MP] Anuncio externo ignorado; o host local continua online na porta 7777.";
+            return "[SA-MP] External announce skipped; local host stays online on port 7777.";
         }
         return line;
     }
@@ -1095,7 +1107,7 @@ public final class HostShellEngine {
     private static BootstrapResult ensureBootstrapGamemode(Context context) {
         File gamemodesDir = LocalHostManager.getSharedGamemodesDirectory();
         if (context == null || gamemodesDir == null) {
-            return BootstrapResult.error("A pasta de gamemodes do host nao esta disponivel.");
+            return BootstrapResult.error("Host gamemodes folder is unavailable.");
         }
         if (!gamemodesDir.exists()) {
             gamemodesDir.mkdirs();
@@ -1128,7 +1140,7 @@ public final class HostShellEngine {
         }
 
         if (!writeBootstrapSource(bootstrapSource)) {
-            return BootstrapResult.error("Nao foi possivel criar o gamemode bootstrap do host.");
+            return BootstrapResult.error("Could not create the host bootstrap gamemode.");
         }
 
         PawnCompilerManager.CompileResult compileResult = PawnCompilerManager.compile(
@@ -1138,12 +1150,12 @@ public final class HostShellEngine {
         if (compileResult == null || !compileResult.success) {
             String compileOutput = compileResult == null ? "" : compileResult.output;
             return BootstrapResult.error(
-                    "O host local nao conseguiu gerar o gamemode bootstrap.\n"
+                    "Local host could not build the bootstrap gamemode.\n"
                             + (TextUtils.isEmpty(compileOutput) ? "" : compileOutput)
             );
         }
 
-        return BootstrapResult.success("Gamemode bootstrap gerado: " + BOOTSTRAP_GAMEMODE_NAME + ".amx");
+        return BootstrapResult.success("Bootstrap gamemode generated: " + BOOTSTRAP_GAMEMODE_NAME + ".amx");
     }
 
     private static boolean isGeneratedBootstrapSource(String content) {
@@ -1153,7 +1165,8 @@ public final class HostShellEngine {
         return content.contains("News RP Host")
                 || content.contains("Xyron Host")
                 || content.contains("Bootstrap do host local")
-                || content.contains("Bootstrap SA-MP do host local");
+                || content.contains("Bootstrap SA-MP do host local")
+                || content.contains("Local host SA-MP bootstrap");
     }
 
     private static String readTextFile(File file) {
@@ -1225,7 +1238,7 @@ public final class HostShellEngine {
     }
 
     private static HostRuntimeState resetRuntimeState(Context context, String note) {
-        String safeNote = TextUtils.isEmpty(note) ? "Host local desligado." : note;
+        String safeNote = TextUtils.isEmpty(note) ? "Local host stopped." : note;
         writeRuntimeState(context, STATE_STOPPED, 0L, 0L, safeNote);
         return new HostRuntimeState(STATE_STOPPED, 0L, 0L, safeNote);
     }
@@ -1246,12 +1259,12 @@ public final class HostShellEngine {
         if (!TextUtils.isEmpty(prefStatus) || prefPid > 0L || prefStartedAt > 0L || !TextUtils.isEmpty(prefNote)) {
             HostRuntimeState prefState = new HostRuntimeState(prefStatus, prefPid, prefStartedAt, prefNote);
             if (prefState.pid > 0L && !isPidAlive(prefState.pid)) {
-                return resetRuntimeState(context, "Host local desligado.");
+                return resetRuntimeState(context, "Local host stopped.");
             }
             if (prefState.pid <= 0L
                     && prefState.isOnline()
                     && !prefState.startedRecently(ONLINE_STATE_GRACE_MS)) {
-                return resetRuntimeState(context, "Host local desligado.");
+                return resetRuntimeState(context, "Local host stopped.");
             }
             return prefState;
         }
@@ -1274,13 +1287,13 @@ public final class HostShellEngine {
         String note = properties.getProperty("note", "");
 
         if (pid > 0L && !isPidAlive(pid)) {
-            return resetRuntimeState(context, "Host local desligado.");
+            return resetRuntimeState(context, "Local host stopped.");
         }
         HostRuntimeState fileState = new HostRuntimeState(status, pid, startedAtMs, note);
         if (fileState.pid <= 0L
                 && fileState.isOnline()
                 && !fileState.startedRecently(ONLINE_STATE_GRACE_MS)) {
-            return resetRuntimeState(context, "Host local desligado.");
+            return resetRuntimeState(context, "Local host stopped.");
         }
 
         return fileState;

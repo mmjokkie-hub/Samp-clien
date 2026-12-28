@@ -38,7 +38,7 @@
                 android:layout_width="42dp"
                 android:layout_height="42dp"
                 android:background="@drawable/launcher_nav_button_idle"
-                android:contentDescription="Inicio"
+                android:contentDescription="Home"
                 android:padding="10dp"
                 android:src="@drawable/ic_home_off" />
 
@@ -50,7 +50,7 @@
                 android:fontFamily="@font/montserrat_bold"
                 android:gravity="center"
                 android:maxLines="1"
-                android:text="Inicio"
+                android:text="Home"
                 android:textColor="@color/launcher_text_muted"
                 android:textSize="7.2sp" />
         </LinearLayout>
@@ -67,7 +67,7 @@
                 android:layout_width="42dp"
                 android:layout_height="42dp"
                 android:background="@drawable/launcher_nav_button_idle"
-                android:contentDescription="Servidores"
+                android:contentDescription="Servers"
                 android:padding="10dp"
                 android:src="@drawable/ic_servers_off" />
 
@@ -79,7 +79,7 @@
                 android:fontFamily="@font/montserrat_bold"
                 android:gravity="center"
                 android:maxLines="1"
-                android:text="Serv."
+                android:text="Servers"
                 android:textColor="@color/launcher_text_muted"
                 android:textSize="7.2sp" />
         </LinearLayout>
@@ -125,7 +125,7 @@
                 android:layout_width="42dp"
                 android:layout_height="42dp"
                 android:background="@drawable/launcher_nav_button_idle"
-                android:contentDescription="Arquivos"
+                android:contentDescription="Files"
                 android:padding="10dp"
                 android:src="@drawable/ic_files_off" />
 
@@ -137,7 +137,7 @@
                 android:fontFamily="@font/montserrat_bold"
                 android:gravity="center"
                 android:maxLines="1"
-                android:text="Arquivos"
+                android:text="Files"
                 android:textColor="@color/launcher_text_muted"
                 android:textSize="7.2sp" />
         </LinearLayout>
@@ -183,7 +183,7 @@
                 android:layout_width="42dp"
                 android:layout_height="42dp"
                 android:background="@drawable/launcher_nav_button_idle"
-                android:contentDescription="Ferramentas"
+                android:contentDescription="Tools"
                 android:padding="10dp"
                 android:src="@drawable/ic_tools_off" />
 
@@ -212,7 +212,7 @@
                 android:layout_width="42dp"
                 android:layout_height="42dp"
                 android:background="@drawable/launcher_nav_button_idle"
-                android:contentDescription="Loja"
+                android:contentDescription="Shop"
                 android:padding="10dp"
                 android:src="@drawable/ic_shop_off" />
 
@@ -224,7 +224,7 @@
                 android:fontFamily="@font/montserrat_bold"
                 android:gravity="center"
                 android:maxLines="1"
-                android:text="Loja"
+                android:text="Shop"
                 android:textColor="@color/launcher_text_muted"
                 android:textSize="7.2sp" />
         </LinearLayout>
@@ -241,7 +241,7 @@
                 android:layout_width="42dp"
                 android:layout_height="42dp"
                 android:background="@drawable/launcher_nav_button_idle"
-                android:contentDescription="Config"
+                android:contentDescription="Settings"
                 android:padding="10dp"
                 android:src="@drawable/ic_settings_off" />
 
@@ -253,7 +253,7 @@
                 android:fontFamily="@font/montserrat_bold"
                 android:gravity="center"
                 android:maxLines="1"
-                android:text="Config"
+                android:text="Settings"
                 android:textColor="@color/launcher_text_muted"
                 android:textSize="7.2sp" />
         </LinearLayout>
@@ -270,7 +270,7 @@
                 android:layout_width="42dp"
                 android:layout_height="42dp"
                 android:background="@drawable/launcher_nav_button_idle"
-                android:contentDescription="Creditos"
+                android:contentDescription="Credits"
                 android:padding="10dp"
                 android:src="@drawable/ic_credits_off" />
 
@@ -282,7 +282,7 @@
                 android:fontFamily="@font/montserrat_bold"
                 android:gravity="center"
                 android:maxLines="1"
-                android:text="Creditos"
+                android:text="Credits"
                 android:textColor="@color/launcher_text_muted"
                 android:textSize="7.2sp" />
         </LinearLayout>

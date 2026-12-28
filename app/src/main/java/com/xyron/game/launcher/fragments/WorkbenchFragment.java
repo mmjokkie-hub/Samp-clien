@@ -60,27 +60,27 @@ public class WorkbenchFragment extends Fragment {
         bindAction(root.findViewById(R.id.button_workbench_save_settings), this::saveSettings);
         bindAction(root.findViewById(R.id.button_workbench_new_gamemode), () -> promptCreateResource(
                 ServerWorkbenchManager.ResourceType.GAMEMODE,
-                "Nova gamemode",
-                "Cria um .pwn inicial em /server/gamemodes para voce continuar no editor.",
-                "ex: brasil_roleplay"
+                "New gamemode",
+                "Creates a starter .pwn in /server/gamemodes to continue in the editor.",
+                "e.g.: roleplay_base"
         ));
         bindAction(root.findViewById(R.id.button_workbench_new_include), () -> promptCreateResource(
                 ServerWorkbenchManager.ResourceType.INCLUDE,
-                "Novo include",
-                "Cria um .inc com guarda basica em /editor/include.",
-                "ex: player_utils"
+                "New include",
+                "Creates a .inc with basic include guards in /editor/include.",
+                "e.g.: player_utils"
         ));
         bindAction(root.findViewById(R.id.button_workbench_new_scriptfile), () -> promptCreateResource(
                 ServerWorkbenchManager.ResourceType.SCRIPTFILE,
-                "Novo scriptfile",
-                "Cria um arquivo auxiliar em /server/scriptfiles.",
-                "ex: contas"
+                "New scriptfile",
+                "Creates an auxiliary file in /server/scriptfiles.",
+                "e.g.: accounts"
         ));
         bindAction(root.findViewById(R.id.button_workbench_new_config), () -> promptCreateResource(
                 ServerWorkbenchManager.ResourceType.CONFIG,
-                "Novo config",
-                "Cria um .cfg base dentro da pasta /server.",
-                "ex: eventos"
+                "New config",
+                "Creates a starter .cfg inside the /server folder.",
+                "e.g.: events"
         ));
         bindAction(root.findViewById(R.id.button_workbench_open_editor), () -> openTab(MainActivity.TAB_EDITOR));
         bindAction(root.findViewById(R.id.button_workbench_open_files), () -> openTab(MainActivity.TAB_HOST_FILES));
@@ -113,8 +113,8 @@ public class WorkbenchFragment extends Fragment {
         boolean prepared = ServerWorkbenchManager.prepare(requireContext());
         if (workbenchStatusSummary != null) {
             workbenchStatusSummary.setText(prepared
-                    ? "Workbench pronto. O host compartilhado, o editor e os arquivos principais ja foram encontrados."
-                    : "A base do host ainda nao foi preparada por completo.");
+                    ? "Workbench ready. Shared host, editor, and core files were found."
+                    : "Host setup is not completely prepared yet.");
         }
         loadSettingsIntoForm();
         refreshBackupAndLogs();
@@ -175,11 +175,11 @@ public class WorkbenchFragment extends Fragment {
 
     private void promptCreateResource(ServerWorkbenchManager.ResourceType type, String title, String note, String hint) {
         showPromptDialog(
-                "Recurso",
+                "Resource",
                 title,
                 note,
                 hint,
-                "Criar",
+                "Create",
                 false,
                 value -> runBackgroundAction(() -> {
                     ServerWorkbenchManager.ActionResult result =
@@ -192,10 +192,10 @@ public class WorkbenchFragment extends Fragment {
     private void promptCreateBackup() {
         showPromptDialog(
                 "Backup",
-                "Criar backup .zip",
-                "Digite um rotulo curto opcional. O launcher vai gerar um .zip da pasta compartilhada do host.",
-                "ex: versao_teste",
-                "Gerar",
+                "Create .zip backup",
+                "Enter an optional short label. The launcher will generate a .zip of the shared host folder.",
+                "e.g.: test_build",
+                "Generate",
                 true,
                 value -> runBackgroundAction(() -> {
                     ServerWorkbenchManager.ActionResult result =
@@ -228,7 +228,7 @@ public class WorkbenchFragment extends Fragment {
             if (refreshAfter) {
                 refreshAll();
                 if (workbenchResourceNote != null && result.success) {
-                    workbenchResourceNote.setText(result.message + "\nContinue no Editor ou em Arquivos para ajustar o conteudo.");
+                    workbenchResourceNote.setText(result.message + "\nContinue in Editor or Files to adjust the contents.");
                 }
             }
         });
@@ -281,7 +281,7 @@ public class WorkbenchFragment extends Fragment {
         confirmButton.setOnClickListener(v -> {
             String value = input.getText() == null ? "" : input.getText().toString().trim();
             if (TextUtils.isEmpty(value) && !allowEmpty) {
-                Toast.makeText(getContext(), "Digite um valor para continuar.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), "Enter a value to continue.", Toast.LENGTH_SHORT).show();
                 return;
             }
             dialog.dismiss();

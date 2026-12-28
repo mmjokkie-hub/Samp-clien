@@ -69,9 +69,9 @@ public class SettingsFragment extends Fragment {
 
         if (reinstallButton != null) {
             if (isLauncherRole()) {
-                reinstallButton.setText("Abrir download do Game");
+                reinstallButton.setText("Open Game download");
             } else if (isToolsRole()) {
-                reinstallButton.setText("Download fica no Game");
+                reinstallButton.setText("Download handled in Game");
             }
             reinstallButton.setOnTouchListener(new ButtonAnimator(getContext(), reinstallButton));
             reinstallButton.setOnClickListener(v -> handleDataAction());
@@ -209,21 +209,21 @@ public class SettingsFragment extends Fragment {
         }
 
         String nickname = readIniValue("client", "name", "");
-        nicknameValue.setText(nickname.isEmpty() ? "Nenhum nome definido" : nickname);
+        nicknameValue.setText(nickname.isEmpty() ? "No name set" : nickname);
     }
 
     private void saveNickname(String nickname) {
         if (nickname.isEmpty()) {
-            Toast.makeText(getContext(), "Digite um nome para salvar no jogo.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Enter a name to save in-game.", Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (!saveIniValue("client", "name", nickname)) {
-            Toast.makeText(getContext(), "Nao foi possivel salvar o nome.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Could not save the name.", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        Toast.makeText(getContext(), "Nome salvo no launcher e no arquivo do jogo.", Toast.LENGTH_SHORT).show();
+        Toast.makeText(getContext(), "Name saved in launcher and game config.", Toast.LENGTH_SHORT).show();
         loadNickname();
     }
 
@@ -238,7 +238,7 @@ public class SettingsFragment extends Fragment {
         }
 
         if (isToolsRole()) {
-            Toast.makeText(getContext(), "Baixe ou reinstale a data pelo APK News RP.", Toast.LENGTH_LONG).show();
+            Toast.makeText(getContext(), "Download or reinstall data via the News RP APK.", Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -257,7 +257,7 @@ public class SettingsFragment extends Fragment {
         try {
             startActivity(intent);
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(getContext(), "Instale o APK News RP para baixar a data.", Toast.LENGTH_LONG).show();
+            Toast.makeText(getContext(), "Install the News RP APK to download game data.", Toast.LENGTH_LONG).show();
         }
     }
 
@@ -324,9 +324,9 @@ public class SettingsFragment extends Fragment {
         TextView limitText = dialogView.findViewById(R.id.dialog_server_limit);
 
         if (limitText != null) {
-            limitText.setText("Voce pode salvar ate "
+            limitText.setText("You can save up to "
                     + ServerConfigManager.getMaxSavedServers()
-                    + " servidores.");
+                    + " servers.");
         }
 
         AlertDialog dialog = new AlertDialog.Builder(requireContext())
@@ -352,7 +352,7 @@ public class SettingsFragment extends Fragment {
                 if (!ServerConfigManager.isValidRawAddress(rawAddress)) {
                     Toast.makeText(
                             getContext(),
-                            "Use o formato IP:PORTA, por exemplo 127.0.0.1:7777.",
+                            "Use the IP:PORT format, for example 127.0.0.1:7777.",
                             Toast.LENGTH_LONG
                     ).show();
                     return;
@@ -363,9 +363,9 @@ public class SettingsFragment extends Fragment {
                 if (!option.isValid()) {
                     Toast.makeText(
                             getContext(),
-                            "Voce pode salvar no maximo "
+                            "You can save at most "
                                     + ServerConfigManager.getMaxSavedServers()
-                                    + " servidores.",
+                                    + " servers.",
                             Toast.LENGTH_SHORT
                     ).show();
                     return;
@@ -373,7 +373,7 @@ public class SettingsFragment extends Fragment {
 
                 Toast.makeText(
                         getContext(),
-                        "Servidor adicionado. Ele ja aparece na aba Servidores.",
+                        "Server added. It now appears in the Servers tab.",
                         Toast.LENGTH_SHORT
                 ).show();
                 dialog.dismiss();
@@ -426,7 +426,7 @@ public class SettingsFragment extends Fragment {
                         ? input.getText().toString().trim()
                         : "";
                 if (nickname.isEmpty()) {
-                    Toast.makeText(getContext(), "Digite um nome para salvar no jogo.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "Enter a name to save in-game.", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 saveNickname(nickname);

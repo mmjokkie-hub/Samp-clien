@@ -45,7 +45,7 @@
                         android:paddingTop="5dp"
                         android:paddingEnd="10dp"
                         android:paddingBottom="5dp"
-                        android:text="Creditos"
+                        android:text="Credits"
                         android:textAllCaps="true"
                         android:textColor="@android:color/white"
                         android:textSize="8sp" />
@@ -60,7 +60,7 @@
                         android:paddingTop="5dp"
                         android:paddingEnd="10dp"
                         android:paddingBottom="5dp"
-                        android:text="MENSAGEM FINAL"
+                        android:text="FINAL MESSAGE"
                         android:textAllCaps="true"
                         android:textColor="@color/launcher_text_secondary"
                         android:textSize="7.5sp" />
@@ -71,7 +71,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:fontFamily="@font/montserrat_black"
-                    android:text="Creditos e mensagem"
+                    android:text="Credits &amp; message"
                     android:textColor="@android:color/white"
                     android:textSize="21sp" />
 
@@ -82,7 +82,7 @@
                     android:maxWidth="760dp"
                     android:fontFamily="@font/montserrat_medium"
                     android:lineSpacingExtra="2dp"
-                    android:text="Uma area simples para registrar a origem do projeto e a mensagem final."
+                    android:text="A simple area to record the project origin and final message."
                     android:textColor="@color/launcher_text_secondary"
                     android:textSize="9.5sp" />
 
@@ -103,7 +103,7 @@
                         android:paddingTop="6dp"
                         android:paddingEnd="12dp"
                         android:paddingBottom="6dp"
-                        android:text="Destaque"
+                        android:text="Highlight"
                         android:textAllCaps="true"
                         android:textColor="@android:color/white"
                         android:textSize="7.6sp" />
@@ -113,7 +113,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:fontFamily="@font/montserrat_black"
-                        android:text="Nunca desista de nada. Mesmo que seja dificil conquistar, continue. Mesmo andando devagar, uma hora voce chega."
+                        android:text="Never give up on anything. Even when it is hard to achieve, keep going. Even moving slowly, you will get there eventually."
                         android:textColor="@android:color/white"
                         android:textSize="17sp" />
                 </LinearLayout>
@@ -130,7 +130,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/montserrat_bold"
-                        android:text="Credito curto"
+                        android:text="Short credit"
                         android:textColor="@android:color/white"
                         android:textSize="11sp" />
 
@@ -156,7 +156,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/montserrat_bold"
-                        android:text="Mensagem de compartilhamento"
+                        android:text="Sharing message"
                         android:textColor="@android:color/white"
                         android:textSize="11sp" />
 
@@ -168,7 +168,7 @@
                         android:fontFamily="@font/montserrat_medium"
                         android:lineSpacingExtra="3dp"
                         android:padding="14dp"
-                        android:text="Eu compartilhei esse projeto porque acredito que os recursos sao ilimitados e quero compartilhar para todos. Voce e permitido fazer o que quiser com esse APK. Nao precisa deixar nenhum credito. Eu nao me importo com quem voce e nem com o que vai fazer com ele. Apenas quero compartilhar, ajudar e alcancar quem necessita."
+                        android:text="I shared this project because I believe resources are unlimited and I want to share them with everyone. You are free to do whatever you want with this APK. No credits are required. I just want to share, help, and reach anyone who needs it."
                         android:textColor="@color/launcher_text_secondary"
                         android:textSize="9.2sp" />
                 </LinearLayout>

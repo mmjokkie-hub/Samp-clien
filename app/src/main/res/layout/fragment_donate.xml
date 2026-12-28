@@ -34,7 +34,7 @@
                 android:paddingTop="6dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="6dp"
-                android:text="Loja"
+                android:text="Shop"
                 android:textAllCaps="true"
                 android:textColor="@android:color/white"
                 android:textSize="9sp" />
@@ -45,7 +45,7 @@
                 android:layout_marginTop="16dp"
                 android:maxWidth="500dp"
                 android:fontFamily="@font/montserrat_black"
-                android:text="Loja e checkout"
+                android:text="Shop &amp; checkout"
                 android:textColor="@android:color/white"
                 android:textSize="21sp" />
 
@@ -55,7 +55,7 @@
                 android:layout_marginTop="8dp"
                 android:maxWidth="500dp"
                 android:fontFamily="@font/montserrat_medium"
-                android:text="Escolha um pacote, revise o valor e avance com uma interface direta."
+                android:text="Choose a package, review the amount, and proceed with a direct checkout."
                 android:textColor="@color/launcher_text_secondary"
                 android:textSize="9.5sp" />
 
@@ -77,7 +77,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/montserrat_bold"
-                        android:text="Pacotes prontos"
+                        android:text="Ready packages"
                         android:textColor="@android:color/white"
                         android:textSize="10sp" />
 
@@ -86,7 +86,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:fontFamily="@font/montserrat_black"
-                        android:text="50 ate 500"
+                        android:text="50 up to 500"
                         android:textColor="@color/launcher_accent_gold_bright"
                         android:textSize="15sp" />
 
@@ -95,7 +95,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/montserrat_medium"
-                        android:text="Selecao rapida para compra"
+                        android:text="Quick selection for purchase"
                         android:textColor="@color/launcher_text_muted"
                         android:textSize="8.5sp" />
                 </LinearLayout>
@@ -113,7 +113,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/montserrat_bold"
-                        android:text="Checkout manual"
+                        android:text="Manual checkout"
                         android:textColor="@android:color/white"
                         android:textSize="10sp" />
 
@@ -122,7 +122,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:fontFamily="@font/montserrat_black"
-                        android:text="Valor editavel"
+                        android:text="Editable amount"
                         android:textColor="@color/launcher_text_primary"
                         android:textSize="15sp" />
 
@@ -131,7 +131,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/montserrat_medium"
-                        android:text="Pode sair do pacote sugerido"
+                        android:text="Override the suggested package anytime"
                         android:textColor="@color/launcher_text_muted"
                         android:textSize="8.5sp" />
                 </LinearLayout>
@@ -161,7 +161,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="8dp"
                         android:paddingBottom="4dp"
-                        android:text="Entrada"
+                        android:text="Starter"
                         android:textAllCaps="true"
                         android:textColor="@android:color/white"
                         android:textSize="8sp" />
@@ -171,7 +171,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:fontFamily="@font/montserrat_bold"
-                        android:text="Pacote Inicial"
+                        android:text="Starter Pack"
                         android:textColor="@android:color/white"
                         android:textSize="14sp" />
 
@@ -180,7 +180,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/montserrat_medium"
-                        android:text="Para recarga rapida e teste do fluxo."
+                        android:text="For quick top-ups and flow testing."
                         android:textColor="#FFF4E3"
                         android:textSize="10sp" />
 
@@ -213,7 +213,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="8dp"
                         android:paddingBottom="4dp"
-                        android:text="Padrao"
+                        android:text="Standard"
                         android:textAllCaps="true"
                         android:textColor="@android:color/white"
                         android:textSize="8sp" />
@@ -223,7 +223,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:fontFamily="@font/montserrat_bold"
-                        android:text="Pacote Plus"
+                        android:text="Plus Pack"
                         android:textColor="@android:color/white"
                         android:textSize="14sp" />
 
@@ -232,7 +232,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/montserrat_medium"
-                        android:text="Opcao equilibrada para recargas frequentes."
+                        android:text="Balanced option for frequent top-ups."
                         android:textColor="#E1D3C0"
                         android:textSize="10sp" />
 
@@ -271,7 +271,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="8dp"
                         android:paddingBottom="4dp"
-                        android:text="Destaque"
+                        android:text="Featured"
                         android:textAllCaps="true"
                         android:textColor="@android:color/white"
                         android:textSize="8sp" />
@@ -281,7 +281,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:fontFamily="@font/montserrat_bold"
-                        android:text="Pacote Gold"
+                        android:text="Gold Pack"
                         android:textColor="@android:color/white"
                         android:textSize="14sp" />
 
@@ -290,7 +290,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/montserrat_medium"
-                        android:text="Volume maior para quem ja sabe o que quer."
+                        android:text="Larger bundle for returning players."
                         android:textColor="#E1D3C0"
                         android:textSize="10sp" />
 
@@ -323,7 +323,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="8dp"
                         android:paddingBottom="4dp"
-                        android:text="Avancado"
+                        android:text="Advanced"
                         android:textAllCaps="true"
                         android:textColor="@android:color/white"
                         android:textSize="8sp" />
@@ -333,7 +333,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:fontFamily="@font/montserrat_bold"
-                        android:text="Pacote Elite"
+                        android:text="Elite Pack"
                         android:textColor="@android:color/white"
                         android:textSize="14sp" />
 
@@ -342,7 +342,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/montserrat_medium"
-                        android:text="Para compras grandes em um clique."
+                        android:text="For large purchases in one click."
                         android:textColor="#E1D3C0"
                         android:textSize="10sp" />
 
@@ -369,7 +369,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/montserrat_bold"
-                    android:text="Resumo da compra"
+                    android:text="Purchase summary"
                     android:textColor="@android:color/white"
                     android:textSize="12sp" />
 
@@ -379,7 +379,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/montserrat_medium"
-                    android:text="Pacote Inicial selecionado - valor base 50"
+                    android:text="Starter Pack selected - base amount 50"
                     android:textColor="@color/launcher_text_secondary"
                     android:textSize="11sp" />
 
@@ -388,7 +388,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/montserrat_medium"
-                    android:text="Voce pode trocar de pacote ou editar o valor no checkout ao lado."
+                    android:text="You can switch packages or edit the amount in the checkout panel on the right."
                     android:textColor="@color/launcher_text_muted"
                     android:textSize="10sp" />
             </LinearLayout>
@@ -430,7 +430,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:fontFamily="@font/montserrat_medium"
-                android:text="Escolha o valor final e siga para a compra."
+                android:text="Choose the final amount and continue to purchase."
                 android:textColor="@color/launcher_text_secondary"
                 android:textSize="10sp" />
 
@@ -446,7 +446,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/montserrat_bold"
-                    android:text="Valor"
+                    android:text="Amount"
                     android:textColor="@android:color/white"
                     android:textSize="10sp" />
 
@@ -473,7 +473,7 @@
                 android:background="@drawable/launcher_console_surface"
                 android:fontFamily="@font/montserrat_medium"
                 android:padding="14dp"
-                android:text="O valor pode ser ajustado manualmente se quiser sair do pacote pronto."
+                android:text="The amount can be adjusted manually instead of using a preset package."
                 android:textColor="@color/launcher_text_secondary"
                 android:textSize="10sp" />
 
@@ -484,7 +484,7 @@
                 android:layout_marginTop="16dp"
                 android:background="@drawable/launcher_cta_gold"
                 android:fontFamily="@font/montserrat_black"
-                android:text="Comprar"
+                android:text="Purchase"
                 android:textAllCaps="false"
                 android:textColor="#2A1608"
                 android:textSize="12sp" />

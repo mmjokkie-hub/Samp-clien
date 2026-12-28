@@ -339,31 +339,31 @@
             if (!normalized) {
                 return { kind: "empty", raw: raw };
             }
-            if (/ligar motor|desligar motor|motor/.test(normalized)) {
+            if (/start engine|stop engine|engine|ligar motor|desligar motor|motor/.test(normalized)) {
                 return { kind: "command", value: "/motor", raw: raw };
             }
-            if (/porta mala|porta malas|porta-malas|porta malas/.test(normalized)) {
+            if (/trunk|boot|porta mala|porta malas|porta-malas/.test(normalized)) {
                 return { kind: "command", value: "/portamalas", raw: raw };
             }
-            if (/abrir inventario|inventario/.test(normalized)) {
+            if (/open inventory|inventory|abrir inventario|inventario/.test(normalized)) {
                 return { kind: "inventory", raw: raw };
             }
-            if (/abrir celular|celular/.test(normalized)) {
+            if (/open phone|phone|abrir celular|celular/.test(normalized)) {
                 return { kind: "phone", raw: raw };
             }
-            if (/whats|zap/.test(normalized)) {
+            if (/whats|zap|chat|messages/.test(normalized)) {
                 return { kind: "screen", value: "whatsapp-list", raw: raw };
             }
-            if (/instagram|insta/.test(normalized)) {
+            if (/instagram|insta|feed/.test(normalized)) {
                 return { kind: "screen", value: "instagram-feed", raw: raw };
             }
-            if (/nubank|banco|bank|pix/.test(normalized)) {
+            if (/nubank|banco|bank|pix|transfer/.test(normalized)) {
                 return { kind: "screen", value: "bank-home", raw: raw };
             }
-            if (/mapa|gps|rota/.test(normalized)) {
+            if (/map|mapa|gps|route|rota/.test(normalized)) {
                 return { kind: "screen", value: "maps-home", raw: raw };
             }
-            if (/radio|som|musica|festa/.test(normalized)) {
+            if (/radio|music|audio|sound|som|musica|festa/.test(normalized)) {
                 return { kind: "screen", value: "music-home", raw: raw };
             }
             return { kind: "text", raw: raw };
@@ -429,7 +429,7 @@
             }
 
             var recognizer = new SpeechCtor();
-            recognizer.lang = "pt-BR";
+            recognizer.lang = "en-US";
             recognizer.interimResults = false;
             recognizer.maxAlternatives = 1;
             state.voiceMode = "browser";

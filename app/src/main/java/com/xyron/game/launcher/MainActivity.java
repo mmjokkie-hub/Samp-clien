@@ -122,7 +122,7 @@ public class MainActivity extends SampActivity {
                 ServerConfigManager.getAvailableServers(getApplicationContext());
         if (availableServers.isEmpty()) {
             return LaunchPreparation.blocked(
-                    "Adicione um servidor em Configuracoes antes de abrir o jogo.",
+                    "Add a server in Settings before opening the game.",
                     TAB_SETTINGS
             );
         }
@@ -132,7 +132,7 @@ public class MainActivity extends SampActivity {
                 ServerConfigManager.getSelectedServer(getApplicationContext());
         if (selectedServer == null || !selectedServer.isValid()) {
             return LaunchPreparation.blocked(
-                    "Selecione um servidor valido antes de jogar.",
+                    "Select a valid server before playing.",
                     TAB_SERVERS
             );
         }
@@ -172,7 +172,7 @@ public class MainActivity extends SampActivity {
         return LaunchPreparation.blocked(
                 localHostSelected && localHostFailureMessage != null
                         ? localHostFailureMessage
-                        : "O servidor selecionado nao respondeu agora. Edite ou escolha outro no launcher.",
+                        : "The selected server did not respond. Edit or choose another one in the launcher.",
                 -1
         );
     }
@@ -226,7 +226,7 @@ public class MainActivity extends SampActivity {
     private void launchInstalledGameApk() {
         ServerConfigManager.ServerOption selectedServer = ServerConfigManager.getSelectedServer(this);
         if (selectedServer == null || !selectedServer.isValid()) {
-            Toast.makeText(this, "Adicione e selecione um servidor antes de abrir o game.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Add and select a server before opening the game.", Toast.LENGTH_LONG).show();
             openTab(TAB_SETTINGS);
             return;
         }
@@ -244,7 +244,7 @@ public class MainActivity extends SampActivity {
         try {
             startActivity(intent);
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "Instale o APK News RP para entrar no servidor.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Install the News RP APK to join the server.", Toast.LENGTH_LONG).show();
         }
     }
 
@@ -303,7 +303,7 @@ public class MainActivity extends SampActivity {
 
     private String extractHostFailureMessage(HostShellEngine.CommandResult result) {
         if (result == null || result.output == null || result.output.trim().isEmpty()) {
-            return "O host local nao respondeu agora. Abra a aba Host para revisar a base e tentar de novo.";
+            return "Local host did not respond. Open the Host tab to review the setup and try again.";
         }
 
         String message = result.output.trim();

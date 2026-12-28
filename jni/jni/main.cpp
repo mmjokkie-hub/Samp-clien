@@ -16,7 +16,7 @@
 #include "java/jniutil.h"
 #include <dlfcn.h>
 #include "StackTrace.h"
-#include "vendor/cef/SAMPMobileCef.h"
+#include "cef/CefIntegration.h"
 // voice
 #include "voice_new/Plugin.h"
 
@@ -651,6 +651,8 @@ void DoInitStuff()
 			DoDebugStuff();
 		}
 
+		SampCefIntegration::Initialize();
+
 		bGameInited = true;
 	}
 
@@ -899,6 +901,8 @@ void MainLoop()
 		pAudioStream->Process();
 	}
 
+	SampCefIntegration::Process();
+
 }
 
 void InitGui()
@@ -1017,7 +1021,6 @@ void FLog(const char* fmt, ...)
 	char buffer[0xFF];
 	static FILE* flLog = nullptr;
 	const char* pszStorage = CGame::GetDataDirectory();
-cef::setGamePath(pszStorage);
 
 	if (flLog == nullptr && pszStorage != nullptr)
 	{

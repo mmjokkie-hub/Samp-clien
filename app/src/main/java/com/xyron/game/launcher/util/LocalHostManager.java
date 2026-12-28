@@ -130,7 +130,7 @@ public final class LocalHostManager {
     }
 
     public static ServerConfigManager.ServerOption addLoopbackServer(Context context) {
-        return ServerConfigManager.addOrUpdateServer(context, "Servidor local", LOCAL_HOST, LOCAL_PORT, false);
+        return ServerConfigManager.addOrUpdateServer(context, "Local server", LOCAL_HOST, LOCAL_PORT, false);
     }
 
     public static boolean selectLoopbackServer(Context context) {
@@ -300,11 +300,11 @@ public final class LocalHostManager {
         File rootDir = getSharedRootDir();
         File serverDir = getSharedServerDirectory();
         if (rootDir == null || serverDir == null) {
-            return "A pasta compartilhada do host ainda nao esta disponivel.";
+            return "The shared host folder is not available yet.";
         }
 
         StringBuilder summary = new StringBuilder();
-        summary.append("Pasta editavel:\n");
+        summary.append("Editable folder:\n");
         summary.append(serverDir.getAbsolutePath()).append("\n\n");
 
         appendSingleFileSummary(summary, "server.cfg", getSharedServerCfgFile());
@@ -314,7 +314,7 @@ public final class LocalHostManager {
         appendDirectorySummary(summary, "gamemodes", getSharedGamemodesDirectory());
         appendDirectorySummary(summary, "scriptfiles", getSharedScriptfilesDirectory());
         appendDirectorySummary(summary, "plugins", getSharedPluginsDirectory());
-        appendDirectorySummary(summary, "components extras", getSharedComponentsDirectory());
+        appendDirectorySummary(summary, "extra components", getSharedComponentsDirectory());
         appendDirectorySummary(summary, "bin", getSharedBinDirectory());
         return summary.toString().trim();
     }
@@ -371,15 +371,15 @@ public final class LocalHostManager {
     public static String buildJoinInfo() {
         String lanIp = getBestLanAddress();
         StringBuilder info = new StringBuilder();
-        info.append("Servidor local: ").append(getLoopbackAddress()).append("\n");
+        info.append("Local server: ").append(getLoopbackAddress()).append("\n");
         if (TextUtils.isEmpty(lanIp)) {
-            info.append("Rede local: conecte o celular na Wi-Fi ou hotspot para gerar um IP compartilhavel.\n");
+            info.append("Local network: connect the device to Wi-Fi or hotspot to generate a shareable IP.\n");
         } else {
-            info.append("Mesma Wi-Fi/hotspot: ").append(lanIp).append(":").append(LOCAL_PORT).append("\n");
+            info.append("Same Wi-Fi/hotspot: ").append(lanIp).append(":").append(LOCAL_PORT).append("\n");
         }
-        info.append("Internet sem login fixo: use Abrir tunel remoto no Host. Em ARM64 o APK abre Pinggy UDP sem Termux.\n");
-        info.append("Fallback: Termux/CLI ou roteador quando o motor interno nao estiver disponivel.\n");
-        info.append("Internet padrao: abra UDP ").append(LOCAL_PORT).append(" no roteador e use seu IP publico.");
+        info.append("Internet without fixed login: use Open remote tunnel in Host. On ARM64 the APK opens Pinggy UDP without Termux.\n");
+        info.append("Fallback: Termux/CLI or router when the internal engine is unavailable.\n");
+        info.append("Standard internet: forward UDP ").append(LOCAL_PORT).append(" on your router and share your public IP.");
         return info.toString();
     }
 
@@ -496,16 +496,16 @@ public final class LocalHostManager {
 
     private static String buildReadme(File rootDir) {
         String basePath = rootDir == null ? "Android/data/.../files/LocalHost" : rootDir.getAbsolutePath();
-        return "Host local experimental do launcher News RP.\n"
+        return "Experimental local host for News RP launcher.\n"
                 + "\n"
-                + "O launcher prepara a base do servidor em:\n"
+                + "The launcher prepares the server base in:\n"
                 + basePath + "\n"
                 + "\n"
-                + "O loopback usado pelo app e " + getLoopbackAddress() + ".\n"
+                + "The loopback used by the app is " + getLoopbackAddress() + ".\n"
                 + "\n"
-                + "A estrutura aceita runtime SA-MP compativel com Android em:\n"
+                + "The structure accepts an Android-compatible SA-MP runtime in:\n"
                 + basePath + "/" + SERVER_DIR_NAME + "\n"
-                + "com components em " + basePath + "/" + SERVER_DIR_NAME + "/" + COMPONENTS_DIR_NAME + ".\n";
+                + "with components in " + basePath + "/" + SERVER_DIR_NAME + "/" + COMPONENTS_DIR_NAME + ".\n";
     }
 
     private static String buildServerCfg() {
@@ -528,42 +528,42 @@ public final class LocalHostManager {
     }
 
     private static String buildGamemodePlaceholder() {
-        return "Coloque aqui o seu gamemode real quando a integracao do host local tiver motor nativo.\n";
+        return "Place your real gamemode here when running local host mode.\n";
     }
 
     private static String buildPluginPlaceholder() {
-        return "Coloque aqui os plugins/componentes do servidor quando essa fase avancar.\n";
+        return "Place your server plugins/components here.\n";
     }
 
     private static String buildComponentsPlaceholder() {
-        return "Coloque aqui os componentes .so do runtime local, por exemplo server/components/Pawn.so.\n";
+        return "Place local runtime .so components here, e.g. server/components/Pawn.so.\n";
     }
 
     private static String buildBinaryPlaceholder() {
-        return "Fallback para binarios soltos do servidor.\n"
-                + "O layout preferido agora e um bundle completo em server/.\n"
+        return "Fallback for standalone server binaries.\n"
+                + "The preferred layout is a full bundle in server/.\n"
                 + "\n"
-                + "Bundle aceito:\n"
+                + "Accepted bundle:\n"
                 + "- server/samp-server\n"
                 + "- server/samp03svr\n"
                 + "- server/components/*.so\n"
                 + "\n"
-                + "Fallbacks aceitos em bin/:\n"
+                + "Accepted fallbacks in bin/:\n"
                 + "- samp03svr-arm\n"
-                + "- samp-server (Linux x86, exige box86)\n"
-                + "- samp03svr (Linux x86, exige box86)\n";
+                + "- samp-server (Linux x86, requires box86)\n"
+                + "- samp03svr (Linux x86, requires box86)\n";
     }
 
     private static String buildSharedReadme(File rootDir) {
         String basePath = rootDir == null ? "/sdcard/Download/" + SHARED_ROOT_DIR_NAME : rootDir.getAbsolutePath();
-        return "Pacote de host local para Termux.\n"
+        return "Local host package for Termux.\n"
                 + "\n"
-                + "Diretorio exportado pelo launcher:\n"
+                + "Directory exported by the launcher:\n"
                 + basePath + "\n"
                 + "\n"
-                + "Loopback usado pelo launcher: " + getLoopbackAddress() + "\n"
+                + "Loopback used by the launcher: " + getLoopbackAddress() + "\n"
                 + "\n"
-                + "Arquivos principais:\n"
+                + "Main files:\n"
                 + "- server/server.cfg\n"
                 + "- server/config.json\n"
                 + "- server/samp-server\n"
@@ -574,31 +574,31 @@ public final class LocalHostManager {
 
     private static String buildEditorReadme(File rootDir) {
         String basePath = rootDir == null ? "/sdcard/Download/" + SHARED_ROOT_DIR_NAME : rootDir.getAbsolutePath();
-        return "Editor Pawn dentro do launcher.\n"
+        return "Pawn Editor inside the launcher.\n"
                 + "\n"
-                + "Pasta de projetos:\n"
+                + "Projects folder:\n"
                 + basePath + "/" + EDITOR_DIR_NAME + "/" + EDITOR_PROJECTS_DIR_NAME + "\n"
                 + "\n"
-                + "Includes oficiais:\n"
+                + "Official includes:\n"
                 + basePath + "/" + EDITOR_DIR_NAME + "/" + EDITOR_INCLUDE_DIR_NAME + "\n"
                 + "\n"
-                + "Se voce compilar um .pwn dentro de server/gamemodes, o launcher pode ativar o .amx gerado no host.\n";
+                + "If you compile a .pwn inside server/gamemodes, the launcher can activate the generated .amx in the host.\n";
     }
 
     private static String buildTermuxSetup(File rootDir) {
         String basePath = rootDir == null ? "/sdcard/Download/" + SHARED_ROOT_DIR_NAME : rootDir.getAbsolutePath();
-        return "Setup via Termux\n"
+        return "Termux Setup\n"
                 + "\n"
-                + "1. Instale o Termux oficial.\n"
-                + "2. Em Termux, execute termux-setup-storage.\n"
-                + "3. Em ~/.termux/termux.properties, deixe allow-external-apps=true.\n"
-                + "4. Nas configuracoes do Android, conceda ao launcher a permissao extra\n"
+                + "1. Install official Termux.\n"
+                + "2. In Termux, run termux-setup-storage.\n"
+                + "3. In ~/.termux/termux.properties, set allow-external-apps=true.\n"
+                + "4. In Android settings, grant the launcher permission\n"
                 + "   \"Run commands in Termux environment\".\n"
-                + "5. Coloque o bundle do servidor em:\n"
+                + "5. Place the server bundle in:\n"
                 + "   " + basePath + "/server\n"
-                + "   com components em " + basePath + "/server/components\n"
-                + "   ou use fallback em " + basePath + "/bin\n"
-                + "6. O launcher pode pedir ao Termux para abrir:\n"
+                + "   with components in " + basePath + "/server/components\n"
+                + "   or use fallback in " + basePath + "/bin\n"
+                + "6. The launcher can ask Termux to open:\n"
                 + "   " + getSharedTermuxScriptPath() + "\n";
     }
 
@@ -606,7 +606,7 @@ public final class LocalHostManager {
         return "{\n"
                 + "  \"announce\": false,\n"
                 + "  \"enable_query\": true,\n"
-                + "  \"language\": \"pt-BR\",\n"
+                + "  \"language\": \"en-US\",\n"
                 + "  \"max_players\": 32,\n"
                 + "  \"name\": \"News RP Local Host\",\n"
                 + "  \"network\": {\n"
@@ -639,7 +639,7 @@ public final class LocalHostManager {
                 + "cd \"$SERVER_DIR\" || exit 1\n"
                 + "chmod +x \"$SERVER_DIR\"/samp* \"$SERVER_DIR/" + COMPONENTS_DIR_NAME + "\"/*.so 2>/dev/null || true\n"
                 + "chmod +x \"$BIN_DIR\"/* 2>/dev/null || true\n"
-                + "echo \"News RP Host: iniciando ambiente local em " + getLoopbackAddress() + "\"\n"
+                + "echo \"News RP Host: starting local environment at " + getLoopbackAddress() + "\"\n"
                 + "if [ -x \"$SERVER_DIR/samp-server\" ]; then\n"
                 + "  exec \"$SERVER_DIR/samp-server\"\n"
                 + "fi\n"
@@ -647,7 +647,7 @@ public final class LocalHostManager {
                 + "  if command -v box86 >/dev/null 2>&1; then\n"
                 + "    exec box86 \"$BIN_DIR/samp-server\"\n"
                 + "  fi\n"
-                + "  echo \"Encontrado samp-server x86, mas box86 nao esta instalado no Termux.\"\n"
+                + "  echo \"Found samp-server x86, but box86 is not installed in Termux.\"\n"
                 + "  exit 1\n"
                 + "fi\n"
                 + "if [ -x \"$BIN_DIR/samp03svr-arm\" ]; then\n"
@@ -657,12 +657,12 @@ public final class LocalHostManager {
                 + "  if command -v box86 >/dev/null 2>&1; then\n"
                 + "    exec box86 \"$BIN_DIR/samp03svr\"\n"
                 + "  fi\n"
-                + "  echo \"Encontrado samp03svr x86, mas box86 nao esta instalado no Termux.\"\n"
+                + "  echo \"Found samp03svr x86, but box86 is not installed in Termux.\"\n"
                 + "  exit 1\n"
                 + "fi\n"
-                + "echo \"Nenhum binario de servidor foi encontrado em $SERVER_DIR ou $BIN_DIR.\"\n"
-                + "echo \"Coloque um binario compativel e tente de novo.\"\n"
-                + "echo \"Aceitos: server/samp-server, bin/samp03svr-arm, bin/samp-server, bin/samp03svr\"\n"
+                + "echo \"No server binary found in $SERVER_DIR or $BIN_DIR.\"\n"
+                + "echo \"Place a compatible binary and try again.\"\n"
+                + "echo \"Accepted: server/samp-server, bin/samp03svr-arm, bin/samp-server, bin/samp03svr\"\n"
                 + "exit 1\n";
     }
 
@@ -670,34 +670,34 @@ public final class LocalHostManager {
         String basePath = rootDir == null ? "/sdcard/Download/" + SHARED_ROOT_DIR_NAME : rootDir.getAbsolutePath();
         String lanIp = getBestLanAddress();
         String lanAddress = TextUtils.isEmpty(lanIp)
-                ? "(conecte o aparelho na Wi-Fi ou hotspot para gerar um IP local)"
+                ? "(connect the device to Wi-Fi or hotspot to generate a local IP)"
                 : lanIp + ":" + LOCAL_PORT;
 
-        return "Como deixar outra pessoa entrar no host local\n"
+        return "How to let others join the local host\n"
                 + "\n"
-                + "1. Mesmo aparelho:\n"
+                + "1. Same device:\n"
                 + "   " + getLoopbackAddress() + "\n"
                 + "\n"
-                + "2. Mesma Wi-Fi ou hotspot:\n"
+                + "2. Same Wi-Fi or hotspot:\n"
                 + "   " + lanAddress + "\n"
-                + "   Quem estiver na mesma rede pode testar esse IP direto.\n"
+                + "   Anyone on the same network can test this IP directly.\n"
                 + "\n"
-                + "3. Internet sem login fixo:\n"
-                + "   No launcher, abra Host > Abrir tunel remoto.\n"
-                + "   Em aparelho ARM64, o APK abre Pinggy UDP internamente sem Termux.\n"
-                + "   A porta publica muda a cada nova sessao na faixa gratis.\n"
-                + "   Fallback via Termux, se precisar:\n"
+                + "3. Internet without fixed login:\n"
+                + "   In launcher, open Host > Open remote tunnel.\n"
+                + "   On ARM64 devices, the APK opens Pinggy UDP internally without Termux.\n"
+                + "   The public port changes each session on the free tier.\n"
+                + "   Termux fallback, if needed:\n"
                 + "   pkg update\n"
                 + "   pkg install nodejs-lts\n"
                 + "   npm install -g pinggy\n"
                 + "   pinggy --type udp -l " + LOCAL_PORT + "\n"
-                + "   Script gerado pelo launcher:\n"
+                + "   Script generated by launcher:\n"
                 + "   " + getSharedPinggyScriptPath() + "\n"
                 + "\n"
-                + "4. Internet pelo seu roteador:\n"
-                + "   Abra/encaminhe UDP " + LOCAL_PORT + " para o IP local do aparelho e compartilhe o IP publico.\n"
+                + "4. Internet via router:\n"
+                + "   Forward UDP " + LOCAL_PORT + " to the device local IP and share your public IP.\n"
                 + "\n"
-                + "Pasta do host:\n"
+                + "Host folder:\n"
                 + basePath + "\n";
     }
 
@@ -706,18 +706,18 @@ public final class LocalHostManager {
                 + "set -u\n"
                 + "PORT=\"" + LOCAL_PORT + "\"\n"
                 + "if ! command -v node >/dev/null 2>&1; then\n"
-                + "  echo \"Node.js nao encontrado. Rode: pkg update && pkg install nodejs-lts\"\n"
+                + "  echo \"Node.js not found. Run: pkg update && pkg install nodejs-lts\"\n"
                 + "  exit 1\n"
                 + "fi\n"
                 + "if ! command -v npm >/dev/null 2>&1; then\n"
-                + "  echo \"npm nao encontrado. Rode: pkg install nodejs-lts\"\n"
+                + "  echo \"npm not found. Run: pkg install nodejs-lts\"\n"
                 + "  exit 1\n"
                 + "fi\n"
                 + "if ! command -v pinggy >/dev/null 2>&1; then\n"
-                + "  echo \"Pinggy CLI nao encontrado. Instalando via npm...\"\n"
+                + "  echo \"Pinggy CLI not found. Installing via npm...\"\n"
                 + "  npm install -g pinggy || exit 1\n"
                 + "fi\n"
-                + "echo \"Abrindo tunel UDP para localhost:$PORT\"\n"
+                + "echo \"Opening UDP tunnel for localhost:$PORT\"\n"
                 + "exec pinggy --type udp -l \"$PORT\"\n";
     }
 
@@ -777,7 +777,7 @@ public final class LocalHostManager {
     private static void appendSingleFileSummary(StringBuilder summary, String label, File file) {
         summary.append(label).append(": ");
         if (file == null || !file.exists() || !file.isFile()) {
-            summary.append("ausente\n");
+            summary.append("missing\n");
             return;
         }
         summary.append(formatSize(file.length())).append("  |  ");
@@ -788,7 +788,7 @@ public final class LocalHostManager {
         List<File> files = listVisibleFiles(dir);
         summary.append(label).append(" (").append(files.size()).append(")\n");
         if (files.isEmpty()) {
-            summary.append("- vazio\n\n");
+            summary.append("- empty\n\n");
             return;
         }
 
@@ -802,7 +802,7 @@ public final class LocalHostManager {
             summary.append("\n");
         }
         if (files.size() > visibleCount) {
-            summary.append("- +").append(files.size() - visibleCount).append(" arquivo(s)\n");
+            summary.append("- +").append(files.size() - visibleCount).append(" file(s)\n");
         }
         summary.append("\n");
     }

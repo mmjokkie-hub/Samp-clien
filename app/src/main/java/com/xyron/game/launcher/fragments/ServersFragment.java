@@ -159,32 +159,32 @@ public class ServersFragment extends Fragment {
         metaView.setText(buildMeta(liveInfo));
         addressView.setText(option.getAddress());
 
-        selectAction.setText(isSelected ? "Ativo" : "Selecionar");
+        selectAction.setText(isSelected ? "Active" : "Select");
         selectAction.setAlpha(isSelected ? 0.92f : 1.0f);
         selectAction.setOnTouchListener(new ButtonAnimator(context, selectAction));
         selectAction.setOnClickListener(v -> {
             boolean saved = ServerConfigManager.saveSelectedServer(context, option);
             if (!saved) {
-                Toast.makeText(context, "Nao foi possivel selecionar o servidor.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, "Could not select the server.", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             refreshContent();
-            Toast.makeText(context, "Servidor ativo: " + option.getAddress(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, "Active server: " + option.getAddress(), Toast.LENGTH_SHORT).show();
         });
 
         removeAction.setOnTouchListener(new ButtonAnimator(context, removeAction));
         removeAction.setOnClickListener(v -> {
             boolean removed = ServerConfigManager.removeServer(context, option);
             if (!removed) {
-                Toast.makeText(context, "Nao foi possivel remover o servidor.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, "Could not remove the server.", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             serverInfoCache.remove(option.getAddress());
             activeRequests.remove(option.getAddress());
             refreshContent();
-            Toast.makeText(context, "Servidor removido: " + option.getAddress(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, "Server removed: " + option.getAddress(), Toast.LENGTH_SHORT).show();
         });
 
         applyItemStyle(itemView, isSelected, liveInfo);
@@ -273,19 +273,19 @@ public class ServersFragment extends Fragment {
     private String buildSummary(boolean isSelected, ServerLiveInfo info) {
         if (info == null) {
             return isSelected
-                    ? "Ativo no jogo | consultando servidor..."
-                    : "Consultando status, ping e jogadores...";
+                    ? "Active in game | querying server..."
+                    : "Querying status, ping, and players...";
         }
 
         if (!info.online) {
             return isSelected
-                    ? "Ativo no jogo | offline no momento"
-                    : "Offline | sem resposta ao query";
+                    ? "Active in game | currently offline"
+                    : "Offline | no query response";
         }
 
         StringBuilder summary = new StringBuilder();
         if (isSelected) {
-            summary.append("Ativo | ");
+            summary.append("Active | ");
         }
         summary.append("Online");
         summary.append(" | ").append(info.currentPlayers).append("/").append(info.maxPlayers);
@@ -297,15 +297,15 @@ public class ServersFragment extends Fragment {
 
     private String buildMeta(ServerLiveInfo info) {
         if (info == null) {
-            return "Buscando nome real, modo de jogo e linguagem...";
+            return "Fetching server name, game mode, and language...";
         }
 
         if (!info.online) {
-            return "O nome, o modo e a linguagem aparecem quando o servidor responder.";
+            return "Name, mode, and language appear when the server responds.";
         }
 
         if (info.serverName.isEmpty() && info.gameMode.isEmpty() && info.language.isEmpty()) {
-            return "Servidor respondeu ao ping, mas nao enviou detalhes de nome, modo ou linguagem.";
+            return "Server responded to ping, but did not send name, mode, or language details.";
         }
 
         String modeType = classifyMode(info.gameMode, info.serverName);
@@ -322,7 +322,7 @@ public class ServersFragment extends Fragment {
         if (haystack.contains("roleplay") || haystack.contains("role play") || haystack.contains(" rp")) {
             return "RP";
         }
-        return "Nao RP";
+        return "Non-RP";
     }
 
     private void applyItemStyle(View itemView, boolean isSelected, ServerLiveInfo info) {

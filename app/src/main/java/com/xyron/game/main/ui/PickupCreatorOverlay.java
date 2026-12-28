@@ -130,14 +130,14 @@ public class PickupCreatorOverlay {
     private void refreshStatus() {
         List<PickupStudioManager.PickupDefinition> pickups = PickupStudioManager.loadPickups(activity);
         String status = pickups.isEmpty()
-                ? "Nenhum pickup salvo ainda. Use a captura de posicao e monte o primeiro item."
-                : pickups.size() + " pickup(s) salvo(s). O export .inc e atualizado pelo launcher.";
+                ? "No pickups saved yet. Use position capture to create the first item."
+                : pickups.size() + " saved pickup(s). The .inc export is updated by the launcher.";
         statusView.setText(status);
         exportPathView.setText(PickupStudioManager.buildExportTargetLabel(activity));
         librarySummaryView.setText(
                 pickups.isEmpty()
-                        ? "Biblioteca vazia"
-                        : pickups.size() + " item(ns) pronto(s) para exportar"
+                        ? "Library empty"
+                        : pickups.size() + " item(s) ready to export"
         );
     }
 
@@ -172,10 +172,10 @@ public class PickupCreatorOverlay {
         nameView.setText(pickup.label);
         badgeView.setText("M" + pickup.modelId);
         metaView.setText(
-                "Tipo " + pickup.pickupType
+                "Type " + pickup.pickupType
                         + " | World " + pickup.worldId
                         + " | Interior " + pickup.interiorId
-                        + " | Valor " + pickup.amount
+                        + " | Amount " + pickup.amount
         );
         coordsView.setText(
                 "X " + formatFloat(pickup.x)
@@ -205,7 +205,7 @@ public class PickupCreatorOverlay {
         inputZ.setText(formatFloat(pickup.z));
         inputAmount.setText(String.valueOf(pickup.amount));
         updateSaveButtonLabel();
-        showToast("Pickup carregado no editor.");
+        showToast("Pickup loaded into editor.");
     }
 
     private void resetForm(boolean capturePosition) {
@@ -226,24 +226,24 @@ public class PickupCreatorOverlay {
     }
 
     private void updateSaveButtonLabel() {
-        buttonSave.setText(TextUtils.isEmpty(editingPickupId) ? "Salvar pickup" : "Atualizar pickup");
+        buttonSave.setText(TextUtils.isEmpty(editingPickupId) ? "Save pickup" : "Update pickup");
     }
 
     private void captureCurrentPosition() {
         if (listener == null) {
-            showToast("Captura indisponivel agora.");
+            showToast("Capture unavailable right now.");
             return;
         }
         float[] snapshot = listener.captureCurrentPlacement();
         if (snapshot == null || snapshot.length < 4) {
-            showToast("Nao foi possivel ler a posicao atual do player.");
+            showToast("Could not read current player position.");
             return;
         }
         inputX.setText(formatFloat(snapshot[0]));
         inputY.setText(formatFloat(snapshot[1]));
         inputZ.setText(formatFloat(snapshot[2]));
         inputInterior.setText(String.valueOf(Math.max(0, Math.round(snapshot[3]))));
-        showToast("Posicao atual capturada.");
+        showToast("Current position captured.");
     }
 
     private void previewCurrentPickup() {
@@ -256,13 +256,13 @@ public class PickupCreatorOverlay {
 
     private void previewPickup(PickupStudioManager.PickupDefinition pickup) {
         if (listener == null) {
-            showToast("Preview indisponivel.");
+            showToast("Preview unavailable.");
             return;
         }
         boolean previewed = listener.previewPickup(pickup.sanitized());
         showToast(previewed
-                ? "Pickup mostrado no jogo."
-                : "Nao foi possivel criar o preview agora.");
+                ? "Pickup shown in game."
+                : "Could not create preview right now.");
     }
 
     private void saveCurrentPickup() {
@@ -301,7 +301,7 @@ public class PickupCreatorOverlay {
         }
         String snippet = PickupStudioManager.buildSnippet(pickup);
         copyToClipboard("pickup_snippet", snippet);
-        showToast("Snippet do pickup copiado para a area de transferencia.");
+        showToast("Pickup snippet copied to clipboard.");
     }
 
     private void exportAllPickups() {
@@ -313,18 +313,18 @@ public class PickupCreatorOverlay {
     private PickupStudioManager.PickupDefinition buildPickupFromInputs(boolean requireLabel) {
         String label = valueOf(inputLabel);
         if (requireLabel && TextUtils.isEmpty(label)) {
-            showToast("Digite um nome para o pickup.");
+            showToast("Enter a name for the pickup.");
             return null;
         }
 
-        Integer modelId = parseInteger(inputModel, "modelo");
-        Integer pickupType = parseInteger(inputType, "tipo");
+        Integer modelId = parseInteger(inputModel, "model");
+        Integer pickupType = parseInteger(inputType, "type");
         Integer worldId = parseInteger(inputWorld, "world");
         Integer interiorId = parseInteger(inputInterior, "interior");
-        Integer amount = parseInteger(inputAmount, "valor");
-        Float x = parseFloat(inputX, "posicao X");
-        Float y = parseFloat(inputY, "posicao Y");
-        Float z = parseFloat(inputZ, "posicao Z");
+        Integer amount = parseInteger(inputAmount, "amount");
+        Float x = parseFloat(inputX, "position X");
+        Float y = parseFloat(inputY, "position Y");
+        Float z = parseFloat(inputZ, "position Z");
 
         if (modelId == null || pickupType == null || worldId == null || interiorId == null || amount == null
                 || x == null || y == null || z == null) {
@@ -348,13 +348,13 @@ public class PickupCreatorOverlay {
     private Integer parseInteger(EditText field, String label) {
         String value = valueOf(field);
         if (TextUtils.isEmpty(value)) {
-            showToast("Preencha " + label + ".");
+            showToast("Fill in " + label + ".");
             return null;
         }
         try {
             return Integer.parseInt(value);
         } catch (Exception ignored) {
-            showToast("Valor invalido em " + label + ".");
+            showToast("Invalid value in " + label + ".");
             return null;
         }
     }
@@ -362,13 +362,13 @@ public class PickupCreatorOverlay {
     private Float parseFloat(EditText field, String label) {
         String value = valueOf(field);
         if (TextUtils.isEmpty(value)) {
-            showToast("Preencha " + label + ".");
+            showToast("Fill in " + label + ".");
             return null;
         }
         try {
             return Float.parseFloat(value.replace(',', '.'));
         } catch (Exception ignored) {
-            showToast("Valor invalido em " + label + ".");
+            showToast("Invalid value in " + label + ".");
             return null;
         }
     }

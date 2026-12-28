@@ -8,3 +8,5 @@ pluginManagement {
 rootProject.name = "Medusa"
 include ':app'
 include ':prdownloader'
+include ':sampcef'
+project(':sampcef').projectDir = new File(settingsDir, 'sampcef-port/android/runtime')

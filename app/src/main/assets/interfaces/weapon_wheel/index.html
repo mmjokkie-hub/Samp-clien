@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>News RP - Roleta de Armas</title>
+    <title>News RP - Weapon Wheel</title>
     <style>
         * {
             box-sizing: border-box;
@@ -214,8 +214,8 @@
 
 <body>
     <main class="overlay" id="overlay">
-        <div class="title">Roleta de armas</div>
-        <button class="close" id="close" type="button" aria-label="Fechar">x</button>
+        <div class="title">Weapon wheel</div>
+        <button class="close" id="close" type="button" aria-label="Close">x</button>
 
         <section class="wheel-wrap" id="wheel-wrap">
             <svg id="wheel-svg" viewBox="0 0 500 500" aria-hidden="true"></svg>
@@ -224,37 +224,37 @@
         </section>
 
         <aside class="info">
-            <div class="name" id="weapon-name">Punho</div>
-            <div class="ammo" id="weapon-ammo">Sem municao</div>
+            <div class="name" id="weapon-name">Fist</div>
+            <div class="ammo" id="weapon-ammo">No ammo</div>
         </aside>
     </main>
 
     <script>
         const WEAPON_NAMES = {
-            0: "Punho",
-            1: "Soco ingles",
-            2: "Taco de golf",
-            3: "Cassetete",
-            4: "Faca",
-            5: "Taco",
-            6: "Pa",
-            7: "Taco de sinuca",
+            0: "Fist",
+            1: "Brass Knuckles",
+            2: "Golf Club",
+            3: "Nightstick",
+            4: "Knife",
+            5: "Baseball Bat",
+            6: "Shovel",
+            7: "Pool Cue",
             8: "Katana",
-            9: "Motosserra",
+            9: "Chainsaw",
             10: "Dildo",
             11: "Dildo 2",
-            12: "Vibrador",
-            13: "Vibrador 2",
-            14: "Flores",
-            15: "Bengala",
-            16: "Granada",
-            17: "Gas lacrimogeneo",
+            12: "Vibrator",
+            13: "Vibrator 2",
+            14: "Flowers",
+            15: "Cane",
+            16: "Grenade",
+            17: "Tear Gas",
             18: "Molotov",
             22: "Colt 45",
-            23: "Pistola silenciada",
+            23: "Silenced Pistol",
             24: "Desert Eagle",
             25: "Shotgun",
-            26: "Sawnoff",
+            26: "Sawnoff Shotgun",
             27: "Combat Shotgun",
             28: "Uzi",
             29: "MP5",
@@ -265,16 +265,16 @@
             34: "Sniper",
             35: "RPG",
             36: "Heat Seeker",
-            37: "Lanca-chamas",
+            37: "Flamethrower",
             38: "Minigun",
             39: "Satchel",
-            40: "Detonador",
-            41: "Spray",
-            42: "Extintor",
+            40: "Detonator",
+            41: "Spray Can",
+            42: "Fire Extinguisher",
             43: "Camera",
-            44: "Visao noturna",
-            45: "Visao termica",
-            46: "Paraquedas"
+            44: "Night Vision",
+            45: "Thermal Vision",
+            46: "Parachute"
         };
 
         const MELEE_WEAPONS = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
@@ -365,7 +365,7 @@
         }
 
         function weaponLabel(id) {
-            return WEAPON_NAMES[id] || `Arma ${id}`;
+            return WEAPON_NAMES[id] || `Weapon ${id}`;
         }
 
         function weaponImage(id) {
@@ -389,8 +389,8 @@
             const weapon = weapons[activeIndex] || weapons[0];
             weaponName.textContent = weaponLabel(weapon.id);
             weaponAmmo.textContent = MELEE_WEAPONS.has(weapon.id)
-                ? "Corpo a corpo"
-                : `${weapon.ammo} municoes`;
+                ? "Melee"
+                : `${weapon.ammo} ammo`;
         }
 
         function render() {

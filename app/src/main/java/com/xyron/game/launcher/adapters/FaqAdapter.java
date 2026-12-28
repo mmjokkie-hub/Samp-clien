@@ -33,17 +33,17 @@ public class FaqAdapter extends RecyclerView.Adapter<FaqAdapter.ViewHolder> {
     {
         mActivity = activity;
 
-        mItemsMain.add("O servidor nÃ£o respondeu. Tente novamente");
-        mItemsMain.add("VocÃª estÃ¡ banido deste servidor");
-        mItemsMain.add("O servidor enviou as linhas em azul");
-        mItemsMain.add("Janela de login, sem meu registro");
-        mItemsMain.add("NÃ£o concordo com a decisÃ£o do administrador");
+        mItemsMain.add("The server did not respond. Try again");
+        mItemsMain.add("You are banned from this server");
+        mItemsMain.add("The server sent blue lines");
+        mItemsMain.add("Login window without my account");
+        mItemsMain.add("I disagree with an admin decision");
 
-        mItemsInfo.add("Tente reiniciar o inicializador e faÃ§a login novamente. E se nÃ£o ajudar, escreva para nÃ³s na seÃ§Ã£o tÃ©cnica");
-        mItemsInfo.add("Entre novamente no jogo, se nÃ£o ajudar, desligue o WI-FI, tente fazer login na Internet mÃ³vel. Se ambos os mÃ©todos nÃ£o ajudarem, escreva-nos no discord");
-        mItemsInfo.add("Isso significa que seu apelido nÃ£o atende aos requisitos do SAMP. O apelido deve ter de 6 a 21 caracteres e ter '_'.");
-        mItemsInfo.add("Isso significa que seu apelido jÃ¡ estÃ¡ em uso. Altere no inicializador e tente novamente");
-        mItemsInfo.add("Escreva-nos uma reclamaÃ§Ã£o no discord e iremos considerÃ¡-la dentro de 48 horas!");
+        mItemsInfo.add("Try restarting the launcher and logging in again. If that does not help, contact us in the technical support section.");
+        mItemsInfo.add("Rejoin the game; if that does not help, turn off Wi-Fi and try connecting via mobile data. If neither works, reach out to us on Discord.");
+        mItemsInfo.add("This means your nickname does not meet SA-MP requirements. Nicknames must be 6 to 21 characters long and include '_'.");
+        mItemsInfo.add("This means your nickname is already in use. Change it in the launcher and try again.");
+        mItemsInfo.add("Submit an appeal to us on Discord and we will review it within 48 hours!");
 
         builder = new AlertDialog.Builder(mActivity);
     }
